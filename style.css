@@ -147,7 +147,7 @@ section[id], main[id] { scroll-margin-top: 4.5rem; }
 }
 
 .slices span {
-  background-image: url("../assets/images/sunset-paddle.jpg");
+  background-image: url("sunset-paddle.jpg");
   background-repeat: no-repeat;
   background-size: calc(var(--n) * 100% + (var(--n) - 1) * var(--gap)) auto;
   background-position: calc(var(--i) * 100% / (var(--n) - 1)) 62%;
