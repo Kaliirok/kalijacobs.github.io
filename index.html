@@ -3,150 +3,198 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name – Game developer portfolio</title>
-  <meta name="description" content="Portfolio of Your Name: Unity games, an Arduino game controller, and hackathon projects.">
-  <meta name="theme-color" content="#FEF4EC">
+  <title>Your Name – Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name.">
+  <meta name="theme-color" content="#F5EBE0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="site-header">
-    <a class="brand" href="#top">Your Name</a>
+    <a class="logo" href="#home" aria-label="Your Name, home">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+    </a>
     <nav aria-label="Main">
-      <a href="#projects">Projects</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+      <a class="pill" href="#home">Home</a>
+      <a class="pill" href="#projects">Projects</a>
+      <a class="pill" href="#about">About</a>
     </nav>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <span class="shape sun" aria-hidden="true"></span>
-      <span class="shape star s1" aria-hidden="true"></span>
-      <span class="shape blob" aria-hidden="true"></span>
+  <main>
+    <!-- INTRO -->
+    <section class="hero" id="home">
+      <svg class="tri f1" style="--x:4%;--y:10%;--s:2.2rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:72%;--y:24%;--s:1.4rem;--r:180deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f2" style="--x:2%;--y:34%;--s:1.1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:90%;--y:8%;--s:2rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f1" style="--x:82%;--y:16%;--s:1.3rem;--r:-20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f2" style="--x:94%;--y:30%;--s:1.2rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:6%;--y:78%;--s:1.8rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f1" style="--x:14%;--y:86%;--s:1.2rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f1" style="--x:88%;--y:74%;--s:2rem;--r:15deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:78%;--y:84%;--s:1.3rem;--r:170deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
       <div class="hero-text">
-        <h1>Your<br>Name</h1>
-        <p class="lede">Game developer. I build games in Unity and the gadgets that control them.</p>
-        <div class="actions">
-          <a class="btn btn-solid" href="#projects">See my projects</a>
-          <a class="btn btn-line" href="#contact">Get in touch</a>
+        <p class="eyebrow">Portfolio</p>
+        <h1>Hi, I'm Your Name.</h1>
+        <p class="intro">Placeholder intro: two or three sentences about who you are, what you make, and what you're looking for.</p>
+        <p class="intro">A second short line can go here.</p>
+      </div>
+      <svg class="spiral" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M100.0 100.0 L100.1 99.4 L100.3 98.9 L100.6 98.4 L101.0 98.0 L101.6 97.7 L102.2 97.5 L102.9 97.4 L103.7 97.4 L104.4 97.6 L105.2 98.0 L106.0 98.5 L106.7 99.1 L107.3 99.9 L107.8 100.9 L108.2 101.9 L108.4 103.1 L108.5 104.3 L108.4 105.6 L108.1 106.9 L107.6 108.3 L106.9 109.6 L105.9 110.8 L104.8 112.0 L103.5 113.0 L102.0 113.9 L100.3 114.6 L98.5 115.1 L96.6 115.3 L94.6 115.3 L92.6 115.1 L90.5 114.5 L88.5 113.7 L86.5 112.6 L84.6 111.3 L82.9 109.6 L81.4 107.7 L80.0 105.6 L79.0 103.2 L78.2 100.7 L77.7 98.0 L77.5 95.3 L77.7 92.4 L78.3 89.6 L79.2 86.7 L80.5 84.0 L82.2 81.4 L84.2 78.9 L86.6 76.7 L89.2 74.8 L92.2 73.1 L95.4 71.8 L98.7 70.9 L102.3 70.4 L105.9 70.3 L109.6 70.7 L113.3 71.6 L116.9 72.9 L120.4 74.7 L123.6 76.9 L126.7 79.6 L129.4 82.6 L131.8 86.0 L133.8 89.8 L135.3 93.8 L136.4 98.0 L136.9 102.4 L136.9 106.9 L136.3 111.5 L135.2 116.0 L133.5 120.4 L131.3 124.6 L128.5 128.5 L125.2 132.2 L121.5 135.5 L117.3 138.3 L112.8 140.6 L107.9 142.4 L102.8 143.6 L97.6 144.2 L92.2 144.1 L86.8 143.4 L81.5 142.0 L76.3 140.0 L71.3 137.3 L66.7 134.0 L62.4 130.1 L58.6 125.7 L55.3 120.8 L52.6 115.5 L50.5 109.8 L49.2 103.8 L48.5 97.7 L48.6 91.5 L49.5 85.2 L51.1 79.1 L53.4 73.1 L56.6 67.4 L60.4 62.0 L64.9 57.1 L69.9 52.7 L75.6 49.0 L81.7 45.9 L88.2 43.5 L95.0 42.0 L102.0 41.2 L109.1 41.3 L116.2 42.3 L123.2 44.1 L130.0 46.8 L136.5 50.3 L142.6 54.7 L148.1 59.7 L153.1 65.5 L157.3 71.8 L160.8 78.7 L163.5 86.0 L165.2 93.6 L166.1 101.5 L166.0 109.5 L164.9 117.5 L162.9 125.3 L159.9 132.9 L156.0 140.2 L151.2 147.0 L145.5 153.2 L139.2 158.7 L132.1 163.5 L124.5 167.4 L116.3 170.4 L107.8 172.4 L99.1 173.4 L90.3 173.3 L81.4 172.2 L72.7 169.9 L64.3 166.7 L56.2 162.4 L48.7 157.1 L41.8 150.9 L35.7 143.9 L30.4 136.1 L26.0 127.7 L22.7 118.8 L20.5 109.5 L19.3 99.9 L19.4 90.2 L20.6 80.5 L23.0 70.9 L26.5 61.6 L31.2 52.8 L36.9 44.5 L43.6 36.9 L51.2 30.2 L59.7 24.4 L68.8 19.5 L78.6 15.9 L88.7 13.3 L99.2 12.0" pathLength="1"/>
+      </svg>
+      <svg class="squiggle" viewBox="0 0 180 40" aria-hidden="true">
+        <path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/>
+      </svg>
+    </section>
+
+    <!-- VIEW TOGGLE + PROJECTS -->
+    <section class="projects" id="projects" data-mode="classic">
+      <div class="toggle-bar">
+        <div class="toggle" role="group" aria-label="Project display">
+          <button type="button" data-view="classic" aria-pressed="true">Classic</button>
+          <button type="button" data-view="awesome" aria-pressed="false">Awesome</button>
+        </div>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Scroll projects left">&larr;</button>
+          <button type="button" data-dir="1" aria-label="Scroll projects right">&rarr;</button>
         </div>
       </div>
 
-      <figure class="slices" role="img" aria-label="A person standing on a paddleboard on calm water at sunset">
-        <span style="--i:0"></span>
-        <span style="--i:1"></span>
-        <span style="--i:2"></span>
-        <span style="--i:3"></span>
-        <span style="--i:4"></span>
-        <span style="--i:5"></span>
-        <span style="--i:6"></span>
-      </figure>
-    </section>
-
-    <!-- PROJECTS -->
-    <section class="projects" id="projects">
-      <span class="shape star s2" aria-hidden="true"></span>
-      <span class="shape tri" aria-hidden="true"></span>
-      <span class="shape dot" aria-hidden="true"></span>
-      <h2 class="vlabel">Projects</h2>
-
-      <div class="brick-grid">
-
-        <article class="brick" style="--b:#F08700; --sh:#19323C; --ink:#19323C; --r:34px 8px 30px 12px; --rot:-1.6deg;">
-          <img src="lego-sorted.jpg" alt="" loading="lazy">
-          <p class="kicker">Project 1</p>
-          <h3>Game controller</h3>
-          <p>An Arduino controller that reads light to play a Unity game. I wired the sensors, wrote the Arduino code, and connected it to the game.</p>
-          <ul class="tags"><li>Arduino</li><li>Unity</li><li>C#</li></ul>
-          <!-- TODO: add your repo or demo video link -->
-          <a class="link" href="#">View on GitHub</a>
+      <div class="list" id="list">
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 1</p>
+              <h3>Game controller</h3>
+              <p class="sub">Arduino and Unity</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Arduino</li><li>Unity</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
         </article>
 
-        <article class="brick" style="--b:#19323C; --sh:#FF70DB; --ink:#FEF4EC; --r:10px 36px 8px 32px; --rot:1.2deg;">
-          <img src="sage-stickers.jpg" alt="" loading="lazy">
-          <p class="kicker">Project 2</p>
-          <h3>Unity bear hunt</h3>
-          <p>A game built from scratch in Unity, starting with a greybox level and published on itch.io.</p>
-          <ul class="tags"><li>Unity</li><li>Greyboxing</li><li>itch.io</li></ul>
-          <!-- TODO: paste your itch.io page URL -->
-          <a class="link" href="#">Play on itch.io</a>
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 2</p>
+              <h3>Unity bear hunt</h3>
+              <p class="sub">Built from scratch</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Unity</li><li>itch.io</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
         </article>
 
-        <article class="brick" style="--b:#FF70DB; --sh:#19323C; --ink:#19323C; --r:28px 12px 38px 8px; --rot:-.8deg;">
-          <img src="lego-pile.jpg" alt="" loading="lazy">
-          <p class="kicker">Project 3</p>
-          <h3>Hackathon 2</h3>
-          <p>A platform game made in 24 hours with a team of three.</p>
-          <ul class="tags"><li>Unity</li><li>Team of 3</li><li>24 hours</li></ul>
-          <!-- TODO: add link -->
-          <a class="link" href="#">View project</a>
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 3</p>
+              <h3>Hackathon 2</h3>
+              <p class="sub">24 hours, team of 3</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Unity</li><li>Platformer</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
         </article>
 
-        <article class="brick" style="--b:#FEF4EC; --sh:#19323C; --ink:#19323C; --r:8px 30px 12px 34px; --rot:1.8deg;">
-          <img src="sage-collage.jpg" alt="" loading="lazy">
-          <p class="kicker">Project 4</p>
-          <h3>Hackathon 1</h3>
-          <p>A fake detector, built from idea to demo in a 24-hour hackathon.</p>
-          <ul class="tags"><li>24 hours</li><li>Detection</li></ul>
-          <!-- TODO: add link -->
-          <a class="link" href="#">View project</a>
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 4</p>
+              <h3>Hackathon 1</h3>
+              <p class="sub">24-hour hackathon</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Hackathon</li><li>Fake detector</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
         </article>
 
-        <article class="brick" style="--b:#19323C; --sh:#F08700; --ink:#FEF4EC; --r:36px 10px 30px 14px; --rot:-1.2deg;">
-          <img src="lego-flowers.jpg" alt="" loading="lazy">
-          <p class="kicker">Project 5</p>
-          <h3>High school game</h3>
-          <p>My first complete 2D platform game, built from scratch in Unity while I was in high school.</p>
-          <ul class="tags"><li>Unity</li><li>2D platformer</li></ul>
-          <!-- TODO: add link -->
-          <a class="link" href="#">View project</a>
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 5</p>
+              <h3>High school game</h3>
+              <p class="sub">2D platformer</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Unity</li><li>2D</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
         </article>
 
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <!-- ABOUT / CONTACT -->
     <section class="about" id="about">
-      <div class="about-text">
-        <h2>About me</h2>
-        <p>I started with a 2D platformer in high school and haven't stopped since. Since then I've greyboxed levels, shipped a game to itch.io, wired a controller out of light sensors, and finished two 24-hour hackathons.</p>
-        <p>Away from the screen, I'm usually on a paddleboard at sunset.</p>
-      </div>
-      <div class="photos">
-        <img class="p-tall" src="board-turtle.jpg" alt="The nose of a paddleboard with a turtle mandala design over clear turquoise water" loading="lazy">
-        <img class="p-a" src="board-beach.jpg" alt="A paddleboard resting on white sand with the ocean behind" loading="lazy">
-        <img class="p-b" src="board-sunset-bow.jpg" alt="The bow of a paddleboard pointing toward an orange lake sunset" loading="lazy">
-      </div>
-    </section>
-
-    <!-- CONTACT / JOB APPLICATIONS -->
-    <section class="contact" id="contact">
-      <div class="contact-inner">
-        <h2>Open to work</h2>
-        <p>I'm applying for game development and software roles. Send me a note or grab my résumé.</p>
-        <div class="actions">
-          <!-- TODO: replace with your email and résumé file -->
-          <a class="btn btn-sun" href="mailto:you@example.com">you@example.com</a>
-          <a class="btn btn-line-light" href="resume.pdf">Download résumé</a>
+      <div class="about-inner">
+        <div class="about-text">
+          <h2>About</h2>
+          <p>Placeholder: a short paragraph about you, your background, and what you enjoy building.</p>
+          <p>Placeholder: a second paragraph about what you're looking for next.</p>
         </div>
-        <ul class="socials">
-          <!-- TODO: replace # with your profile URLs -->
-          <li><a href="#">GitHub</a></li>
-          <li><a href="#">LinkedIn</a></li>
-          <li><a href="#">itch.io</a></li>
-        </ul>
+        <div class="contact" id="contact">
+          <h2>Contact</h2>
+          <!-- TODO: replace with your real email, résumé and links -->
+          <a class="btn" href="mailto:you@example.com">you@example.com</a>
+          <a class="btn btn-line" href="resume.pdf">Download résumé</a>
+          <ul class="socials">
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">itch.io</a></li>
+          </ul>
+        </div>
       </div>
+      <p class="copyright">© 2026 Your Name</p>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>© <span id="year">2026</span> Your Name</p>
-  </footer>
+  <script>
+    const section = document.getElementById('projects');
+    const list = document.getElementById('list');
+    const views = document.querySelectorAll('[data-view]');
+    views.forEach(b => b.addEventListener('click', () => {
+      section.dataset.mode = b.dataset.view;
+      views.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      list.scrollLeft = 0;
+    }));
+    document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+      list.scrollBy({ left: Number(b.dataset.dir) * list.clientWidth * 0.8, behavior: 'smooth' });
+    }));
+  </script>
 </body>
 </html>
