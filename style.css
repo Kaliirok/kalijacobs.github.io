@@ -1,261 +1,200 @@
-/* ---------- Tokens ---------- */
-:root {
-  --navy: #19323C;
-  --cream: #FEF4EC;
-  --pink: #FF70DB;
-  --mint: #BADEC4;
-  --orange: #F08700;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Name – Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name.">
+  <meta name="theme-color" content="#F5EBE0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
 
-  --display: "Anton", "Impact", sans-serif;
-  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="Your Name, home">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+    </a>
+    <nav aria-label="Main">
+      <a class="pill" href="#home">Home</a>
+      <a class="pill" href="#projects">Projects</a>
+      <a class="pill" href="#about">About</a>
+    </nav>
+  </header>
 
-  --gutter: clamp(1.25rem, 5vw, 4rem);
-  --maxw: 76rem;
-}
+  <main>
+    <!-- INTRO -->
+    <section class="hero" id="home">
+      <svg class="tri f1" style="--x:4%;--y:10%;--s:2.2rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:72%;--y:24%;--s:1.4rem;--r:180deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f2" style="--x:2%;--y:34%;--s:1.1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:90%;--y:8%;--s:2rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f1" style="--x:82%;--y:16%;--s:1.3rem;--r:-20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f2" style="--x:94%;--y:30%;--s:1.2rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:6%;--y:78%;--s:1.8rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f1" style="--x:14%;--y:86%;--s:1.2rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri f1" style="--x:88%;--y:74%;--s:2rem;--r:15deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <svg class="tri line" style="--x:78%;--y:84%;--s:1.3rem;--r:170deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      <div class="hero-text">
+        <p class="eyebrow">Portfolio</p>
+        <h1>Hi, I'm Your Name.</h1>
+        <p class="intro">Placeholder intro: two or three sentences about who you are, what you make, and what you're looking for.</p>
+        <p class="intro">A second short line can go here.</p>
+      </div>
+      <svg class="spiral" viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M100.0 100.0 L100.1 99.4 L100.3 98.9 L100.6 98.4 L101.0 98.0 L101.6 97.7 L102.2 97.5 L102.9 97.4 L103.7 97.4 L104.4 97.6 L105.2 98.0 L106.0 98.5 L106.7 99.1 L107.3 99.9 L107.8 100.9 L108.2 101.9 L108.4 103.1 L108.5 104.3 L108.4 105.6 L108.1 106.9 L107.6 108.3 L106.9 109.6 L105.9 110.8 L104.8 112.0 L103.5 113.0 L102.0 113.9 L100.3 114.6 L98.5 115.1 L96.6 115.3 L94.6 115.3 L92.6 115.1 L90.5 114.5 L88.5 113.7 L86.5 112.6 L84.6 111.3 L82.9 109.6 L81.4 107.7 L80.0 105.6 L79.0 103.2 L78.2 100.7 L77.7 98.0 L77.5 95.3 L77.7 92.4 L78.3 89.6 L79.2 86.7 L80.5 84.0 L82.2 81.4 L84.2 78.9 L86.6 76.7 L89.2 74.8 L92.2 73.1 L95.4 71.8 L98.7 70.9 L102.3 70.4 L105.9 70.3 L109.6 70.7 L113.3 71.6 L116.9 72.9 L120.4 74.7 L123.6 76.9 L126.7 79.6 L129.4 82.6 L131.8 86.0 L133.8 89.8 L135.3 93.8 L136.4 98.0 L136.9 102.4 L136.9 106.9 L136.3 111.5 L135.2 116.0 L133.5 120.4 L131.3 124.6 L128.5 128.5 L125.2 132.2 L121.5 135.5 L117.3 138.3 L112.8 140.6 L107.9 142.4 L102.8 143.6 L97.6 144.2 L92.2 144.1 L86.8 143.4 L81.5 142.0 L76.3 140.0 L71.3 137.3 L66.7 134.0 L62.4 130.1 L58.6 125.7 L55.3 120.8 L52.6 115.5 L50.5 109.8 L49.2 103.8 L48.5 97.7 L48.6 91.5 L49.5 85.2 L51.1 79.1 L53.4 73.1 L56.6 67.4 L60.4 62.0 L64.9 57.1 L69.9 52.7 L75.6 49.0 L81.7 45.9 L88.2 43.5 L95.0 42.0 L102.0 41.2 L109.1 41.3 L116.2 42.3 L123.2 44.1 L130.0 46.8 L136.5 50.3 L142.6 54.7 L148.1 59.7 L153.1 65.5 L157.3 71.8 L160.8 78.7 L163.5 86.0 L165.2 93.6 L166.1 101.5 L166.0 109.5 L164.9 117.5 L162.9 125.3 L159.9 132.9 L156.0 140.2 L151.2 147.0 L145.5 153.2 L139.2 158.7 L132.1 163.5 L124.5 167.4 L116.3 170.4 L107.8 172.4 L99.1 173.4 L90.3 173.3 L81.4 172.2 L72.7 169.9 L64.3 166.7 L56.2 162.4 L48.7 157.1 L41.8 150.9 L35.7 143.9 L30.4 136.1 L26.0 127.7 L22.7 118.8 L20.5 109.5 L19.3 99.9 L19.4 90.2 L20.6 80.5 L23.0 70.9 L26.5 61.6 L31.2 52.8 L36.9 44.5 L43.6 36.9 L51.2 30.2 L59.7 24.4 L68.8 19.5 L78.6 15.9 L88.7 13.3 L99.2 12.0" pathLength="1"/>
+      </svg>
+      <svg class="squiggle" viewBox="0 0 180 40" aria-hidden="true">
+        <path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/>
+      </svg>
+    </section>
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+    <!-- VIEW TOGGLE + PROJECTS -->
+    <section class="projects" id="projects" data-mode="classic">
+      <div class="toggle-bar">
+        <div class="toggle" role="group" aria-label="Project display">
+          <button type="button" data-view="classic" aria-pressed="true">Classic</button>
+          <button type="button" data-view="awesome" aria-pressed="false">Awesome</button>
+        </div>
+        <div class="arrows">
+          <button type="button" data-dir="-1" aria-label="Scroll projects left">&larr;</button>
+          <button type="button" data-dir="1" aria-label="Scroll projects right">&rarr;</button>
+        </div>
+      </div>
 
-body {
-  margin: 0;
-  background: var(--cream);
-  color: var(--navy);
-  font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
+      <div class="list" id="list">
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 1</p>
+              <h3>Game controller</h3>
+              <p class="sub">Arduino and Unity</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Arduino</li><li>Unity</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
 
-img { display: block; max-width: 100%; }
-a { color: inherit; }
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 2</p>
+              <h3>Unity bear hunt</h3>
+              <p class="sub">Built from scratch</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Unity</li><li>itch.io</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
 
-:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 3</p>
+              <h3>Hackathon 2</h3>
+              <p class="sub">24 hours, team of 3</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Unity</li><li>Platformer</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
 
-.skip {
-  position: absolute; left: 1rem; top: -4rem;
-  background: var(--navy); color: var(--cream);
-  padding: .6rem 1rem; z-index: 20;
-}
-.skip:focus { top: 1rem; }
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 4</p>
+              <h3>Hackathon 1</h3>
+              <p class="sub">24-hour hackathon</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Hackathon</li><li>Fake detector</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
 
-/* ---------- Random decorative shapes ---------- */
-.shape { position: absolute; z-index: 0; pointer-events: none; display: block; }
-.star { background: var(--pink); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.tri { background: var(--orange); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-.dot { background: var(--navy); border-radius: 50%; }
-.blob { background: var(--mint); border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
-.sun { background: var(--orange); border-radius: 50%; }
+        <article class="project">
+          <div class="project-inner">
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
+            <div class="copy">
+              <p class="kicker">Project 5</p>
+              <h3>High school game</h3>
+              <p class="sub">2D platformer</p>
+              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <ul class="tags"><li>Unity</li><li>2D</li></ul>
+              <!-- TODO: link to the project overview page -->
+              <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
+        </article>
 
-/* ---------- Header ---------- */
-.site-header {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-  padding: .85rem var(--gutter);
-  background: var(--cream);
-  border-bottom: 2px solid var(--navy);
-}
-.brand { font-family: var(--display); font-size: 1.4rem; letter-spacing: .02em; text-decoration: none; }
-.site-header nav { display: flex; gap: clamp(.9rem, 3vw, 2rem); }
-.site-header nav a {
-  font-weight: 700; text-decoration: none; padding: .25rem 0;
-  border-bottom: 3px solid transparent;
-}
-.site-header nav a:hover { border-bottom-color: var(--pink); }
+      </div>
+    </section>
 
-section[id], main[id] { scroll-margin-top: 4.5rem; }
+    <!-- ABOUT / CONTACT -->
+    <section class="about" id="about">
+      <div class="about-inner">
+        <div class="about-text">
+          <h2>About</h2>
+          <p>Placeholder: a short paragraph about you, your background, and what you enjoy building.</p>
+          <p>Placeholder: a second paragraph about what you're looking for next.</p>
+        </div>
+        <div class="contact" id="contact">
+          <h2>Contact</h2>
+          <!-- TODO: replace with your real email, résumé and links -->
+          <a class="btn" href="mailto:you@example.com">you@example.com</a>
+          <a class="btn btn-line" href="resume.pdf">Download résumé</a>
+          <ul class="socials">
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">itch.io</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Your Name</p>
+    </section>
+  </main>
 
-/* ---------- Buttons ---------- */
-.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-.btn {
-  display: inline-block; padding: .8rem 1.4rem;
-  border: 2px solid var(--navy); border-radius: 8px;
-  font-weight: 700; text-decoration: none;
-  transition: transform .15s ease, background-color .15s ease;
-}
-.btn:hover { transform: translateY(-2px) rotate(-1deg); }
-.btn-solid { background: var(--navy); color: var(--cream); }
-.btn-line { background: transparent; color: var(--navy); }
-.btn-line:hover { background: var(--pink); }
-.btn-sun { background: var(--orange); color: var(--navy); border-color: var(--orange); }
-.btn-line-light { background: transparent; color: var(--cream); border-color: var(--cream); }
-.btn-line-light:hover { background: rgba(254, 244, 236, .14); }
-
-/* ---------- Hero ---------- */
-.hero {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) clamp(4rem, 8vw, 6.5rem);
-  background: var(--cream);
-}
-.hero-text, .slices { position: relative; z-index: 1; }
-.hero-text { max-width: 40rem; }
-
-.hero .sun { width: clamp(12rem, 34vw, 26rem); aspect-ratio: 1; right: 4%; top: 6%; }
-.hero .s1 { width: clamp(4rem, 9vw, 7rem); aspect-ratio: 1; left: 44%; bottom: 8%; transform: rotate(14deg); }
-.hero .blob { width: clamp(5rem, 12vw, 9rem); aspect-ratio: 1; left: -2rem; bottom: 12%; }
-
-.hero h1 {
-  margin: 0 0 1.25rem;
-  font-family: var(--display); font-weight: 400;
-  font-size: clamp(4.5rem, 17vw, 11rem);
-  line-height: .92; text-transform: uppercase;
-}
-.lede { max-width: 30rem; margin: 0 0 1.75rem; font-size: clamp(1.15rem, 2.4vw, 1.4rem); line-height: 1.45; }
-
-.slices {
-  --n: 7;
-  --gap: clamp(6px, 1.2vw, 12px);
-  display: grid; grid-template-columns: repeat(var(--n), 1fr);
-  gap: var(--gap); margin: 0; width: 100%; max-width: 34rem;
-  justify-self: center; aspect-ratio: 4 / 5;
-}
-.slices span {
-  background-image: url("sunset-paddle.jpg");
-  background-repeat: no-repeat;
-  background-size: calc(var(--n) * 100% + (var(--n) - 1) * var(--gap)) auto;
-  background-position: calc(var(--i) * 100% / (var(--n) - 1)) 62%;
-  transform-origin: bottom;
-  animation: rise .9s cubic-bezier(.2, .8, .2, 1) backwards;
-  animation-delay: calc(var(--i) * 80ms + 150ms);
-}
-@keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-
-@media (min-width: 52rem) {
-  .hero { grid-template-columns: 1.15fr .85fr; }
-  .slices { justify-self: end; }
-}
-
-/* ---------- Projects ---------- */
-.projects {
-  position: relative;
-  display: grid; gap: 2rem;
-  padding: clamp(4.5rem, 9vw, 7rem) var(--gutter) clamp(4rem, 8vw, 6rem);
-  background: var(--mint);
-  /* irregular torn top edge and uneven bottom edge */
-  clip-path: polygon(0 22px, 5% 6px, 11% 24px, 19% 2px, 27% 20px, 33% 8px, 42% 26px, 50% 4px, 58% 18px, 66% 0, 74% 22px, 81% 7px, 90% 25px, 96% 5px, 100% 16px,
-    100% calc(100% - 18px), 93% calc(100% - 3px), 84% calc(100% - 22px), 72% calc(100% - 6px), 61% calc(100% - 24px), 47% calc(100% - 2px), 35% calc(100% - 20px), 22% calc(100% - 5px), 10% calc(100% - 23px), 0 calc(100% - 8px));
-  margin-top: -1.2rem;
-}
-.projects > .shape { z-index: 0; }
-.projects .s2 { width: clamp(3.5rem, 8vw, 6rem); aspect-ratio: 1; right: 5%; top: 5.5rem; transform: rotate(-12deg); }
-.projects .tri { width: clamp(2.5rem, 5vw, 4rem); aspect-ratio: 1; left: 3%; bottom: 7rem; transform: rotate(18deg); }
-.projects .dot { width: clamp(1.2rem, 2.4vw, 2rem); aspect-ratio: 1; right: 14%; bottom: 5rem; }
-
-.vlabel {
-  position: relative; z-index: 1;
-  margin: 0; font-family: var(--display); font-weight: 400;
-  font-size: clamp(3.5rem, 11vw, 6rem); line-height: 1;
-  color: transparent; -webkit-text-stroke: 2px var(--navy);
-  text-transform: uppercase;
-}
-
-.brick-grid {
-  position: relative; z-index: 1;
-  display: grid; gap: 2.5rem 1.75rem; grid-template-columns: 1fr;
-}
-
-.brick {
-  position: relative;
-  display: flex; flex-direction: column;
-  padding: 1.25rem;
-  background: var(--b); color: var(--ink);
-  border: 2px solid var(--navy);
-  border-radius: var(--r);
-  box-shadow: 8px 8px 0 var(--sh);
-  transform: rotate(var(--rot));
-}
-.brick img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; }
-.kicker { margin: 0 0 .15rem; font-weight: 700; font-size: .9rem; }
-.brick h3 { margin: 0 0 .5rem; font-family: var(--display); font-weight: 400; font-size: 2rem; line-height: 1.1; }
-.brick p { margin: 0 0 1rem; }
-.brick .kicker { margin: 0 0 .15rem; }
-
-.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: auto 0 1rem; padding: 0; list-style: none; }
-.tags li { padding: .15rem .65rem; border: 2px solid currentColor; border-radius: 999px; font-size: .85rem; font-weight: 700; }
-
-.link { align-self: flex-start; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.link:focus-visible { outline-color: var(--pink); }
-.brick:nth-child(2) .link:focus-visible,
-.brick:nth-child(5) .link:focus-visible { outline-color: var(--orange); }
-
-@media (min-width: 40rem) {
-  .brick-grid { grid-template-columns: repeat(2, 1fr); }
-  .brick:last-child { grid-column: 1 / -1; }
-  .brick:nth-child(even) { margin-top: 1.5rem; }
-}
-
-@media (min-width: 64rem) {
-  .projects { grid-template-columns: auto 1fr; gap: 2.5rem; }
-  .vlabel {
-    position: sticky; top: 6rem; align-self: start;
-    writing-mode: vertical-rl; transform: rotate(180deg); font-size: 6.5rem;
-  }
-  .brick-grid { grid-template-columns: repeat(6, 1fr); }
-  .brick:nth-child(-n+3) { grid-column: span 2; margin-top: 0; }
-  .brick:nth-child(2) { margin-top: 2.5rem; }
-  .brick:nth-child(3) { margin-top: .75rem; }
-  .brick:nth-child(n+4) { grid-column: span 3; }
-  .brick:nth-child(4) { margin-top: 0; }
-  .brick:nth-child(5) { margin-top: 2rem; }
-}
-
-/* ---------- About ---------- */
-.about {
-  display: grid; gap: 2.5rem;
-  max-width: var(--maxw); margin: 0 auto;
-  padding: clamp(3.5rem, 7vw, 5.5rem) var(--gutter);
-}
-.about h2, .contact h2 {
-  margin: 0 0 1rem; font-family: var(--display); font-weight: 400;
-  font-size: clamp(2.5rem, 6vw, 3.75rem); line-height: 1.05;
-}
-.about-text p { max-width: 34rem; margin: 0 0 1rem; }
-
-.photos {
-  display: grid; grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: 1rem; aspect-ratio: 1 / 1;
-}
-.photos img { width: 100%; height: 100%; object-fit: cover; border: 2px solid var(--navy); }
-.p-tall { grid-row: 1 / 3; border-radius: 40px 8px 36px 10px; transform: rotate(-2deg); box-shadow: 8px 8px 0 var(--pink); }
-.p-a { border-radius: 10px 32px 8px 28px; transform: rotate(1.8deg); box-shadow: 6px 6px 0 var(--orange); }
-.p-b { border-radius: 30px 8px 34px 10px; transform: rotate(-1deg); box-shadow: 6px 6px 0 var(--mint); }
-
-@media (min-width: 52rem) {
-  .about { grid-template-columns: 1fr 1.1fr; align-items: center; }
-}
-
-/* ---------- Contact ---------- */
-.contact {
-  position: relative;
-  padding: clamp(4.5rem, 8vw, 6.5rem) var(--gutter) clamp(3rem, 7vw, 5rem);
-  background: var(--navy); color: var(--cream);
-  /* jagged, uneven top edge */
-  clip-path: polygon(0 14px, 7% 0, 13% 20px, 24% 6px, 30% 24px, 41% 3px, 47% 18px, 58% 8px, 66% 26px, 73% 2px, 82% 19px, 91% 5px, 100% 22px, 100% 100%, 0 100%);
-}
-.contact-inner { max-width: var(--maxw); margin: 0 auto; }
-.contact p { max-width: 32rem; margin: 0 0 1.5rem; }
-.socials { display: flex; flex-wrap: wrap; gap: 1.5rem; margin: 2rem 0 0; padding: 0; list-style: none; }
-.socials a { font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
-.contact :focus-visible { outline-color: var(--pink); }
-
-/* ---------- Footer ---------- */
-.site-footer {
-  padding: 1.25rem var(--gutter);
-  background: var(--navy); color: var(--mint);
-  border-top: 1px solid rgba(254, 244, 236, .2);
-  font-size: .9rem;
-}
-.site-footer p { margin: 0 auto; max-width: var(--maxw); }
-
-/* ---------- Motion preferences ---------- */
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .slices span { animation: none; }
-  .btn { transition: none; }
-  .btn:hover { transform: none; }
-}
+  <script>
+    const section = document.getElementById('projects');
+    const list = document.getElementById('list');
+    const views = document.querySelectorAll('[data-view]');
+    views.forEach(b => b.addEventListener('click', () => {
+      section.dataset.mode = b.dataset.view;
+      views.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      list.scrollLeft = 0;
+    }));
+    document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
+      list.scrollBy({ left: Number(b.dataset.dir) * list.clientWidth * 0.8, behavior: 'smooth' });
+    }));
+  </script>
+</body>
+</html>
