@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name – Portfolio</title>
-  <meta name="description" content="Portfolio of Your Name.">
+  <title>Kali Jacobs – Portfolio</title>
+  <meta name="description" content="Portfolio of Kali Jacobs.">
   <meta name="theme-color" content="#F5EBE0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="site-header">
-    <a class="logo" href="#home" aria-label="Your Name, home">
+    <a class="logo" href="#home" aria-label="Kali Jacobs, home">
       <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
     </a>
     <nav aria-label="Main">
@@ -40,7 +40,7 @@
       <svg class="tri line" style="--x:78%;--y:84%;--s:1.3rem;--r:170deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
       <div class="hero-text">
         <p class="eyebrow">Portfolio</p>
-        <h1>Hi, I'm Your Name.</h1>
+        <h1>Hi, I'm Kali Jacobs.</h1>
         <p class="intro">Placeholder intro: two or three sentences about who you are, what you make, and what you're looking for.</p>
         <p class="intro">A second short line can go here.</p>
       </div>
@@ -93,7 +93,7 @@
             <div class="copy">
               <p class="kicker">Project 2</p>
               <h3>Unity bear hunt</h3>
-              <p class="sub">Built from scratch</p>
+              <p class="sub">3D adventure</p>
               <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
               <ul class="tags"><li>Unity</li><li>itch.io</li></ul>
               <!-- TODO: link to the project overview page -->
@@ -110,9 +110,10 @@
             </div>
             <div class="copy">
               <p class="kicker">Project 3</p>
-              <h3>Hackathon 2</h3>
+              <h3>SteelHacks 2027</h3>
               <p class="sub">24 hours, team of 3</p>
-              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <p>A 2D sidescroller game created in Unity by a team of 3. The Last Dragon went from a brand new idea to the final showcase in 24 hours. 
+</p>
               <ul class="tags"><li>Unity</li><li>Platformer</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
@@ -128,9 +129,13 @@
             </div>
             <div class="copy">
               <p class="kicker">Project 4</p>
-              <h3>Hackathon 1</h3>
-              <p class="sub">24-hour hackathon</p>
-              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <h3>.
+Loopy
+</h3>
+              <p class="sub">2D plateformer</p>
+              <pA 2D fantasy platform game created in Unity. The player is a knight who must save his village and rescue the Mayor’s daughter. 
+
+</p>
               <ul class="tags"><li>Hackathon</li><li>Fake detector</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
@@ -146,9 +151,10 @@
             </div>
             <div class="copy">
               <p class="kicker">Project 5</p>
-              <h3>High school game</h3>
-              <p class="sub">2D platformer</p>
-              <p>Placeholder text: a sentence or two about what this project is, what you built and what you learned.</p>
+              <h3>SteelHacks 2025</h3>
+              <p class="sub">24 hours, team of 4</p>
+              <p>A fake news detector website user puts in an article and an API scans through looking for keywords and outputs how likely it is to be fake. Created in a team of 4 in 24 hours.  
+</p>
               <ul class="tags"><li>Unity</li><li>2D</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
@@ -179,7 +185,7 @@
           </ul>
         </div>
       </div>
-      <p class="copyright">© 2026 Your Name</p>
+      <p class="copyright">© 2026 Kali Jacobs</p>
     </section>
   </main>
 
@@ -198,3 +204,4 @@
   </script>
 </body>
 </html>
+
