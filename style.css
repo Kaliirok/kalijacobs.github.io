@@ -10,6 +10,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+<style>
+.media.filled { border-style: solid; padding: 0; overflow: hidden; background: #3A2E28; }
+.media.filled img,
+.media.filled video,
+.media.filled iframe { width: 100%; height: 100%; border: 0; object-fit: cover; }
+</style>
+
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -110,7 +117,7 @@
             </div>
             <div class="copy">
               <p class="kicker">Project 3</p>
-              <h3>SteelHacks 2027</h3>
+              <h3>SteelHacks 2026</h3>
               <p class="sub">24 hours, team of 3</p>
               <p>A 2D sidescroller game created in Unity by a team of 3. The Last Dragon went from a brand new idea to the final showcase in 24 hours. 
 </p>
@@ -129,11 +136,11 @@
             </div>
             <div class="copy">
               <p class="kicker">Project 4</p>
-              <h3>.
+              <h3>
 Loopy
 </h3>
               <p class="sub">2D plateformer</p>
-              <pA 2D fantasy platform game created in Unity. The player is a knight who must save his village and rescue the Mayor’s daughter. 
+              <p>A 2D fantasy platform game created in Unity. The player is a knight who must save his village and rescue the Mayor’s daughter. 
 
 </p>
               <ul class="tags"><li>Hackathon</li><li>Fake detector</li></ul>
