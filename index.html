@@ -135,6 +135,12 @@ section[id] { scroll-margin-top: 4.25rem; }
 }
 .media svg { width: 2.2rem; height: 2.2rem; fill: var(--ink); }
 
+/* ---------- Filled media (image / video / YouTube) ---------- */
+.media.filled { display: block; position: relative; border-style: solid; padding: 0; overflow: hidden; background: var(--ink); }
+.media.filled img,
+.media.filled video,
+.media.filled iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+
 /* ---------- Project copy ---------- */
 .kicker { margin: 0 0 .25rem; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
 .copy h3 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: .25rem; }
@@ -286,17 +292,15 @@ section[id] { scroll-margin-top: 4.25rem; }
       <div class="list" id="list">
         <article class="project">
           <div class="project-inner">
-<div class="media filled">
-  <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Space Space Revolution gameplay" allowfullscreen loading="lazy"></iframe>
-</div>
-           
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
             <div class="copy">
               <p class="kicker">Project 1</p>
-              <h3>Space Space Revolution
-</h3>
+              <h3>Space Space Revolution</h3>
               <p class="sub">Arduino and Unity</p>
-              <p>Light based Arduino controller game controller. Using photoresistors the amount of light seen is sent to Unity where it controls movement of player 1 and 2 in an original game. 
-</p>
+              <p>A light-based Arduino game controller. Photoresistors measure the light they see, and that reading is sent to Unity to control the movement of players 1 and 2 in an original game.</p>
               <ul class="tags"><li>Arduino</li><li>Unity</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
@@ -306,17 +310,14 @@ section[id] { scroll-margin-top: 4.25rem; }
 
         <article class="project">
           <div class="project-inner">
-<div class="media filled">
-  <iframe src="https://youtu.be/yjK8ClKftOo" title="Bear hunt gameplay" allowfullscreen loading="lazy"></iframe>
-</div>
-            
+            <div class="media filled">
+<iframe src="https://www.youtube.com/embed/yjK8ClKftOo" title="We're Going On A Bear Hunt gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>              
+            </div>
             <div class="copy">
               <p class="kicker">Project 2</p>
-              <h3>We’re Going On A Bear Hunt
-</h3>
-              <p class="sub">3D adventure game, adaption</p>
-              <p>A 3D adventure/exploration game adapted from the children’s book “We’re Going On A Bear Hunt”. The game is built in Unity and was created in a team of two. 
-</p>
+              <h3>We’re Going On A Bear Hunt</h3>
+              <p class="sub">3D adventure game, adaptation</p>
+              <p>A 3D adventure/exploration game adapted from the children’s book “We’re Going On A Bear Hunt”. The game is built in Unity and was created by a team of two.</p>
               <ul class="tags"><li>Unity</li><li>itch.io</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
@@ -326,16 +327,15 @@ section[id] { scroll-margin-top: 4.25rem; }
 
         <article class="project">
           <div class="project-inner">
-           <div class="media filled">
-  <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Space Space Revolution gameplay" allowfullscreen loading="lazy"></iframe>
-</div>
-
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
             <div class="copy">
               <p class="kicker">Project 3</p>
               <h3>SteelHacks 2026</h3>
               <p class="sub">24 hours, team of 3</p>
-              <p>A 2D sidescroller game created in Unity by a team of 3. The Last Dragon went from a brand new idea to the final showcase in 24 hours. 
-</p>
+              <p>A 2D sidescroller game created in Unity by a team of 3. The Last Dragon went from a brand new idea to the final showcase in 24 hours.</p>
               <ul class="tags"><li>Unity</li><li>Platformer</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
@@ -345,17 +345,16 @@ section[id] { scroll-margin-top: 4.25rem; }
 
         <article class="project">
           <div class="project-inner">
-            <div class="media filled">
-  <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Space Space Revolution gameplay" allowfullscreen loading="lazy"></iframe>
-</div>
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
             <div class="copy">
               <p class="kicker">Project 4</p>
-              <h3>Loopy
-</h3>
+              <h3>Loopy</h3>
               <p class="sub">2D platformer</p>
-              <p>A 2D fantasy platform game created in Unity. Worked on throughout 2024-2025 was my intro to Unity and basic game development on the platform. 
-</p>
-              <ul class="tags"><li>Hackathon</li><li>Fake detector</li></ul>
+              <p>A 2D fantasy platform game created in Unity. I worked on it throughout 2024-2025, and it was my intro to Unity and basic game development.</p>
+              <ul class="tags"><li>Unity</li><li>2D platformer</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
             </div>
@@ -364,17 +363,16 @@ section[id] { scroll-margin-top: 4.25rem; }
 
         <article class="project">
           <div class="project-inner">
-            <div class="media filled">
-  <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" title="Space Space Revolution gameplay" allowfullscreen loading="lazy"></iframe>
-</div>
-
+            <div class="media" role="img" aria-label="Placeholder for a project image or video">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg>
+              <span>Image or video</span>
+            </div>
             <div class="copy">
               <p class="kicker">Project 5</p>
-              <h3>Lens
-</h3>
+              <h3>Lens</h3>
               <p class="sub">24 hour hackathon, team of 4</p>
-              <p>A fake news detector website user puts in an article and an API scans through looking for keywords and outputs how likely it is to be fake. Created in a team of 4 in 24 hours.</p>
-              <ul class="tags"><li>Unity</li><li>2D</li></ul>
+              <p>A fake news detector website. The user enters an article, and an API scans it for keywords and outputs how likely it is to be fake. Created by a team of 4 in 24 hours.</p>
+              <ul class="tags"><li>Hackathon</li><li>Fake detector</li></ul>
               <!-- TODO: link to the project overview page -->
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
             </div>
