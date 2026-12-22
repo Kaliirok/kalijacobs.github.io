@@ -230,8 +230,23 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <p class="eyebrow">Overview · Project 1</p>
           <h1>Space Space Revolution</h1>
           <p class="sub">Arduino and Unity</p>
-          <p>A light-based Arduino game controller. Photoresistors measure the light they see, and that reading is sent to Unity to control the movement of players 1 and 2 in an original game.</p>
-          <p>Placeholder text: add a second paragraph about the goal, your role, and who you worked with.</p>
+          <p>Collaborators: Nyla Blitz (website)</p>
+          <p>Timeline: November 2026→December 2026</p>
+          <p>This project is a video game controller that connects to an original unity game. 
+            For this project we wanted to create a uniquely competitive multi-player controller 
+            that requires not only gaming skills but adds an element of physical and tactile 
+            difficulty. By adding extra elements of competition and making you play against a 
+            second person, it became so much more interactive and invariably made everyone 
+            competitive after no more than a few seconds, which was exactly our goal.</p>
+          <p>The controller is 3D printed, inside the holes are 6 photoresistors each connected to a different action, 
+            player 1 shoot, player 1 left, player 1 right, player 2 shoot, player 2 left, player 2 right. The player’s 
+            ship is always in a forward motion; the users can only control left/right and shoot. The photoresistors are 
+            calibrated at the start of the game so they adjust to the light of the room and then work by the player 
+            covering and uncovering the holes in the controller. When the photoresistors are covered it sends a letter 
+            (“a”, “w”, “d”, etc)  to Unity which reads the letters using a serial port. They are then converted into 
+            boolean expressions and control player movement from 2 monobehavior scripts (player 1 and player 2). When 
+            the photoresistors are no longer covered it stops sending the letter to Unity and the boolean is set back 
+            to false and the player stops moving or shooting in that direction. </p>
         </div>
         <div class="art" aria-hidden="true">
           <svg class="deco tri f1" style="--x:12%;--y:14%;--s:1.6rem;--r:-10deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -250,6 +265,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
       <span class="wave" aria-hidden="true"></span>
     </div>
 
+    /* ---------- Step 1 ---------- */
     <section class="steps">
         <article class="step">
           <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -260,8 +276,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
             <div class="copy">
               <p class="kicker">Step 1</p>
-              <h3>Step 1 title</h3>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Step 1: Project Pitch</h3>
+              <p>Roles:</p>
+              <p>Myself: presenting, troubleshooting and course correcting</p>
+              <p>Nyla: original idea, presenting, drawing storyboard, troubleshooting and course correcting</p>
+              <p>To start out the project we needed to pitch our ideas to our class and 
+                professors in a short powerpoint/slides presentation. We would receive 
+                live feedback and questions from both the professors (2, and the TA) and 
+                the class. Originally we were going to use a car racing game to connect 
+                to the control, but after the project pitch, the feedback was that a two 
+                player game, perhaps with space ships (because it makes more sense to pilot a 
+                spaceship with light then a car), would be more entertaining and more competitive. 
+                In our original idea we were going to take a previously-made game and keyboard-map 
+                our controller to it using python. After the pitch we decided to create our 2 player 
+                game from scratch, and we went with a shooting game rather than a racing game</p>
             </div>
           </div>
         </article>
