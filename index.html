@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#F5EBE0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Young+Serif:opsz,wght@9..144,400;9..144,600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
 /* ---------- Tokens (Soft Sand palette + one dark ink for text) ---------- */
 :root {
@@ -42,7 +42,7 @@ body {
 }
 
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .skip { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--cream); padding: .6rem 1rem; z-index: 30; }
@@ -98,31 +98,17 @@ section[id] { scroll-margin-top: 4.25rem; }
   .squiggle { width: 12rem; }
 }
 
-/* ---------- Toggle bar ---------- */
-.toggle-bar {
+/* ---------- Divider bar between intro and projects ---------- */
+.projects-bar {
   position: relative; z-index: 2;
   display: flex; align-items: center; justify-content: center; gap: 1rem;
   padding: .9rem var(--gutter);
   background: var(--sand);
   border-block: 2px solid var(--ink);
 }
-.toggle { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; background: var(--cream); }
-.toggle button {
-  font: inherit; font-weight: 700; color: var(--ink);
-  padding: .5rem 1.4rem; border: 0; background: transparent; cursor: pointer;
-}
-.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
-.toggle button:not([aria-pressed="true"]):hover { background: var(--blush); }
-.toggle button:focus-visible { outline-offset: -5px; outline-color: var(--cream); }
-.toggle button:not([aria-pressed="true"]):focus-visible { outline-color: var(--ink); }
-
-.arrows { display: none; gap: .4rem; }
-.arrows button {
-  width: 2.6rem; height: 2.6rem; font: inherit; font-size: 1.2rem; font-weight: 700; color: var(--ink);
-  border: 2px solid var(--ink); border-radius: 50%; background: var(--cream); cursor: pointer;
-}
-.arrows button:hover { background: var(--clay); }
-.projects[data-mode="awesome"] .arrows { display: flex; }
+.projects-bar h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+.projects-bar svg { width: 1.1rem; height: 1.1rem; fill: var(--ink); }
+.projects-bar svg:last-child { transform: rotate(180deg); }
 
 /* ---------- Media placeholder box ---------- */
 .media {
@@ -136,8 +122,7 @@ section[id] { scroll-margin-top: 4.25rem; }
 .media svg { width: 2.2rem; height: 2.2rem; fill: var(--ink); }
 
 /* ---------- Filled media (image / video / YouTube) ---------- */
-
-.media.filled { display: block; position: relative; border: 3px dotted var(--ink); padding: 0; overflow: hidden; background: var(--sand); }
+.media.filled { display: block; position: relative; border: 3px dotted var(--ink); padding: 0; overflow: hidden; background: var(--clay); }
 .media.filled img,
 .media.filled video,
 .media.filled iframe {
@@ -158,7 +143,7 @@ section[id] { scroll-margin-top: 4.25rem; }
 .overview:hover { text-decoration-thickness: 4px; }
 
 /* ---------- Classic mode: zig-zag rows with slanted dividers ---------- */
-.projects[data-mode="classic"] .project {
+.projects .project {
   position: relative;
   padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) calc(clamp(2.5rem, 6vw, 4rem) + var(--cut));
   background: var(--bg);
@@ -167,47 +152,24 @@ section[id] { scroll-margin-top: 4.25rem; }
 .project:nth-child(even) { --bg: var(--blush); --next: var(--cream); }
 .project:last-child { --next: var(--clay); }
 
-.projects[data-mode="classic"] .project::after {
+.projects .project::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--cut);
   background: var(--next);
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
-.projects[data-mode="classic"] .project:nth-child(even)::after { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.projects .project:nth-child(even)::after { clip-path: polygon(0 0, 100% 100%, 0 100%); }
 
-.projects[data-mode="classic"] .project-inner {
+.projects .project-inner {
   display: grid; gap: 1.5rem 3.5rem; align-items: center;
   max-width: var(--maxw); margin: 0 auto;
 }
 
 @media (min-width: 44rem) {
-  .projects[data-mode="classic"] .project-inner { grid-template-columns: 1fr 1fr; }
-  .projects[data-mode="classic"] .project:nth-child(odd) .media { order: 2; }
-  .projects[data-mode="classic"] .project:nth-child(even) .media { order: 0; }
-  .projects[data-mode="classic"] .copy { order: 1; }
+  .projects .project-inner { grid-template-columns: 1fr 1fr; }
+  .projects .project:nth-child(odd) .media { order: 2; }
+  .projects .project:nth-child(even) .media { order: 0; }
+  .projects .copy { order: 1; }
 }
-
-/* ---------- Awesome mode: tilted cards in a swipeable row ---------- */
-.projects[data-mode="awesome"] .list {
-  display: flex; gap: 1.5rem;
-  overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 2.5rem var(--gutter) 3rem;
-  background: var(--fog);
-  scrollbar-color: var(--ink) var(--sand);
-}
-.projects[data-mode="awesome"] .project {
-  flex: 0 0 min(82vw, 23rem);
-  scroll-snap-align: center;
-  padding: 1rem;
-  background: var(--cream);
-  border: 2px solid var(--ink);
-  border-radius: 22px;
-  box-shadow: 7px 7px 0 var(--clay);
-  transform: rotate(-1.4deg);
-}
-.projects[data-mode="awesome"] .project:nth-child(even) { transform: rotate(1.4deg); background: var(--blush); }
-.projects[data-mode="awesome"] .project-inner { display: grid; gap: 1.1rem; }
-.projects[data-mode="awesome"] .media { background: var(--sand); }
-.projects[data-mode="awesome"] .copy h3 { font-size: 1.8rem; }
 
 /* ---------- About / Contact ---------- */
 .about { background: var(--clay); padding: clamp(3rem, 7vw, 5rem) var(--gutter) 1.5rem; }
@@ -270,9 +232,8 @@ section[id] { scroll-margin-top: 4.25rem; }
       <div class="hero-text">
         <p class="eyebrow">Portfolio</p>
         <h1>Hi, I'm Kali Jacobs.</h1>
-        <p class="intro">I am a student at the University of Pittsburgh double majoring in computer science and digital narrative and interactive design. I mainly make games in Unity and gadgets to control them, and participate in various hackathons. 
-</p>
-        <p class="intro">I’m looking for game development or software roles. </p>
+        <p class="intro">I am a student at the University of Pittsburgh double majoring in computer science and digital narrative and interactive design. I mainly make games in Unity and gadgets to control them, and participate in various hackathons.</p>
+        <p class="intro">I’m looking for game development or software roles.</p>
       </div>
       <svg class="spiral" viewBox="0 0 200 200" aria-hidden="true">
         <path d="M100.0 100.0 L100.1 99.4 L100.3 98.9 L100.6 98.4 L101.0 98.0 L101.6 97.7 L102.2 97.5 L102.9 97.4 L103.7 97.4 L104.4 97.6 L105.2 98.0 L106.0 98.5 L106.7 99.1 L107.3 99.9 L107.8 100.9 L108.2 101.9 L108.4 103.1 L108.5 104.3 L108.4 105.6 L108.1 106.9 L107.6 108.3 L106.9 109.6 L105.9 110.8 L104.8 112.0 L103.5 113.0 L102.0 113.9 L100.3 114.6 L98.5 115.1 L96.6 115.3 L94.6 115.3 L92.6 115.1 L90.5 114.5 L88.5 113.7 L86.5 112.6 L84.6 111.3 L82.9 109.6 L81.4 107.7 L80.0 105.6 L79.0 103.2 L78.2 100.7 L77.7 98.0 L77.5 95.3 L77.7 92.4 L78.3 89.6 L79.2 86.7 L80.5 84.0 L82.2 81.4 L84.2 78.9 L86.6 76.7 L89.2 74.8 L92.2 73.1 L95.4 71.8 L98.7 70.9 L102.3 70.4 L105.9 70.3 L109.6 70.7 L113.3 71.6 L116.9 72.9 L120.4 74.7 L123.6 76.9 L126.7 79.6 L129.4 82.6 L131.8 86.0 L133.8 89.8 L135.3 93.8 L136.4 98.0 L136.9 102.4 L136.9 106.9 L136.3 111.5 L135.2 116.0 L133.5 120.4 L131.3 124.6 L128.5 128.5 L125.2 132.2 L121.5 135.5 L117.3 138.3 L112.8 140.6 L107.9 142.4 L102.8 143.6 L97.6 144.2 L92.2 144.1 L86.8 143.4 L81.5 142.0 L76.3 140.0 L71.3 137.3 L66.7 134.0 L62.4 130.1 L58.6 125.7 L55.3 120.8 L52.6 115.5 L50.5 109.8 L49.2 103.8 L48.5 97.7 L48.6 91.5 L49.5 85.2 L51.1 79.1 L53.4 73.1 L56.6 67.4 L60.4 62.0 L64.9 57.1 L69.9 52.7 L75.6 49.0 L81.7 45.9 L88.2 43.5 L95.0 42.0 L102.0 41.2 L109.1 41.3 L116.2 42.3 L123.2 44.1 L130.0 46.8 L136.5 50.3 L142.6 54.7 L148.1 59.7 L153.1 65.5 L157.3 71.8 L160.8 78.7 L163.5 86.0 L165.2 93.6 L166.1 101.5 L166.0 109.5 L164.9 117.5 L162.9 125.3 L159.9 132.9 L156.0 140.2 L151.2 147.0 L145.5 153.2 L139.2 158.7 L132.1 163.5 L124.5 167.4 L116.3 170.4 L107.8 172.4 L99.1 173.4 L90.3 173.3 L81.4 172.2 L72.7 169.9 L64.3 166.7 L56.2 162.4 L48.7 157.1 L41.8 150.9 L35.7 143.9 L30.4 136.1 L26.0 127.7 L22.7 118.8 L20.5 109.5 L19.3 99.9 L19.4 90.2 L20.6 80.5 L23.0 70.9 L26.5 61.6 L31.2 52.8 L36.9 44.5 L43.6 36.9 L51.2 30.2 L59.7 24.4 L68.8 19.5 L78.6 15.9 L88.7 13.3 L99.2 12.0" pathLength="1"/>
@@ -283,28 +244,22 @@ section[id] { scroll-margin-top: 4.25rem; }
     </section>
 
     <!-- VIEW TOGGLE + PROJECTS -->
-    <section class="projects" id="projects" data-mode="classic">
-      <div class="toggle-bar">
-        <div class="toggle" role="group" aria-label="Project display">
-          <button type="button" data-view="classic" aria-pressed="true">Classic</button>
-          <button type="button" data-view="awesome" aria-pressed="false">Awesome</button>
-        </div>
-        <div class="arrows">
-          <button type="button" data-dir="-1" aria-label="Scroll projects left">&larr;</button>
-          <button type="button" data-dir="1" aria-label="Scroll projects right">&rarr;</button>
-        </div>
+    <section class="projects" id="projects">
+      <div class="projects-bar">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+        <h2>Projects</h2>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
       </div>
 
-      
-      <!--This is space space Revoltuion -->
       <div class="list" id="list">
+
+        <!-- Space Space Revolution -->
         <article class="project">
           <div class="project-inner">
             <div class="media filled">
-  <iframe src="https://www.youtube.com/embed/C34vPln10h8" title="Project name gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-</div>
+              <iframe src="https://www.youtube.com/embed/C34vPln10h8" title="Space Space Revolution gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
             <div class="copy">
-              
               <h3>Space Space Revolution</h3>
               <p class="sub">Arduino and Unity</p>
               <p>A light-based Arduino game controller. Photoresistors measure the light they see, and that reading is sent to Unity to control the movement of players 1 and 2 in an original game.</p>
@@ -313,19 +268,15 @@ section[id] { scroll-margin-top: 4.25rem; }
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
-
-
-
-          
-  <!--This is we're going on a bear hunt -->
         </article>
+
+        <!-- We’re Going On A Bear Hunt -->
         <article class="project">
           <div class="project-inner">
             <div class="media filled">
-<iframe src="https://www.youtube.com/embed/yjK8ClKftOo" title="We're Going On A Bear Hunt gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>              
+              <iframe src="https://www.youtube.com/embed/yjK8ClKftOo" title="We’re Going On A Bear Hunt gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
             </div>
             <div class="copy">
-              
               <h3>We’re Going On A Bear Hunt</h3>
               <p class="sub">3D adventure game, adaptation</p>
               <p>A 3D adventure/exploration game adapted from the children’s book “We’re Going On A Bear Hunt”. The game is built in Unity and was created in a team of two.</p>
@@ -334,17 +285,15 @@ section[id] { scroll-margin-top: 4.25rem; }
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
-
-<!--This is The last dragon -->
         </article>
+
+        <!-- The Last Dragon -->
         <article class="project">
           <div class="project-inner">
             <div class="media filled">
-  <iframe src="https://www.youtube.com/embed/Q-cjiChzxg0" title="Project name gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-</div>
-
+              <iframe src="https://www.youtube.com/embed/Q-cjiChzxg0" title="The Last Dragon gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
             <div class="copy">
-              
               <h3>The Last Dragon</h3>
               <p class="sub">24 hours, team of 3</p>
               <p>A 2D sidescroller game created in Unity by a team of 3. The Last Dragon went from a brand new idea to the final showcase in 24 hours.</p>
@@ -353,18 +302,15 @@ section[id] { scroll-margin-top: 4.25rem; }
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
-
-
-  <!--This is Loopy -->
         </article>
 
+        <!-- Loopy -->
         <article class="project">
           <div class="project-inner">
             <div class="media filled">
-  <iframe src="https://www.youtube.com/embed/Wdi4_36VhMA" title="Project name gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-</div>
+              <iframe src="https://www.youtube.com/embed/Wdi4_36VhMA" title="Loopy gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
             <div class="copy">
-              
               <h3>Loopy</h3>
               <p class="sub">2D platformer</p>
               <p>A 2D fantasy platform game created in Unity. I worked on it throughout 2024-2025, and it was my intro to Unity and basic game development.</p>
@@ -373,19 +319,15 @@ section[id] { scroll-margin-top: 4.25rem; }
               <a class="overview" href="#">Overview <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
-
-
-
-<!--This is Lens -->
         </article>
 
+        <!-- Lens -->
         <article class="project">
           <div class="project-inner">
-           <div class="media filled">
-  <iframe src="https://www.youtube.com/embed/rIl2IkrCz_Y" title="Project name gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-</div>
+            <div class="media filled">
+              <iframe src="https://www.youtube.com/embed/rIl2IkrCz_Y" title="Lens gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
             <div class="copy">
-              
               <h3>Lens</h3>
               <p class="sub">24 hour hackathon, team of 4</p>
               <p>A fake news detector website. The user enters an article, and an API scans it for keywords and outputs how likely it is to be fake. Created by a team of 4 in 24 hours.</p>
@@ -404,22 +346,20 @@ section[id] { scroll-margin-top: 4.25rem; }
       <div class="about-inner">
         <div class="about-text">
           <h2>About</h2>
-          <p>I’m Kali Jacobs, I’m a sophomore at the University of Pittsburgh double majoring in 
-            Computer Science and Digital Narrative and Interactive Design. The second one sounds 
-            long and confusing right? The students at school don’t even know what it is, really 
-            it’s a bunch of tracks in UI/UX, critical making, game design, and user accessibility. 
-            I am on the game design track paired with a CS degree for a more technical background 
-            that can be applied to other projects. I work mostly on short games in Unity for school 
-            and for fun. To do both majors I also have projects using MIPS (assembly), Java 
-            (LWZ compression, cybersecurity graph, etc). In Unity I specifically work on level design, enemy interaction, and animation. </p>
-          
+          <p>I’m Kali Jacobs, I’m a sophomore at the University of Pittsburgh double majoring in
+            Computer Science and Digital Narrative and Interactive Design. The second one sounds
+            long and confusing right? The students at school don’t even know what it is, really
+            it’s a bunch of tracks in UI/UX, critical making, game design, and user accessibility.
+            I am on the game design track paired with a CS degree for a more technical background
+            that can be applied to other projects. I work mostly on short games in Unity for school
+            and for fun. To do both majors I also have projects using MIPS (assembly), Java
+            (LWZ compression, cybersecurity graph, etc). In Unity I specifically work on level design, enemy interaction, and animation.</p>
+
           <p>I am looking for project based internships in Summer 2027 to grow my skills. Mainly in game design or creative work.
-            I am open to all work and would like to branch out my skill set. 
-</p>
+            I am open to all work and would like to branch out my skill set.</p>
         </div>
         <div class="contact" id="contact">
           <h2>Contact</h2>
-          <!-- TODO: replace with your real email, résumé and links -->
           <a class="btn" href="mailto:alireneejacobs@gmail.com">alireneejacobs@gmail.com</a>
           <a class="btn btn-line" href="Resume.pdf">Download resume</a>
           <ul class="socials">
@@ -433,20 +373,5 @@ section[id] { scroll-margin-top: 4.25rem; }
       <p class="copyright">© 2026 Kali Jacobs</p>
     </section>
   </main>
-
-  <script>
-    const section = document.getElementById('projects');
-    const list = document.getElementById('list');
-    const views = document.querySelectorAll('[data-view]');
-    views.forEach(b => b.addEventListener('click', () => {
-      section.dataset.mode = b.dataset.view;
-      views.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      list.scrollLeft = 0;
-    }));
-    document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => {
-      list.scrollBy({ left: Number(b.dataset.dir) * list.clientWidth * 0.8, behavior: 'smooth' });
-    }));
-  </script>
 </body>
 </html>
-
