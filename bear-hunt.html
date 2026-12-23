@@ -84,7 +84,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   width: calc(100% - 1.4rem); height: calc(100% - 1.4rem);
   border: 0; border-radius: 8px; object-fit: cover;
 }
-
+.media.filled:has(img) { aspect-ratio: auto; }
+.media.filled img { position: static; display: block; width: calc(100% - 1.4rem); height: auto; margin: .7rem; object-fit: contain; }
 /* ---------- Project video ---------- */
 .project-hero { padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) 0; }
 .project-hero .media { max-width: var(--maxw); margin: 0 auto; aspect-ratio: 16 / 9; }
@@ -275,7 +276,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <div class="step-inner">
            <div class="media filled">
   <img src="StoryBoard" alt="Describe what the photo shows" loading="lazy">
+             
 </div>
+            
             <div class="copy">
               <p class="kicker">Step 1</p>
               <h3>StoryBoard</h3>
