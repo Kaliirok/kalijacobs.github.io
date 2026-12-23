@@ -230,8 +230,23 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <p class="eyebrow">Overview · Project 2</p>
           <h1>We’re Going On A Bear Hunt</h1>
           <p class="sub">3D adventure game, adaptation</p>
-          <p>A 3D adventure/exploration game adapted from the children’s book “We’re Going On A Bear Hunt”. The game is built in Unity and was created in a team of two.</p>
-          <p>Placeholder text: add a second paragraph about the goal, your role, and who you worked with.</p>
+          <p>Collaborators: Nyla Blitz (website)</p>
+<p>Timeline: September 2026→October 2026</p>
+          <p>For this project, we worked in teams of two to adapt a children’s book into a video game. 
+            We chose to adapt the book “We’re Going on a Bear Hunt”. In the book, the characters go
+            through different environments while tracking a bear. Once they find the bear, they get 
+            scared and run all the way back home. We decided to adapt it into a 3D adventure questing 
+            game where the character must go through various levels, gather supplies, and face the bear 
+            in the last level.  
+</p>
+          <p>We implemented 3 of the environments from the book: the mud, forest, and cave. 
+            The player starts in the mud, travels through the forest, and finds the bear in 
+            the cave. Quests send them back through the various levels. Little gnomes are 
+            scattered throughout the levels who give the players hints on what to do or 
+            supplies in exchange for objects. The final objective is to find the bear and 
+            bring it a fish from the original starting level; if the player shows up without 
+            a fish and tries to attack the bear, they will die, and the game will restart.
+</p>
         </div>
         <div class="art" aria-hidden="true">
           <svg class="deco tri f1" style="--x:12%;--y:14%;--s:1.6rem;--r:-10deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -250,6 +265,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
       <span class="wave" aria-hidden="true"></span>
     </div>
 
+    <!----STEP 1 --->
     <section class="steps">
         <article class="step">
           <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -260,12 +276,36 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
             <div class="copy">
               <p class="kicker">Step 1</p>
-              <h3>Step 1 title</h3>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>StoryBoard</h3>
+              <p>Roles:</p>
+              <p>Myself: brainstorming and storyboarding</p>
+              <p>Nyla: brainstorming and storyboarding</p>
+              <p>Before we even started in Unity, we needed to plan what we were doing. 
+                We needed to figure out how and what we wanted to take from the book 
+                “We’re Going on a Bear Hunt” and what to change to make it more appropriate 
+                for an adventure game. We went through all the environments of the book and 
+                selected three (due to the short time frame, we couldn’t implement all the 
+                levels; quality over quantity). We also decided to add little gnomes to help 
+                the player throughout the game. We wanted the mud to be the starting level;
+                it would have some enemies, and the mud would slow the player down. It would
+                also have shells that the player would trade with the gnomes in the forest. 
+                The mud seemed easiest to implement and the best entrance for the player into 
+                the world. The forest would be the second level. In the forest there would be a 
+                secret hidden level, the dungeon. The player would grab a glowing mushroom to 
+                see in the cave, and a sword either traded with the gnome or found in the 
+                dungeon from the forest level. The player would have to take the sword and 
+                go back to the mud and kill a fish to bring to the bear. The last level is a
+                cave. I would set up the cave to be a kind of maze. When the player doesn’t 
+                have the mushroom, it is completely dark, and they will get lost (I got lost 
+                and I made it). If they have the mushroom, it will light up the maze. 
+                Once the storyboard and its incredible drawings were complete, we could start on the Unity greybox!
+</p>
             </div>
           </div>
         </article>
 
+
+       <!----STEP 2 --->
         <article class="step">
           <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
           <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
@@ -276,12 +316,25 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
             <div class="copy">
               <p class="kicker">Step 2</p>
-              <h3>Step 2 title</h3>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>GreyBox: GitHub</h3>
+              <p>Roles:</p>
+              <p>Myself: troubleshooting, fixing folders</p>
+              <p>Nyla: troubleshooting, finding missing work</p>
+              <p>To start the greybox, we needed GitHub working. Both Nyla and I were new to 
+                GitHub and tried our best to avoid it. However, for this project we needed 
+                to use GitHub to share and save work. And after about 4 hours of trouble shooting, 
+                my work was saved in the wrong folder and Nyla’s  never appeared. We got it fixed. 
+                We did a bunch of tests where we made circles and put them in the test scene. 
+                We pushed them around to see if the other person could see the circle on their 
+                end and interact with it. By the end, we had far too many test shapes. But we 
+                got it working. Once we knew that it would share and save, we started working on player movement.
+</p>
             </div>
           </div>
         </article>
 
+
+    <!----STEP 3 --->
         <article class="step">
           <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
           <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -291,12 +344,28 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
             <div class="copy">
               <p class="kicker">Step 3</p>
-              <h3>Step 3 title</h3>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>GreyBox: PlayerMovement</h3>
+              <p>Roles:</p>
+              <p>Myself:  implementing player movement</p>
+              <p>Nyla: feedback</p>
+              <p>One of the requirements for the game was that it had to be a first-person shooter POV. 
+                I am used to making 2D games where the player can always see the character, and I can
+                always see the character for debugging, so this was new. I found a video that walked 
+                through how to make player movement using raycasting and was able to implement it and 
+                get our player moving. Later I had to change it to colliders instead of raycasting due
+                to the variety of levels and different grounds. I also used a cylinder to represent the 
+                player that would later have to be deleted so we could easily see it in environments 
+                and speed-run troubleshooting. After the basic movement was set, I added jumping. 
+                This was a process because the player would constantly jump too high, and when it was not 
+                on the ground, changing the movement from raycasting to colliders fixed the glitch. Then
+                I added sprinting, and finally slow movement in the mud.
+</p>
             </div>
           </div>
         </article>
 
+
+<!-----STEP 4--->
         <article class="step">
           <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
           <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
@@ -307,12 +376,33 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
             <div class="copy">
               <p class="kicker">Step 4</p>
-              <h3>Step 4 title</h3>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>GreyBox: Mud</h3>
+              <p>Roles:</p>
+              <p>Myself: level design, gators and platform movement, gates, gnomes</p>
+              <p>Nyla: feedback, gnomes, bear prints</p>
+              <p>The starting level is the mud. From the storyboard, we knew it would be a plane with rivers 
+                flowing through. The rivers would have fish (pink circles) and alligators (green rectangle, 
+                circle head). We took inspiration from Crossy Road, and we wanted our player to ride on the 
+                back of the alligators. Since walking in the mud was so slow, the alligators would be a fast 
+                way through the level, as the player could hop from gator to gator until the end of the map
+                and the gate to the forest. However, I wanted to add a challenge: the player could stand on
+                the back of the alligator, but if they touched the head, they would die and respawn. Using a 
+                walkthrough video on moving platforms in 3D Unity, I was able to adapt it to our project and 
+                we had working platforms that the player could jump on and off and ride through the mud. This 
+                level also had shells which I set up to be triggered by a collider when the player came into 
+                contact. Once triggered, it set a static variable (so it stayed throughout the scenes) to the
+                next number; once the player found three shells, they could trade for the sword. There was an 
+                issue almost immediately: the shells would not despawn fast enough, and the counter would go up 
+                by two instead of one because it still saw the shell. I put it on the issues tab for later. At 
+                the start of this level, we also implemented a gnome that took the screen to a title card 
+                explaining to the player what their objective was, which is to follow the bear prints.  
+</p>
             </div>
           </div>
         </article>
 
+
+      <!---- STEP 5 --->
         <article class="step">
           <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
           <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -322,12 +412,32 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
             <div class="copy">
               <p class="kicker">Step 5</p>
-              <h3>Step 5 title</h3>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>GreyBox: Forest</h3>
+               <p>Roles:</p>
+              <p>Myself: feedback, gates, gnomes</p>
+              <p>Nyla: level design, mushrooms, gnomes</p>
+              <p>The forest was the second level. It features a path through the forest of cylinder 
+                trees to the cave gate. In the forest, there was another gnome who would trade shells 
+                for a sword. At this point, we didn’t have a sword asset, so we just set a boolean in
+                the player script to true. When it was true, the player could go back to the mud and 
+                kill the fish. Later we needed to add a sword asset and have it move with the player's 
+                vision. The glowing mushroom, which is necessary for the cave, was a circle with a 
+                collider that, if collided with, would change a static boolean.  The forest contained 
+                three gates, one back to the mud, one to the cave, and one to the dungeon. So far none 
+                of them were working, and we had a separate player in each environment. But that had to
+                be fixed before the greybox was due. I was in charge of player transportation, and for 
+                this I used something I learned in 2D Unity in high school where when the player hits a
+                collider tagged, in this case, gate, it changes the scene and then changes the player 
+                coordinates in the world at the same time to match the new scene. After several tests, 
+                all the gates worked, so we could move on to the next levels.
+</p>
             </div>
           </div>
         </article>
 
+
+
+      <!---STEP 6--->
         <article class="step">
           <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
           <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
@@ -338,12 +448,267 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
             <div class="copy">
               <p class="kicker">Step 6</p>
-              <h3>Step 6 title</h3>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>GreyBox: Dungeon</h3>
+              <p>Roles:</p>
+              <p>Myself: feedback, gates</p>
+              <p>Nyla: level design, sword</p>
+              <p>The dungeon was never included in the original book, but we thought it would be a fun 
+                addition to our game world and a great place to put an alternative place for the sword. 
+                In the dungeon, the player (as they are supposed to be a child, like they are in the book)
+                can fit through the cell bars and explore the dungeon fully. By slipping through the bars, 
+                the player is able to get into a cell that contains a sword (which is perfectly acceptable 
+                for a child to have). The sword had a collider, and like the gnome in the forest, it would 
+                also change the boolean to be true, so when they went to the mud to kill the fish, it would
+                add the fish to the player assets. We did have issues with this level's floor where the player 
+                kept falling through it, another reason I switched from raycasting to colliders, which mitigated 
+                the problem.
+</p>
             </div>
           </div>
         </article>
 
+
+
+      <!--- STEP 7--> 
+      <!----STEP 7--->
+    <section class="steps">
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 7</p>
+              <h3>GreyBox: Cave</h3>
+              <p>Roles:</p>
+              <p>Myself: level design, gates, gnomes</p>
+              <p>Nyla: glowing mushrooms, ceiling, gnomes</p>
+              <p>The final level was the cave. The cave would feature a maze, and in the center of the maze would be the bear. 
+                To start the level, we added another gnome; this gnome would say that the bear is in the cave and is hungry.
+                The player must remember the fish from the first level and go back and get it to feed the bear. The sword we 
+                added is to kill the fish as said above, but we also wanted it to be a red herring. The player may think they 
+                are supposed to get it to kill the bear, but really it is used to befriend the bear to win.
+
+                We didn’t have a light source yet, so we decided that the easiest way to implement 
+                the mushroom for the cave would be to add a ceiling to the maze. When the boolean is 
+                false, the ceiling stays, and the maze is dark. When it is true, the ceiling is set to 
+                false, and the light leaks through. The last thing I did was make sure the player couldn’t
+                use the left-hand rule to get through the maze. I wanted it to be almost impossible 
+                without the mushroom, and from all the playtesters we got who tried to brute force it, 
+                it was. They failed every time; they didn’t end up finding the bear; they ended up looping 
+                around and finding the entrance again.
+
+</p>
+            </div>
+          </div>
+        </article>
+
+
+
+
+
+
+<!---- Step 8 -->
+      
+<article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 9</p>
+              <h3>Creating the final</h3>
+              
+              <p>From the greybox stage, we had all the implementation working. 
+                The player could beat the game. However, nothing looked good; it 
+                was time to find assets, fix the glitches, and do all the small 
+                steps to make it a fully working game ready for demo day.
+</p>
+            </div>
+          </div>
+        </article>
+
+
+      <!---Step 9-->
+      <!----STEP 3 --->
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 9</p>
+              <h3>Creating Final: GitHub</h3>
+              <p>Roles:</p>
+              <p>Myself: fixing the deletion</p>
+              <p>Nyla: emotional support/sleeping</p>
+              <p>The git issues presented throughout the project. The worst of it was when
+                there was a merge conflict that I pushed anyway. Deleted the whole fully
+                finished mud level. Luckily, I never delete anything on purpose for this
+                reason and was able to go to a previous branch of a mostly finished mud and 
+                merge that into main, read through the merge errors, fix them (this time) and
+                save the mud. The branch that held the fully working mud level couldn’t be 
+                merged without errors, but I was able to copy and paste everything that was
+                not in the previous branch into main. So always read the merge conflicts even
+                if it is 11 at night and you want to go to sleep, because if you don’t, then 
+                you’re up until 3 fixing it. It’s one of those mistakes you only make once and
+                learn immediately never to do it again.
+</p>
+            </div>
+          </div>
+        </article>
+
+
+
+<!---STEP 10 -->
+      <!-----STEP 4--->
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 10</p>
+              <h3>Creating Final: PlayerMovement</h3>
+              <p>Roles:</p>
+              <p>Myself: player glitches</p>
+              <p>Nyla: sword implementation and debugging, assets</p>
+              <p>The one thing we didn’t have in the greybox was the sword. We had a grey cylinder
+                to represent it in the dungeon for the player to grab, and that was it. Nyla worked
+                through getting the sword asset and adding it into the dungeon and fixing the new 
+                colliders. Now was the hard part, which was attaching the sword to the player, 
+                animating it, and having it travel through the scenes with the player. After much
+                trial and error, the solution was to set a sword that was always attached to the 
+                player whether they had found or traded for it or not. Originally, its active status
+                would just be set to false. Then when traded or collided with the would change to true
+                and it would appear like the player just acquired the sword. She also added the sword 
+                animations so it would swing when attacking. The last step for the player was to delete
+                the blue cylinder. It would occasionally pop up in the player's vision depending on the 
+                camera angle, and we couldn’t have that. After setting its state to off (so I could turn
+                it back on if needed, which was safer than deleting), I needed to reorganize the camera 
+                and the hierarchy that had been attached to the cylinder to be attached to the empty 
+                player object. Once that was done, what was left was messing with the gates to make 
+                sure the player landed in the right location at the right time.
+</p>
+            </div>
+          </div>
+        </article>
+      
+
+
+  <!---- Step 11 -->
+ <!---- STEP 5 --->
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 11</p>
+              <h3>Creating Final: Gnomes</h3>
+               <p>Roles:</p>
+              <p>Myself:  player spawning</p>
+              <p>Nyla: 3D modeling, gnome asset adding</p>
+              <p>In order for the game to work, we needed something to give the player hints and materials,
+                so we decided on little gnomes. In the greybox, they were red cylinders, but that wouldn’t
+                work for the final. We decided to 3D model them in Blender. Nyla worked through 3 different 
+                iterations with small changes to each; then we picked the favorite to add into the game.
+                After adding them, she discovered that one of the Blender materials caused the gnomes to 
+                glow in Unity, which would be helpful later. Once all the gnomes were in position, I edited
+                the player spawning. When the player would talk to a gnome, it would jump into a different
+                scene and then jump back into the level, so it involved a lot of trial and error about where the player should land.
+
+</p>
+            </div>
+          </div>
+        </article>
+
+
+<!---STEP 12--->
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 12</p>
+              <h3>Creating Final: Mud</h3>
+              <p>Roles:</p>
+              <p>Myself: asset finding, level design, alligators, fish, shells, gates</p>
+              <p>Nyla: asset finding, level design</p>
+              <p>The next thing to work on now that we had player movement was the finished mud level. 
+                We replaced all the basic shapes with assets we found on the Unity store. Unfortunately, 
+                we did not find a free alligator asset, so we had to use a gecko asset and just enlarge it. 
+                The new alligator assets themselves were a huge problem: before, they had a huge back for 
+                the player to ride on; now physics was attached to them. Overall, it could ride the alligator, 
+                but the back was smaller, which led to a harder time getting on, and a harder time staying on. 
+                Since that was now very difficult, the fastest way through the level was swimming through the 
+                river. I was able to keep the head kills the player behavior, and that worked just fine with 
+                the new assets. The next step in the mud was to fix the river design, so it matched where the
+                alligators were swimming, and then shift everything else over. Then, once the river was in place, 
+                I could add the fish (a Unity asset instead of a pink circle). There would be two throughout the 
+                level; the player only needs one. I had the fish move on a spline throughout the water and a 
+                little bit faster than the player so they would have to time it and be in the right location 
+                to hit the fish. I also fixed the shell counter by adding a coroutine that would give the shell
+                time to despawn before the counter went up. We also put a dock where the player would spawn so 
+                they won’t start in the slow mud, so they can see what their original speed is. The last thing 
+                in the level was to remove the huge grey wall along the border that I made so the player cannot 
+                wander off the edge of the world. I replaced it with a forest. The player could wander about 
+                halfway deep in the forest before they hit a collider and could not go any farther. Once that
+                was done, I removed the purple wall I had been using to represent the gate. I turned it into an
+                empty object with the same gate collider. I put a clearing in the forest where all the bear prints
+                (scattered throughout the mud led the player to the new invisible gate.
+
+</p>
+            </div>
+          </div>
+        </article>
+
+
+
+       <!----STEP 13--->
+    <section class="steps">
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 13</p>
+              <h3>Creating Final: Forest</h3>
+              <p>Roles:</p>
+              <p>Myself: gates</p>
+              <p>Nyla: asset finding, level design, mushroom</p>
+              <p>The forest was mostly asset replacement. Nyla added the assets in the level
+                and moved over the dungeon, so it was off the path and hidden. I then fixed
+                the gates because the player was spawning back from the dungeon in its previous 
+                location. Once the player was spawning where it was supposed to, I added the 
+                invisible colliders halfway deep in the forest so the player couldn’t wander 
+                off the world. Then I changed the oversized purple rectangles I had been using 
+                for gates to clearings in the woods at the end and start of the path that takes
+                the player to the mud and the cave.
+</p>
+            </div>
+          </div>
+        </article>
+      
     </section>
 
     <!-- TAKEAWAYS -->
