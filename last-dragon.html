@@ -25,11 +25,12 @@
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --maxw: 70rem;
   --cut: clamp(2.5rem, 6vw, 5rem);
+  --card-w: min(88vw, 40rem);
+  --night: #1F1814;   /* darker than the ink, still the same warm brown family */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-
 body {
   margin: 0; background: var(--cream); color: var(--ink);
   font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
@@ -75,28 +76,29 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   font-weight: 700; font-size: .95rem;
 }
 .media svg { width: 2.2rem; height: 2.2rem; fill: var(--ink); }
-
 .media.filled { display: block; position: relative; border: 3px dotted var(--ink); padding: 0; overflow: hidden; background: var(--clay); }
 .media.filled img,
 .media.filled video,
 .media.filled iframe {
   position: absolute; inset: .7rem;
   width: calc(100% - 1.4rem); height: calc(100% - 1.4rem);
-  border: 0; border-radius: 8px; object-fit: cover;
+  border: 0; border-radius: 8px; object-fit: contain;
 }
 
-/* ---------- Project video ---------- */
-.project-hero { padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) 0; }
-.project-hero .media { max-width: var(--maxw); margin: 0 auto; aspect-ratio: 16 / 9; }
+/* ---------- Project video (centered) ---------- */
+.project-hero { padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) 0; }
+.project-hero .media { max-width: 46rem; margin: 0 auto; aspect-ratio: 16 / 9; }
 
 /* ---------- Overview ---------- */
-.overview { padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) clamp(3rem, 7vw, 5rem); }
+.overview { padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) clamp(3rem, 7vw, 5rem); }
 .overview-inner { display: grid; gap: 2rem; max-width: var(--maxw); margin: 0 auto; align-items: center; }
-.eyebrow { margin: 0 0 .5rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; }
-.overview h1 { font-size: clamp(2.5rem, 7vw, 4.25rem); margin-bottom: .5rem; }
+.label {
+  display: inline-block; margin: 0 0 1rem; font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px;
+}
+.overview h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); margin-bottom: .5rem; }
 .sub { margin: 0 0 1rem; font-weight: 700; }
-.overview-text p:not(.eyebrow):not(.sub) { max-width: 36rem; margin: 0 0 1rem; }
-
+.overview-text p:not(.label):not(.sub) { max-width: 38rem; margin: 0 0 1rem; }
 .art { position: relative; aspect-ratio: 5 / 3; max-height: 16rem; width: 100%; }
 @media (min-width: 52rem) {
   .overview-inner { grid-template-columns: 1.3fr .7fr; }
@@ -106,67 +108,135 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 /* ---------- Decorations ---------- */
 .deco { position: absolute; left: var(--x); top: var(--y); width: var(--s); z-index: 0; overflow: visible; pointer-events: none; }
 .tri { height: var(--s); transform: rotate(var(--r)); }
-.tri.f1 path { fill: var(--clay); }
-.tri.f2 path { fill: var(--sand); }
-.tri.line path { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.tri.f1 path, .mini.f1 path { fill: var(--clay); }
+.tri.f2 path, .mini.f2 path { fill: var(--sand); }
+.tri.line path, .mini.line path { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 .spiral { height: auto; }
 .spiral path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .squiggle { height: auto; }
 .squiggle path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .art .deco { z-index: 1; }
 
-/* ---------- Section bands ---------- */
+/* ---------- Process band (triangles on both sides) ---------- */
 .band {
-  display: flex; align-items: center; gap: 1rem;
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
   padding: .9rem var(--gutter);
   background: var(--sand); border-block: 2px solid var(--ink);
   position: relative; z-index: 2;
 }
 .band h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
-.wave {
-  flex: 1; height: 1.4rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M0 10C7.5 0 22.5 0 30 10S52.5 20 60 10' fill='none' stroke='%233A2E28' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center / auto 100%;
-}
+.tri-run { display: flex; align-items: center; gap: .55rem; }
+.mini { width: 1.1rem; height: 1.1rem; overflow: visible; }
+.mini.up { transform: none; }
+.mini.down { transform: rotate(180deg); }
+.mini.sm { width: .8rem; height: .8rem; }
+.tri-run.right { flex-direction: row-reverse; }
 
-/* ---------- Steps: zig-zag rows with slanted dividers ---------- */
-.step {
-  position: relative; overflow: hidden;
-  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) calc(clamp(2.5rem, 6vw, 4rem) + var(--cut));
-  background: var(--bg);
+/* ---------- Step ring: one big card in the middle, previous + next in the corners ---------- */
+.carousel {
+  position: relative;
+  background: var(--night);
+  padding: clamp(2rem, 5vw, 3.5rem) 0 calc(clamp(1.5rem, 4vw, 2.5rem) + var(--cut));
 }
-.step:nth-child(odd)  { --bg: var(--cream); --next: var(--blush); }
-.step:nth-child(even) { --bg: var(--blush); --next: var(--cream); }
-.step:last-child { --next: var(--sand); }
-.step::after {
+.carousel::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--cut);
-  background: var(--next); clip-path: polygon(100% 0, 100% 100%, 0 100%); z-index: 0;
+  background: var(--sand); clip-path: polygon(100% 0, 100% 100%, 0 100%); pointer-events: none;
 }
-.step:nth-child(even)::after { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.stage { position: relative; max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter); }
 
-.step-inner {
-  position: relative; z-index: 1;
-  display: grid; gap: 1.5rem 3.5rem; align-items: center;
-  max-width: var(--maxw); margin: 0 auto;
+/* without JavaScript the steps simply stack in a list */
+.ring { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.ring:focus-visible { outline: 3px solid var(--cream); outline-offset: 8px; }
+
+.card {
+  width: var(--card-w);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--cream); border: 2px solid var(--ink); border-radius: 20px;
+  box-shadow: 7px 7px 0 var(--clay);
 }
-.step .deco { display: none; }
+
+/* with JavaScript every card sits in the same spot, then slides to its place on the ring */
+.ring.has-js { display: grid; justify-items: center; align-items: stretch; gap: 0; width: 100%; container-type: inline-size; touch-action: pan-y; }
+.ring.has-js .card {
+  grid-area: 1 / 1; position: relative;
+  transition: translate .55s cubic-bezier(.3, .7, .2, 1), scale .55s cubic-bezier(.3, .7, .2, 1),
+              opacity .45s ease, filter .45s ease, visibility 0s linear 0s;
+}
+.ring.has-js .card[data-slot="0"] { z-index: 3; translate: 0 0; scale: 1; opacity: 1; filter: none; }
+.ring.has-js .card[data-slot="p"] {
+  z-index: 2; cursor: pointer; opacity: .55; filter: grayscale(1) brightness(.9);
+  translate: calc(-50cqw + var(--card-w) * .25) -25%; scale: .5;
+}
+.ring.has-js .card[data-slot="n"] {
+  z-index: 2; cursor: pointer; opacity: .55; filter: grayscale(1) brightness(.9);
+  translate: calc(50cqw - var(--card-w) * .25) 25%; scale: .5;
+}
+.ring.has-js .card[data-slot="h"] {
+  z-index: 1; translate: 0 0; scale: .35; opacity: 0; visibility: hidden; pointer-events: none;
+  transition: translate .55s cubic-bezier(.3, .7, .2, 1), scale .55s cubic-bezier(.3, .7, .2, 1),
+              opacity .45s ease, filter .45s ease, visibility 0s linear .55s;
+}
+.ring.has-js .card[data-slot="p"]:hover, .ring.has-js .card[data-slot="n"]:hover { opacity: .8; }
+.ring.has-js .card[data-slot="p"] iframe, .ring.has-js .card[data-slot="n"] iframe,
+.ring.has-js .card[data-slot="p"] video, .ring.has-js .card[data-slot="n"] video { pointer-events: none; }
+
+/* media fills the top of the card (delete the block if a step has none) */
+.card-media {
+  position: relative; aspect-ratio: 16 / 9; flex: none;
+  background: var(--clay); border-bottom: 3px dotted var(--ink);
+  display: grid; place-content: center; justify-items: center; gap: .4rem;
+  font-weight: 700; font-size: .95rem;
+}
+.card-media.ph { background: var(--sand); }
+.card-media.ph svg { width: 2.2rem; height: 2.2rem; fill: var(--ink); }
+.card-media iframe, .card-media video, .card-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain;
+}
+.card-body { padding: 1.25rem 1.4rem 1.6rem; }
 .kicker { margin: 0 0 .25rem; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
-.copy h3 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); margin-bottom: .5rem; }
-.copy p:not(.kicker) { max-width: 34rem; margin: 0; }
+.card h3 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin-bottom: .6rem; }
+.card-body p:not(.kicker) { margin: 0 0 .75rem; }
+.card-body p:last-child { margin-bottom: 0; }
 
-@media (min-width: 44rem) {
-  .step .deco { display: block; }
-  .step-inner { grid-template-columns: 1fr 1fr; }
-  .step:nth-child(odd) .media { order: 2; }
-  .step:nth-child(even) .media { order: 0; }
-  .copy { order: 1; }
+/* controls: curved arrows that turn the ring */
+.controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
+.count { min-width: 4.5rem; text-align: center; font-weight: 700; color: var(--cream); }
+.arrow {
+  display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0;
+  color: var(--ink); background: var(--cream); border: 2px solid var(--cream); border-radius: 50%; cursor: pointer;
+  transition: background-color .15s ease;
+}
+.arrow svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.arrow.go-next svg { transform: scaleX(-1); }
+.arrow:hover { background: var(--clay); }
+.arrow:focus-visible { outline-color: var(--cream); }
+.arrow.side { display: none; position: absolute; top: calc(50% - 1.45rem); z-index: 4; }
+@media (min-width: 64rem) {
+  .arrow.side { display: grid; }
+  .arrow.side.go-prev { left: calc(50% - var(--card-w) / 2 - 4rem); }
+  .arrow.side.go-next { right: calc(50% - var(--card-w) / 2 - 4rem); }
+  .controls .arrow { display: none; }
+}
+
+/* small screens: narrower middle card so the previous / next cards still peek out at the corners */
+@media (max-width: 40rem) {
+  :root { --card-w: 72vw; }
+  .ring.has-js .card[data-slot="p"] { translate: calc(-50cqw + var(--card-w) * .4) -10%; scale: .8; }
+  .ring.has-js .card[data-slot="n"] { translate: calc(50cqw - var(--card-w) * .4) 10%; scale: .8; }
 }
 
 /* ---------- Takeaways ---------- */
-.wrap { max-width: var(--maxw); margin: 0 auto; }
+.wrap { max-width: var(--maxw); margin: 0 auto; position: relative; z-index: 1; }
 .takeaways, .next, .skills { padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); }
-.takeaways { background: var(--sand); }
 .takeaways h2, .next h2, .skills h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.25rem; }
-.take-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+.takeaways { position: relative; background: var(--sand); padding-bottom: calc(clamp(2.5rem, 6vw, 4rem) + var(--cut)); }
+.takeaways::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--cut);
+  background: var(--blush); clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.take-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 30rem) { .take-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 52rem) { .take-grid { grid-template-columns: repeat(3, 1fr); } }
 .take { background: var(--cream); border: 2px solid var(--ink); border-radius: 16px; padding: 1.1rem; }
 .take-n {
   display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .6rem;
@@ -176,11 +246,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 .take p { margin: 0; font-size: .98rem; }
 
 /* ---------- Next steps ---------- */
-.next { background: var(--blush); border-block: 2px solid var(--ink); }
+.next { position: relative; overflow: hidden; background: var(--blush); border-bottom: 2px solid var(--ink); }
 .next p { max-width: 40rem; margin: 0; }
+.next .deco { display: none; }
+@media (min-width: 52rem) { .next .deco { display: block; } }
 
 /* ---------- Skills + footer ---------- */
-.skills { background: var(--clay); padding-bottom: 1.5rem; }
+.skills { position: relative; background: var(--clay); padding-bottom: 1.5rem; }
 .tiles { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); margin: 0; padding: 0; list-style: none; }
 .tiles li {
   display: grid; place-items: center; min-height: 4rem; padding: .6rem;
@@ -194,7 +266,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pill, .icon-btn { transition: none; }
+  .pill, .icon-btn, .arrow, .ring.has-js .card { transition: none !important; }
 }
 
 </style>
@@ -217,7 +289,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   <main>
     <!-- PROJECT VIDEO / PHOTO -->
     <section class="project-hero">
-      <!-- Swap this for a photo with: <img src="your-photo.jpg" alt="what it shows"> -->
+      <!-- Swap the iframe for a photo with: <img src="your-photo.jpg" alt="what it shows"> -->
       <div class="media filled">
         <iframe src="https://www.youtube.com/embed/Q-cjiChzxg0" title="The Last Dragon gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
       </div>
@@ -227,7 +299,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
     <section class="overview">
       <div class="overview-inner">
         <div class="overview-text">
-          <p class="eyebrow">Overview · Project 3</p>
+          <p class="label">Overview</p>
           <h1>The Last Dragon</h1>
           <p class="sub">SteelHacks 2026 · 24 hours, team of 3</p>
           <p>A 2D sidescroller game created in Unity by a team of 3. The Last Dragon went from a brand new idea to the final showcase in 24 hours.</p>
@@ -245,105 +317,136 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 
     <!-- PROCESS -->
     <div class="band" id="process">
-      <span class="wave" aria-hidden="true"></span>
+      <span class="tri-run" aria-hidden="true"><svg class="mini f1 up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini line down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini f2 up sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg></span>
       <h2>Process</h2>
-      <span class="wave" aria-hidden="true"></span>
+      <span class="tri-run right" aria-hidden="true"><svg class="mini f1 up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini line down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini f2 up sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg></span>
     </div>
 
-    <section class="steps">
-        <article class="step">
-          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
-          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <div class="step-inner">
-            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="copy">
+    <section class="carousel" aria-label="Project steps">
+      <div class="stage">
+        <button class="arrow side go-prev" type="button" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
+        <button class="arrow side go-next" type="button" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
+
+        <!-- The steps form a ring: after the last step comes the first, and before the first comes the last. -->
+        <div class="ring" id="ring" tabindex="0" role="region" aria-label="Project steps. Use the left and right arrow keys to move around.">
+          <article class="card" aria-label="Step 1">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
               <p class="kicker">Step 1</p>
               <h3>Step 1 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
               <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="step">
-          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
-          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
-          <div class="step-inner">
-            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="copy">
+          <article class="card" aria-label="Step 2">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
               <p class="kicker">Step 2</p>
               <h3>Step 2 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
               <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="step">
-          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
-          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <div class="step-inner">
-            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="copy">
+          <article class="card" aria-label="Step 3">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
               <p class="kicker">Step 3</p>
               <h3>Step 3 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
               <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="step">
-          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
-          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
-          <div class="step-inner">
-            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="copy">
+          <article class="card" aria-label="Step 4">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
               <p class="kicker">Step 4</p>
               <h3>Step 4 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
               <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="step">
-          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
-          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <div class="step-inner">
-            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="copy">
+          <article class="card" aria-label="Step 5">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
               <p class="kicker">Step 5</p>
               <h3>Step 5 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
               <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="step">
-          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
-          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
-          <div class="step-inner">
-            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="copy">
+          <article class="card" aria-label="Step 6">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
               <p class="kicker">Step 6</p>
               <h3>Step 6 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
               <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
             </div>
-          </div>
-        </article>
+          </article>
 
+          <article class="card" aria-label="Step 7">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
+              <p class="kicker">Step 7</p>
+              <h3>Step 7 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
+              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Step 8">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
+              <p class="kicker">Step 8</p>
+              <h3>Step 8 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
+              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Step 9">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
+              <p class="kicker">Step 9</p>
+              <h3>Step 9 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
+              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Step 10">
+            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
+            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="card-body">
+              <p class="kicker">Step 10</p>
+              <h3>Step 10 title</h3>
+              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
+              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="controls">
+          <button class="arrow go-prev" type="button" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
+          <span class="count" aria-live="polite">1 / 10</span>
+          <button class="arrow go-next" type="button" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
+        </div>
+      </div>
     </section>
 
     <!-- TAKEAWAYS -->
@@ -371,12 +474,27 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <h3>Takeaway 4</h3>
             <p>Placeholder text: one thing you learned or would do differently.</p>
           </li>
+          <li class="take">
+            <span class="take-n">5</span>
+            <h3>Takeaway 5</h3>
+            <p>Placeholder text: one thing you learned or would do differently.</p>
+          </li>
+          <li class="take">
+            <span class="take-n">6</span>
+            <h3>Takeaway 6</h3>
+            <p>Placeholder text: one thing you learned or would do differently.</p>
+          </li>
         </ul>
       </div>
     </section>
 
     <!-- NEXT STEPS -->
     <section class="next">
+      <svg class="deco squiggle" style="--x:62%;--y:22%;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
+        <svg class="deco spiral" style="--x:84%;--y:18%;--s:3.4rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+        <svg class="deco tri f1" style="--x:92%;--y:62%;--s:1.1rem;--r:-10deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+        <svg class="deco tri line" style="--x:56%;--y:70%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+        <svg class="deco tri f2" style="--x:6%;--y:76%;--s:1rem;--r:15deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
       <div class="wrap">
         <h2>Next steps</h2>
         <p>Placeholder text: what you would build, fix or try next if you kept working on this project.</p>
@@ -388,11 +506,58 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
       <div class="wrap">
         <h2>Skills used</h2>
         <!-- Edit the names, add or delete tiles as needed -->
-        <ul class="tiles"><li>Unity</li><li>SideScroller</li><li>Teamwork</li><li class="empty">Skill</li><li class="empty">Skill</li><li class="empty">Skill</li><li class="empty">Skill</li></ul>
+        <ul class="tiles"><li>Unity</li><li>SideScroller</li><li>Teamwork</li><li class="empty">Skill</li><li class="empty">Skill</li></ul>
         <nav class="pager" aria-label="More projects"><a class="pill" href="bear-hunt.html">&larr; We’re Going On A Bear Hunt</a><a class="pill" href="index.html#projects">All projects</a><a class="pill" href="loopy.html">Loopy &rarr;</a></nav>
         <p class="copyright">© 2026 Kali Jacobs</p>
       </div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      var ring = document.getElementById('ring');
+      var cards = Array.prototype.slice.call(ring.querySelectorAll('.card'));
+      var buttons = document.querySelectorAll('[data-dir]');
+      var counts = document.querySelectorAll('.count');
+      var n = cards.length, cur = 0;
+      ring.classList.add('has-js');
+
+      // where does card i sit relative to the active one?  0 = middle, p = previous corner, n = next corner, h = hidden behind
+      function slot(i) {
+        var o = ((i - cur) % n + n) % n;
+        if (o > n / 2) o -= n;
+        return o === 0 ? '0' : o === -1 ? 'p' : o === 1 ? 'n' : 'h';
+      }
+      function render() {
+        cards.forEach(function (c, i) {
+          var s = slot(i);
+          c.dataset.slot = s;
+          c.setAttribute('aria-hidden', s === '0' ? 'false' : 'true');
+          c.querySelectorAll('a, iframe, video, button').forEach(function (el) { el.tabIndex = s === '0' ? 0 : -1; });
+        });
+        counts.forEach(function (c) { c.textContent = (cur + 1) + ' / ' + n; });
+      }
+      function go(i) { cur = ((i % n) + n) % n; render(); }   // wraps: before the first is the last, after the last is the first
+
+      buttons.forEach(function (b) { b.addEventListener('click', function () { go(cur + Number(b.dataset.dir)); }); });
+      cards.forEach(function (c) {
+        c.addEventListener('click', function () {
+          if (c.dataset.slot === 'p') go(cur - 1);
+          else if (c.dataset.slot === 'n') go(cur + 1);
+        });
+      });
+      ring.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+      });
+      var x0 = null;
+      ring.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+      ring.addEventListener('pointerup', function (e) {
+        if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(cur + (e.clientX < x0 ? 1 : -1));
+        x0 = null;
+      });
+      render();
+    })();
+  </script>
 </body>
 </html>
