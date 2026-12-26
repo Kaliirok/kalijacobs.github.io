@@ -25,12 +25,11 @@
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --maxw: 70rem;
   --cut: clamp(2.5rem, 6vw, 5rem);
-  --card-w: min(88vw, 40rem);
-  --night: #1F1814;   /* darker than the ink, still the same warm brown family */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0; background: var(--cream); color: var(--ink);
   font-family: var(--body); font-size: 1.0625rem; line-height: 1.6;
@@ -76,29 +75,32 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   font-weight: 700; font-size: .95rem;
 }
 .media svg { width: 2.2rem; height: 2.2rem; fill: var(--ink); }
+
 .media.filled { display: block; position: relative; border: 3px dotted var(--ink); padding: 0; overflow: hidden; background: var(--clay); }
 .media.filled img,
 .media.filled video,
 .media.filled iframe {
   position: absolute; inset: .7rem;
   width: calc(100% - 1.4rem); height: calc(100% - 1.4rem);
-  border: 0; border-radius: 8px; object-fit: contain;
+  border: 0; border-radius: 8px; object-fit: cover;
 }
 
-/* ---------- Project video (centered) ---------- */
-.project-hero { padding: clamp(1.5rem, 4vw, 3rem) var(--gutter) 0; }
-.project-hero .media { max-width: 46rem; margin: 0 auto; aspect-ratio: 16 / 9; }
+/* add class "fit" (<div class="media filled fit">) to show a whole image without cropping */
+.media.filled.fit:has(img) { aspect-ratio: auto; }
+.media.filled.fit img { position: static; display: block; width: calc(100% - 1.4rem); height: auto; margin: .7rem; object-fit: contain; }
+
+/* ---------- Project video ---------- */
+.project-hero { padding: clamp(1.25rem, 3vw, 2.5rem) var(--gutter) 0; }
+.project-hero .media { max-width: var(--maxw); margin: 0 auto; aspect-ratio: 16 / 9; }
 
 /* ---------- Overview ---------- */
-.overview { padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) clamp(3rem, 7vw, 5rem); }
+.overview { padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) clamp(3rem, 7vw, 5rem); }
 .overview-inner { display: grid; gap: 2rem; max-width: var(--maxw); margin: 0 auto; align-items: center; }
-.label {
-  display: inline-block; margin: 0 0 1rem; font-family: var(--display); font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-  text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px;
-}
-.overview h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); margin-bottom: .5rem; }
+.eyebrow { margin: 0 0 .5rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; }
+.overview h1 { font-size: clamp(2.5rem, 7vw, 4.25rem); margin-bottom: .5rem; }
 .sub { margin: 0 0 1rem; font-weight: 700; }
-.overview-text p:not(.label):not(.sub) { max-width: 38rem; margin: 0 0 1rem; }
+.overview-text p:not(.eyebrow):not(.sub) { max-width: 36rem; margin: 0 0 1rem; }
+
 .art { position: relative; aspect-ratio: 5 / 3; max-height: 16rem; width: 100%; }
 @media (min-width: 52rem) {
   .overview-inner { grid-template-columns: 1.3fr .7fr; }
@@ -108,135 +110,67 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 /* ---------- Decorations ---------- */
 .deco { position: absolute; left: var(--x); top: var(--y); width: var(--s); z-index: 0; overflow: visible; pointer-events: none; }
 .tri { height: var(--s); transform: rotate(var(--r)); }
-.tri.f1 path, .mini.f1 path { fill: var(--clay); }
-.tri.f2 path, .mini.f2 path { fill: var(--sand); }
-.tri.line path, .mini.line path { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.tri.f1 path { fill: var(--clay); }
+.tri.f2 path { fill: var(--sand); }
+.tri.line path { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
 .spiral { height: auto; }
 .spiral path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .squiggle { height: auto; }
 .squiggle path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
 .art .deco { z-index: 1; }
 
-/* ---------- Process band (triangles on both sides) ---------- */
+/* ---------- Section bands ---------- */
 .band {
-  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  display: flex; align-items: center; gap: 1rem;
   padding: .9rem var(--gutter);
   background: var(--sand); border-block: 2px solid var(--ink);
   position: relative; z-index: 2;
 }
 .band h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
-.tri-run { display: flex; align-items: center; gap: .55rem; }
-.mini { width: 1.1rem; height: 1.1rem; overflow: visible; }
-.mini.up { transform: none; }
-.mini.down { transform: rotate(180deg); }
-.mini.sm { width: .8rem; height: .8rem; }
-.tri-run.right { flex-direction: row-reverse; }
-
-/* ---------- Step ring: one big card in the middle, previous + next in the corners ---------- */
-.carousel {
-  position: relative;
-  background: var(--night);
-  padding: clamp(2rem, 5vw, 3.5rem) 0 calc(clamp(1.5rem, 4vw, 2.5rem) + var(--cut));
+.wave {
+  flex: 1; height: 1.4rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M0 10C7.5 0 22.5 0 30 10S52.5 20 60 10' fill='none' stroke='%233A2E28' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center / auto 100%;
 }
-.carousel::after {
+
+/* ---------- Steps: zig-zag rows with slanted dividers ---------- */
+.step {
+  position: relative; overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) calc(clamp(2.5rem, 6vw, 4rem) + var(--cut));
+  background: var(--bg);
+}
+.step:nth-child(odd)  { --bg: var(--cream); --next: var(--blush); }
+.step:nth-child(even) { --bg: var(--blush); --next: var(--cream); }
+.step:last-child { --next: var(--sand); }
+.step::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--cut);
-  background: var(--sand); clip-path: polygon(100% 0, 100% 100%, 0 100%); pointer-events: none;
+  background: var(--next); clip-path: polygon(100% 0, 100% 100%, 0 100%); z-index: 0;
 }
-.stage { position: relative; max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter); }
+.step:nth-child(even)::after { clip-path: polygon(0 0, 100% 100%, 0 100%); }
 
-/* without JavaScript the steps simply stack in a list */
-.ring { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
-.ring:focus-visible { outline: 3px solid var(--cream); outline-offset: 8px; }
-
-.card {
-  width: var(--card-w);
-  display: flex; flex-direction: column; overflow: hidden;
-  background: var(--cream); border: 2px solid var(--ink); border-radius: 20px;
-  box-shadow: 7px 7px 0 var(--clay);
+.step-inner {
+  position: relative; z-index: 1;
+  display: grid; gap: 1.5rem 3.5rem; align-items: center;
+  max-width: var(--maxw); margin: 0 auto;
 }
-
-/* with JavaScript every card sits in the same spot, then slides to its place on the ring */
-.ring.has-js { display: grid; justify-items: center; align-items: stretch; gap: 0; width: 100%; container-type: inline-size; touch-action: pan-y; }
-.ring.has-js .card {
-  grid-area: 1 / 1; position: relative;
-  transition: translate .55s cubic-bezier(.3, .7, .2, 1), scale .55s cubic-bezier(.3, .7, .2, 1),
-              opacity .45s ease, filter .45s ease, visibility 0s linear 0s;
-}
-.ring.has-js .card[data-slot="0"] { z-index: 3; translate: 0 0; scale: 1; opacity: 1; filter: none; }
-.ring.has-js .card[data-slot="p"] {
-  z-index: 2; cursor: pointer; opacity: .55; filter: grayscale(1) brightness(.9);
-  translate: calc(-50cqw + var(--card-w) * .25) -25%; scale: .5;
-}
-.ring.has-js .card[data-slot="n"] {
-  z-index: 2; cursor: pointer; opacity: .55; filter: grayscale(1) brightness(.9);
-  translate: calc(50cqw - var(--card-w) * .25) 25%; scale: .5;
-}
-.ring.has-js .card[data-slot="h"] {
-  z-index: 1; translate: 0 0; scale: .35; opacity: 0; visibility: hidden; pointer-events: none;
-  transition: translate .55s cubic-bezier(.3, .7, .2, 1), scale .55s cubic-bezier(.3, .7, .2, 1),
-              opacity .45s ease, filter .45s ease, visibility 0s linear .55s;
-}
-.ring.has-js .card[data-slot="p"]:hover, .ring.has-js .card[data-slot="n"]:hover { opacity: .8; }
-.ring.has-js .card[data-slot="p"] iframe, .ring.has-js .card[data-slot="n"] iframe,
-.ring.has-js .card[data-slot="p"] video, .ring.has-js .card[data-slot="n"] video { pointer-events: none; }
-
-/* media fills the top of the card (delete the block if a step has none) */
-.card-media {
-  position: relative; aspect-ratio: 16 / 9; flex: none;
-  background: var(--clay); border-bottom: 3px dotted var(--ink);
-  display: grid; place-content: center; justify-items: center; gap: .4rem;
-  font-weight: 700; font-size: .95rem;
-}
-.card-media.ph { background: var(--sand); }
-.card-media.ph svg { width: 2.2rem; height: 2.2rem; fill: var(--ink); }
-.card-media iframe, .card-media video, .card-media img {
-  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain;
-}
-.card-body { padding: 1.25rem 1.4rem 1.6rem; }
+.step .deco { display: none; }
 .kicker { margin: 0 0 .25rem; font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
-.card h3 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); margin-bottom: .6rem; }
-.card-body p:not(.kicker) { margin: 0 0 .75rem; }
-.card-body p:last-child { margin-bottom: 0; }
+.copy h3 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); margin-bottom: .5rem; }
+.copy p:not(.kicker) { max-width: 34rem; margin: 0; }
 
-/* controls: curved arrows that turn the ring */
-.controls { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
-.count { min-width: 4.5rem; text-align: center; font-weight: 700; color: var(--cream); }
-.arrow {
-  display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0;
-  color: var(--ink); background: var(--cream); border: 2px solid var(--cream); border-radius: 50%; cursor: pointer;
-  transition: background-color .15s ease;
-}
-.arrow svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.arrow.go-next svg { transform: scaleX(-1); }
-.arrow:hover { background: var(--clay); }
-.arrow:focus-visible { outline-color: var(--cream); }
-.arrow.side { display: none; position: absolute; top: calc(50% - 1.45rem); z-index: 4; }
-@media (min-width: 64rem) {
-  .arrow.side { display: grid; }
-  .arrow.side.go-prev { left: calc(50% - var(--card-w) / 2 - 4rem); }
-  .arrow.side.go-next { right: calc(50% - var(--card-w) / 2 - 4rem); }
-  .controls .arrow { display: none; }
-}
-
-/* small screens: narrower middle card so the previous / next cards still peek out at the corners */
-@media (max-width: 40rem) {
-  :root { --card-w: 72vw; }
-  .ring.has-js .card[data-slot="p"] { translate: calc(-50cqw + var(--card-w) * .4) -10%; scale: .8; }
-  .ring.has-js .card[data-slot="n"] { translate: calc(50cqw - var(--card-w) * .4) 10%; scale: .8; }
+@media (min-width: 44rem) {
+  .step .deco { display: block; }
+  .step-inner { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(odd) .media { order: 2; }
+  .step:nth-child(even) .media { order: 0; }
+  .copy { order: 1; }
 }
 
 /* ---------- Takeaways ---------- */
-.wrap { max-width: var(--maxw); margin: 0 auto; position: relative; z-index: 1; }
+.wrap { max-width: var(--maxw); margin: 0 auto; }
 .takeaways, .next, .skills { padding: clamp(2.5rem, 6vw, 4rem) var(--gutter); }
+.takeaways { background: var(--sand); }
 .takeaways h2, .next h2, .skills h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 1.25rem; }
-.takeaways { position: relative; background: var(--sand); padding-bottom: calc(clamp(2.5rem, 6vw, 4rem) + var(--cut)); }
-.takeaways::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: var(--cut);
-  background: var(--blush); clip-path: polygon(0 0, 100% 100%, 0 100%);
-}
-.take-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 30rem) { .take-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 52rem) { .take-grid { grid-template-columns: repeat(3, 1fr); } }
+.take-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); margin: 0; padding: 0; list-style: none; }
 .take { background: var(--cream); border: 2px solid var(--ink); border-radius: 16px; padding: 1.1rem; }
 .take-n {
   display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .6rem;
@@ -246,13 +180,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 .take p { margin: 0; font-size: .98rem; }
 
 /* ---------- Next steps ---------- */
-.next { position: relative; overflow: hidden; background: var(--blush); border-bottom: 2px solid var(--ink); }
+.next { background: var(--blush); border-block: 2px solid var(--ink); }
 .next p { max-width: 40rem; margin: 0; }
-.next .deco { display: none; }
-@media (min-width: 52rem) { .next .deco { display: block; } }
 
 /* ---------- Skills + footer ---------- */
-.skills { position: relative; background: var(--clay); padding-bottom: 1.5rem; }
+.skills { background: var(--clay); padding-bottom: 1.5rem; }
 .tiles { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); margin: 0; padding: 0; list-style: none; }
 .tiles li {
   display: grid; place-items: center; min-height: 4rem; padding: .6rem;
@@ -266,7 +198,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pill, .icon-btn, .arrow, .ring.has-js .card { transition: none !important; }
+  .pill, .icon-btn { transition: none; }
 }
 
 </style>
@@ -289,7 +221,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   <main>
     <!-- PROJECT VIDEO / PHOTO -->
     <section class="project-hero">
-      <!-- Swap the iframe for a photo with: <img src="your-photo.jpg" alt="what it shows"> -->
+      <!-- Swap this for a photo with: <img src="your-photo.jpg" alt="what it shows"> -->
       <div class="media filled">
         <iframe src="https://www.youtube.com/embed/Q-cjiChzxg0" title="The Last Dragon gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
       </div>
@@ -299,11 +231,29 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
     <section class="overview">
       <div class="overview-inner">
         <div class="overview-text">
-          <p class="label">Overview</p>
+          <p class="eyebrow">Overview · Project 3</p>
           <h1>The Last Dragon</h1>
           <p class="sub">SteelHacks 2026 · 24 hours, team of 3</p>
-          <p>A 2D sidescroller game created in Unity by a team of 3. The Last Dragon went from a brand new idea to the final showcase in 24 hours.</p>
-          <p>Placeholder text: add a second paragraph about the goal, your role, and who you worked with.</p>
+          <p>Collaborators: </p>
+          <p>John Gordynskiy, John Gordynskiy | LinkedIn</p>
+          <p> Mia Melishchuk, Mia Melishchuk | LinkedIn </p>
+          <p>Timeline: September 19-20, 2026</p>
+          <p>The Last Dragon was created at steelhacks 2026. Steelhacks is a yearly hackathon hosted
+            by the University of Pittsburgh and attended by over 400 students from various universities.
+            All teams (up to 4 people) have 24hr to come up with and implement a hack from idea to minimum viable product. 
+</p>
+          <p>For our hack we decided to make a 2D side-scrolling game in Unity called The Last Dragon. Before we started
+            everyone’s comfort and ability to use Unity was about 3/10. I had only used it a couple times before and the 
+            majority of that was years ago and Mia was the same. John was fluent in Godot. So we had a steep learning curve,
+            but we made it through and were able to make a game that we’re really proud of. For the hack we all decided not
+            to use any AI. Though it would streamline the process and my team all want to do something with game design in
+            the future and we wanted to use this experience to learn, really learn how to do things and not just use AI to
+            spit out the answers (there was also no AI track we could submit for). </p>
+          <p>The game plays through a start screen, a tutorial level, and level 1. The player is the last dragon in a fictional
+            world and they must go through levels of enemies who are hunting them for their scales and make it to the portal to 
+            escape. Throughout the levels there are obstacles, and enemies that increase in difficulty. Make it to the end and 
+            it loops you back to the start screen so the player can choose to play again (and definitely not because I ran out 
+            of time to make a win screen). </p>
         </div>
         <div class="art" aria-hidden="true">
           <svg class="deco tri f1" style="--x:12%;--y:14%;--s:1.6rem;--r:-10deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -317,136 +267,510 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 
     <!-- PROCESS -->
     <div class="band" id="process">
-      <span class="tri-run" aria-hidden="true"><svg class="mini f1 up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini line down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini f2 up sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg></span>
+      <span class="wave" aria-hidden="true"></span>
       <h2>Process</h2>
-      <span class="tri-run right" aria-hidden="true"><svg class="mini f1 up" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini line down" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg><svg class="mini f2 up sm" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg></span>
+      <span class="wave" aria-hidden="true"></span>
     </div>
 
-    <section class="carousel" aria-label="Project steps">
-      <div class="stage">
-        <button class="arrow side go-prev" type="button" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
-        <button class="arrow side go-next" type="button" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
-
-        <!-- The steps form a ring: after the last step comes the first, and before the first comes the last. -->
-        <div class="ring" id="ring" tabindex="0" role="region" aria-label="Project steps. Use the left and right arrow keys to move around.">
-          <article class="card" aria-label="Step 1">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+    <section class="steps">
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 1</p>
-              <h3>Step 1 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Pre-Hack </h3>
+              <p>From the first hackathon I did I knew we needed to set up our software and GitHub. Well we couldn’t work or brainstorm
+                what game we wanted to make before the hack but we could get the software setup. We wanted to get Unity installed into 
+                all of our computers and our GitHubs connected. We also went over basic Unity and taught each other what we knew. Which 
+                was the extent of how to make a platform that a character can stand on, how to make a character move, shoot something, 
+                and then how to destroy what they shot. Once we all had the basics set and git set up we were ready to go for the hackathon. 
+                Because we prepped early we saved about 5 hours on large downloads, and basic Unity and GitHub knowledge. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 2">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 2</p>
-              <h3>Step 2 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3> Idea</h3>
+              <p>This hackathon was my second hackathon. I took what I learned from the first which is don’t stay up too late
+                and eat junk food the whole time and plan out the idea fully first. We set aside about 1 hour to go through
+                and plan what we wanted to do. We knew we wanted to do 2D. We ended up taking inspiration from a game I played 
+                at a summer camp that I work at called Dragon Jumpers which is also side scrolling and John’s rocket game in 
+                Godot for the physics that we wanted our player to have. From there we came up with the idea that we would have
+                a dragon (cause it’s awesome and I think they’re better than rockets) that goes through a sidescrolling level at
+                its own pace (the screen doesn’t constantly move) and along the way it would be faced with spikes and enemies who
+                are hunting the dragon. The dragon would shoot fireballs and when they hit an enemy they would die and drop a coin. 
+                Once that was set we divided up tasks and got to work. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 3">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 3</p>
-              <h3>Step 3 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Dragon movement </h3>
+              <p>Mia and John worked on dragon movement. John modeled it in Godot and then brought the physics over to Unity.
+                Mia worked to find the dragon asset for free online. Once found they combined their work and we had a moving player. 
+                The up arrow moves up, right to move right, down to accelerate down (you’re always falling down), and later space to
+                shoot. After the basic movement was set, Mia worked on getting the wings to flap and animate. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 4">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 4</p>
-              <h3>Step 4 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Title map </h3>
+              <p>Well my other group mates worked on the player movement I was looking into the titlemap. I had previous experience with titlemaps
+                2 years ago. However I lost how titlemap work much like I lost how to do geometry proofs so I found a video online that did a walk
+                through of how to use them and then adapted it to what we needed for our game. The map I found had some decorations and a variety of 
+                blocks to build our side-scroller level design with. But first I set up a test scene so I could play around with what looked good and 
+                had a place to test out enemies later on. More importantly it was my test scene and my test scene only so when I pushed something new 
+                to GitHub no one else touched and we didn’t have any merge conflicts. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 5">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 5</p>
-              <h3>Step 5 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Broken Fireball </h3>
+              <p>Who was working: Mia </p>
+              <p>Problem: We needed the dragon to be able to shoot a fireball at its enemies. Mia found one online and then 
+                it was all about having the dragon shoot it. When she tested it the fireball didn’t have a cooldown and was
+                overwhelming the screen.  
+</p>
+              <p>How was it solved: Adding a separate script to control the amount of fireballs that could be released at one time fixed the problem. </p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 6">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco squiggle" style="--x:44%;--y:1.6rem;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 6</p>
-              <h3>Step 6 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Broken camera</h3>
+              <p>Who was working: Myself </p>
+              <p>Problem: The enemies had working animations, where if the dragon came within a certain distance of 
+                the enemy it would start its attack animation. If it was out of distance it would stay in idle animation.
+                Which was awesome however when the dragon came in contact with the enemy it killed the dragon and it killed the camera. 
+</p>
+              <p>How was it solved: The issue was that the camera was a child of the dragon (so they moved together) but when
+                the dragon died it also destroyed the camera and that would stop the game. The work around was to attach the
+                camera to a different object and make it a prefab (so we could take it throughout the levels). Then I needed 
+                to write another script for camera movement. In the script the camera follows the target with an offset and a 
+                smoothed value so it looks steady and like it did when it was attached to the dragon. I did another test, this 
+                time the dragon was destroyed and the camera was not! We could move onto the next issue. </p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 7">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 7</p>
-              <h3>Step 7 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Dragon does not kill the enemy</h3>
+              <p>Who was working: Myself</p>
+              <p>Problem: The player themselves died to the enemy. However the fireball did not kill the enemy or even push them. </p>
+              <p>How was it solved: A collider and rigidbody was missing on the fireballs. The solution was to add one onto the prefab and push
+                quickly without changing anything else to the fireballs so we didn’t get a merge conflict. I also check the enemies collider and
+                behavior script making sure everything was tagged correctly. Once all the surface checks were complete I tested again and it worked.
+                So it was onto the next step. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 8">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 8</p>
-              <h3>Step 8 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Buttons</h3>
+              <p>In order to make this a viable minimum product we needed to have a way for the player to restart if
+                they died other than closing and reopening the game. We also needed a start screen, for that we needed 
+                buttons. It was a learning curve to get it going. Following what we learned on the previous project and
+                adapting it Mia was able to get a button with the animation that showed it was clicked! Now she just had 
+                to expand the solution to all of our needs. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 9">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 9</p>
-              <h3>Step 9 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3>Dragon does not fly </h3>
+              <p>Who was working: Mia </p>
+              <p>Problem: The problem with this was that the button now worked. It linked the start screen 
+                to the test level I had made. However when it linked the scenes something happened and the 
+                dragon controls stopped working and it fell out of the world. But the button worked so small wins. 
+</p>
+              <p>Solution: Mia had to go back through all the code and components to see what got switched around
+                that led to the dragon falling through the world. Something happened with the prefab but it was a
+                simple click fix. The hard part was searching through everything. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="card" aria-label="Step 10">
-            <!-- Video, photo or placeholder. Delete this whole block if the step has no media. -->
-            <div class="card-media ph" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
-            <div class="card-body">
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
               <p class="kicker">Step 10</p>
-              <h3>Step 10 title</h3>
-              <p>Roles: Myself: placeholder · Teammates: placeholder</p>
-              <p>Placeholder text: describe what you did in this step, what went wrong or right, and what you learned.</p>
+              <h3> Fire ball broke in a merge  </h3>
+              <p>Who was working: Mia and Myself</p>
+              <p>Problem: Everything was working and I was getting ready to test the second enemy and start making the first level.
+                To make sure everything I had was up to date I pulled and merged my branches in github. When I did something overwrote
+                the fireball and changed it to shoot up. This had to be one of the most frustrating things we ran into. Often everything 
+                would be working fine but when we merged it because we had both been working on the object or because we needed it slightly 
+                different in a test level and had changed a parameter when we merged or pulled we would lose working gameObjects and 
+                they would get weird glitches. 
+</p>
+              <p>Solution: The fireball worked on a different branch. The most time efficient solution for us (as it was around 7) 
+                was to leave it and not touch the dragon at all on my branch. Once I finished what I was working on I would merge 
+                and push then Mia would push hers and it should overwrite the broken fireball. This is why we had so many branches 
+                for this project. We tried to have branches be short lived for only one purpose and prune quickly to get the fix back
+                to the sacred timeline. 
+</p>
             </div>
-          </article>
+          </div>
+        </article>
 
-        </div>
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 11</p>
+              <h3> Dragon player movement glitch  </h3>
+              <p>Who was working: Mia</p>
+              <p>Problem: Another git caused glitch. The dragon was flying smoothly and then after a pull and push 
+                it wasn’t. It seemed either the camera wasn’t following smoothly or there was something wrong with
+                the dragon physics (which would not be good because John king of dragon physics had left)
+</p>
+              <p>Solution: Mia fixed it by pulling from a different branch which overwrote the broken one. 
+</p>
+            </div>
+          </div>
+        </article>
 
-        <div class="controls">
-          <button class="arrow go-prev" type="button" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
-          <span class="count" aria-live="polite">1 / 10</span>
-          <button class="arrow go-next" type="button" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.3h4.3"/></svg></button>
-        </div>
-      </div>
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 12</p>
+              <h3> Level Design</h3>
+              <p>Who was working: Myself and John</p>
+              <p>Problem: Now that every necessary component was working I started to help design the first level (John had done the start of it but he had to leave early).
+                I had been playing with what looked good in the test scene and now fully understood how to use the title map so I was ready to design the side scrolling world.
+                It would have to have a ceiling like the dragon was in a lush cave so the player couldn’t fly out of the world, and since it was a tunnel I added a lot of rocks 
+                dropping down or coming up from the ground occasionally with spikes along the side or the top so the player would have more of challenge navigating through the 
+                world. Once the basic setup looked good I added in the dragon. One problem: the test world I had in the assets were scaled differently so when I put the dragon in
+                this new scene it was so tiny!
+</p>
+              <p>Solution: This was a pretty basic solution which was to scale up the dragon. I just didn’t want to because I thought 
+                it was cute and tiny but the user might have a hard time tracking it and its fireballs which were even smaller so I did
+                end up scaling it up. The same thing had to be done with the two enemies. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 13</p>
+              <h3>Final enemy blinking </h3>
+              <p>Who was working: Myself</p>
+              <p>Problem: I finished designing level 1 and it just needed a final enemy guardian the gate. For this I found a free asset on
+                the Unity store. It was this cool dark wizard and I thought I could have him shoot fireballs for the dragon to dodge as kind
+                of a leveled up enemy. I added him in and messed with the animations so he would be the same as the other enemies idle and 
+                then attack when the player got close. I did the same pattern for the wizard as I did for the other two but when I tested it 
+                he glitched and kept turning on and off. 
+</p>
+              <p>Solution: This solution was very simple but it took me a very very long time to find. I was sure it was the animations that 
+                were causing it to glitch. I had problems with previous wizards that I had tried to bring in whose animations never played. 
+                So I went down a rabbit hole on how Unity animations worked and to see if maybe it was out of time or not looping right. I 
+                checked the code, I changed the time of how long the animations played, I changed the animation variables. Finally I turned all
+                of the animations off to see if I still saw the wizard when I tested the scene. When he was still glitching I realized what it was. 
+                The background was out of order. The level had to be expanded so when I copied and pasted in the new background I never changed its 
+                layer to -1. When I added in the new wizard he and the background were fighting over what showed up. So overall it was a simple fix
+                it was just really hard to find because the issue wasn’t on the asset that was glitching. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 14</p>
+              <h3>Portal </h3>
+              <p>We decided to have two levels in the game, one tutorial and level 1. However we didn’t have a way to connect
+                them to each other or to the start screen. We decided to use a portal asset that had a collider attached that
+                triggered a jump between scenes. Mia put it at the end of the tutorial and programmed it to jump the player right
+                to the start of level one and then at the end of level one behind the final villain, that portal took the player 
+                back to the main menu. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 15</p>
+              <h3>Coin</h3>
+              <p>We were at the final push for our game and adding in extra details to elevate it. We wanted the enemies to drop
+                coins when they died for the player to collect. Those would become the score which gave the player a motivation 
+                to kill the enemies instead of flying around them. Mia got to work on finding coin assets, creating and implementing
+                animation, and finally implementing it to appear when the enemy dies. The solution for that ended up being a coin
+                prefab attached to the enemies script to appear when they were destroyed. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 16</p>
+              <h3>Level design for tutorial and finished level one </h3>
+              <p>As said above we needed a tutorial level to teach our players about how our game worked. Mia made the rough
+                draft where it had canvases that popped up when you hit an invisible collider to tell you what to do in that
+                moment (like shoot the enemies or how to fly). I designed the tutorial level based on where Mia put the canvas.
+                I went through and made sure it looked like and had roughly the same amount of detail as level 1.  
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 17</p>
+              <h3>Mass Deletion</h3>
+              <p>Who was working: Myself </p>
+              <p>Problem: Everyone else had gone home to sleep as their work for the night was finished. I still
+                had to finish the tutorial level design. Putting in tile maps is simple but it takes a lot of time. 
+                After that was done I tried to go back to getting the wizard to shoot fireballs but after an hour
+                with no success I decided to call and go to sleep. When I close Unity pop ups appeared saying that 
+                51,000 files were deleting themselves and 96,000 items were moving from personal to my desktop. What 
+                we call this is a computer that is overworked running Unity from 10am in the morning until 3am then 
+                next day. 
+</p>
+              <p>Solution: Since everyone in my group had gone home and all of the supervisors of the event also went to 
+                sleep I went to go find another group who was still awake and working for help. This was out of my pay 
+                range. I didn't even know what was being deleted. Most likely it was the game we were working on but it 
+                was saved on other computers and gitHub. It would be a bigger problem if it was something else. So I wanted 
+                a second opinion before I touched anything. In the end I found a group still awake. We worked through the
+                problem which we decided to just hit cancel and keep. Which worked. I was able to reopen Unity and everything 
+                was still there and working just as I had left it. I took this as a sign to go to sleep and come back in a
+                couple hours. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 18</p>
+              <h3>Crash </h3>
+              <p>Who was working: Myself</p>
+              <p>Problem: I was working through the fireball animation with the wizard when Unity crashed again. 
+                The simple issue is that my laptop, though awesome and can do a lot of stuff, cannot run Unity for 
+                24 hours without breaking.
+</p>
+              <p>Solution: I did the tried and true turn it off and back on again method. I closed Unity and turned off my computer
+                for 20 seconds and turned it back on again. When I reopened the software it worked again. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 19</p>
+              <h3> Start screen design</h3>
+              <p>In between the final enemy I also was working on the start screen. Mia had done all of the buttons
+                but it was still yellow. So I went in and redesigned it to look like both the tutorial level and level 1. 
+                It was cool to use the title map for designing an unplayable screen instead of a playable level. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri line" style="--x:3%;--y:10%;--s:1.1rem;--r:160deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:2%;--y:66%;--s:3rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f1" style="--x:96%;--y:16%;--s:1.1rem;--r:-8deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:94%;--y:66%;--s:1rem;--r:200deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 20</p>
+              <h3>Final enemy animation </h3>
+              <p>Once the start screen was done I switched back to the final enemy. I had the animation and mechanics working. 
+                There was a brief moment that when he died he would fall through the map. Once that was fixed the fireballs were
+                the last thing to do. I thought I could just take the dragon fireballs and put them on the wizard but the dragon 
+                fireballs triggered when the user hits space and it goes to where the dragon is facing. I wanted the wizards to be 
+                on a timer and target the dragon. So it was back to youtube. I finally got it working and it looked so cool. However
+                when I pushed and merged the branch to main the animation and implementation worked but the fireball code was missing. 
+                Unfortunately we were out of time to figure out why and fix it. So we had to submit without it. The most important part 
+                still worked however. It was a sad but necessary loss as we couldn’t take any more time on the game and had to switch 
+                to the write up. 
+</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 21</p>
+              <h3>Music </h3>
+              
+              <p>We wanted to add something extra in the game to make us stand out from other entries so John wrote and made the background 
+                music for the game! There are two songs one in the start screen and one in the tutorial level and level 1. We wanted it to 
+                sound like old arcade music and John did a fantastic job. Mia then added it into the game.
+</p>
+            </div>
+          </div>
+        </article>
+
+       <article class="step">
+          <svg class="deco tri f1" style="--x:2%;--y:14%;--s:1.1rem;--r:-12deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco tri line" style="--x:4%;--y:68%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <svg class="deco spiral" style="--x:94%;--y:6%;--s:3.2rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
+          <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+          <div class="step-inner">
+            <div class="media" role="img" aria-label="Placeholder for a photo or video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 17 10 5 17Z"/></svg><span>Photo or video</span></div>
+            <div class="copy">
+              <p class="kicker">Step 21</p>
+              <h3> Presenting</h3>
+              <p>The final thing we needed to do was to present our work to the judges. We had submitted for two tracks game design 
+                and no AI in the project. Before presenting and before 11am all teams needed to fill out a devpost form on all the 
+                information on the hack, what it was, inspiration, challenges, and what’s next to name a few. We would have preferred 
+                to fill it out in more detail but we prioritized fixing the last few glitches we could instead. While we were working,
+                John also worked on the slideshow and script we would use for the presentation. Once time was up we went to go get judged.
+                We presented twice to the two tracks going over our process and giving them a walk through on how to play. And then we
+                were done! I had completed my second hackathon!   
+
+</p>
+            </div>
+          </div>
+        </article>
     </section>
 
     <!-- TAKEAWAYS -->
@@ -457,32 +781,38 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <li class="take">
             <span class="take-n">1</span>
             <h3>Takeaway 1</h3>
-            <p>Placeholder text: one thing you learned or would do differently.</p>
+            <p>I actually learned this from the previous hackathon and I was able to 
+              implement it in this one. Which is well you cannot start on the hack (no forming ideas etc), 
+              you can set up potential needs like GitHub and decide which softwares you want to use and
+              get them downloaded and installed. If you already have a team, have them get everything
+              up to date. And this ended up saving us about 5 hours!
+</p>
           </li>
           <li class="take">
             <span class="take-n">2</span>
             <h3>Takeaway 2</h3>
-            <p>Placeholder text: one thing you learned or would do differently.</p>
+            <p>AI is useful and streamlines the process but it is not necessary. This hack was
+              done entirely without AI and by a team that didn’t know much about Unity to start 
+              (as seen by all of our problems that were simple fixes like backgrounds and colliders). 
+              It may take a little longer but I think I made a better project and one that I am more
+              proud of than the one I made the year previously using AI. I forgot about using Youtube 
+              videos to teach you stuff and that was definitely a life saver for this project. 
+</p>
           </li>
           <li class="take">
             <span class="take-n">3</span>
             <h3>Takeaway 3</h3>
-            <p>Placeholder text: one thing you learned or would do differently.</p>
+            <p>I learned a lot about Unity doing this hack. I relearned titlemaps, animations, basic game interactions, and C#. I think this was a good re-introduction into how to use Unity. 
+</p>
           </li>
           <li class="take">
             <span class="take-n">4</span>
             <h3>Takeaway 4</h3>
-            <p>Placeholder text: one thing you learned or would do differently.</p>
-          </li>
-          <li class="take">
-            <span class="take-n">5</span>
-            <h3>Takeaway 5</h3>
-            <p>Placeholder text: one thing you learned or would do differently.</p>
-          </li>
-          <li class="take">
-            <span class="take-n">6</span>
-            <h3>Takeaway 6</h3>
-            <p>Placeholder text: one thing you learned or would do differently.</p>
+            <p>What I would do differently next time is spend more time on the devpost submission. 
+              I think that the judges as well as seeing us in person also look through all the submissions 
+              on devpost. I feel it would be better for us to have improved documentation of the project. 
+              So for the next hack I’m going to set aside time to do that. 
+</p>
           </li>
         </ul>
       </div>
@@ -490,14 +820,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 
     <!-- NEXT STEPS -->
     <section class="next">
-      <svg class="deco squiggle" style="--x:62%;--y:22%;--s:6rem" viewBox="0 0 180 40" aria-hidden="true"><path d="M2 22 C 20 2, 40 42, 60 22 S 100 2, 120 22 S 160 42, 178 22"/></svg>
-        <svg class="deco spiral" style="--x:84%;--y:18%;--s:3.4rem" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 50.0 L50.1 49.4 L50.5 49.0 L51.2 48.7 L51.9 48.8 L52.7 49.1 L53.4 49.8 L53.9 50.7 L54.2 51.9 L54.0 53.2 L53.4 54.6 L52.4 55.8 L51.0 56.8 L49.2 57.4 L47.2 57.5 L45.1 57.0 L43.1 56.0 L41.3 54.3 L39.9 52.2 L39.1 49.6 L39.0 46.8 L39.7 43.8 L41.1 41.1 L43.3 38.7 L46.2 36.8 L49.5 35.7 L53.2 35.5 L57.0 36.2 L60.5 37.9 L63.7 40.6 L66.1 44.1 L67.6 48.2 L68.1 52.7 L67.4 57.3 L65.5 61.7 L62.5 65.6 L58.5 68.8 L53.7 70.8 L48.4 71.7 L42.9 71.1 L37.6 69.2 L32.8 65.9 L28.9 61.4 L26.1 56.0 L24.8 49.9 L25.1 43.5 L27.0 37.3 L30.4 31.6 L35.3 26.8 L41.3 23.4 L48.1 21.5 L55.3 21.3 L62.5 23.0 L69.1 26.5 L74.8 31.6 L79.1 38.1 L81.7 45.6 L82.4 53.7 L81.0 61.8 L77.6 69.4 L72.3 76.1 L65.4 81.3 L57.3 84.7 L48.5 86.0 L39.5 85.1 L30.8 81.8 L23.1 76.5 L16.9 69.3 L12.6 60.7 L10.6 51.1 L10.9 41.2 L13.8 31.6 L19.1 22.8 L26.4 15.5 L35.5 10.2 L45.7 7.3 L56.5 7.0 L67.2 9.4 L77.0 14.5 L85.4 21.9 L91.8 31.3"/></svg>
-        <svg class="deco tri f1" style="--x:92%;--y:62%;--s:1.1rem;--r:-10deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-        <svg class="deco tri line" style="--x:56%;--y:70%;--s:1rem;--r:190deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-        <svg class="deco tri f2" style="--x:6%;--y:76%;--s:1rem;--r:15deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
       <div class="wrap">
         <h2>Next steps</h2>
-        <p>Placeholder text: what you would build, fix or try next if you kept working on this project.</p>
+        <p>I did go back after the hackathon was done and get the fireball on the wizard working because 
+          I had spent all that time on it only to have it not go through in the final commit. Aside from 
+          that I do really like the design and the story of what we made. I would like to add more levels
+          to the game as well as improve the design of the tutorial level. Also the coin collection is a
+          little bit broken so I would like to fix that. I would like to add a finish screen as well that
+          shows your final score and top scores. 
+</p>
       </div>
     </section>
 
@@ -506,58 +837,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
       <div class="wrap">
         <h2>Skills used</h2>
         <!-- Edit the names, add or delete tiles as needed -->
-        <ul class="tiles"><li>Unity</li><li>SideScroller</li><li>Teamwork</li><li class="empty">Skill</li><li class="empty">Skill</li></ul>
+        <ul class="tiles"><li>Unity 2D</li><li> C# </li><li>Animation</li><li>Staying Up Until 3am</li><li>GitHub</li><li>Problem Solving</li></ul>
         <nav class="pager" aria-label="More projects"><a class="pill" href="bear-hunt.html">&larr; We’re Going On A Bear Hunt</a><a class="pill" href="index.html#projects">All projects</a><a class="pill" href="loopy.html">Loopy &rarr;</a></nav>
         <p class="copyright">© 2026 Kali Jacobs</p>
       </div>
     </section>
   </main>
-
-  <script>
-    (function () {
-      var ring = document.getElementById('ring');
-      var cards = Array.prototype.slice.call(ring.querySelectorAll('.card'));
-      var buttons = document.querySelectorAll('[data-dir]');
-      var counts = document.querySelectorAll('.count');
-      var n = cards.length, cur = 0;
-      ring.classList.add('has-js');
-
-      // where does card i sit relative to the active one?  0 = middle, p = previous corner, n = next corner, h = hidden behind
-      function slot(i) {
-        var o = ((i - cur) % n + n) % n;
-        if (o > n / 2) o -= n;
-        return o === 0 ? '0' : o === -1 ? 'p' : o === 1 ? 'n' : 'h';
-      }
-      function render() {
-        cards.forEach(function (c, i) {
-          var s = slot(i);
-          c.dataset.slot = s;
-          c.setAttribute('aria-hidden', s === '0' ? 'false' : 'true');
-          c.querySelectorAll('a, iframe, video, button').forEach(function (el) { el.tabIndex = s === '0' ? 0 : -1; });
-        });
-        counts.forEach(function (c) { c.textContent = (cur + 1) + ' / ' + n; });
-      }
-      function go(i) { cur = ((i % n) + n) % n; render(); }   // wraps: before the first is the last, after the last is the first
-
-      buttons.forEach(function (b) { b.addEventListener('click', function () { go(cur + Number(b.dataset.dir)); }); });
-      cards.forEach(function (c) {
-        c.addEventListener('click', function () {
-          if (c.dataset.slot === 'p') go(cur - 1);
-          else if (c.dataset.slot === 'n') go(cur + 1);
-        });
-      });
-      ring.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
-      });
-      var x0 = null;
-      ring.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
-      ring.addEventListener('pointerup', function (e) {
-        if (x0 !== null && Math.abs(e.clientX - x0) > 50) go(cur + (e.clientX < x0 ? 1 : -1));
-        x0 = null;
-      });
-      render();
-    })();
-  </script>
 </body>
 </html>
