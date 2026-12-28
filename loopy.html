@@ -131,6 +131,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   .tris { gap: .2rem; }
   .band svg { width: 1rem; height: 1rem; }
 }
+    @media (max-width: 24rem) {
+  .band { gap: .4rem; padding-inline: .75rem; }
+  .tris { gap: .1rem; }
+  .band svg { width: .85rem; height: .85rem; }
+}
 /* ---------- Steps: zig-zag rows with slanted dividers ---------- */
 .step {
   position: relative; overflow: hidden;
@@ -252,8 +257,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
     </section>
 
     <!-- PROCESS -->
-   <div class="band" id="process">
+<div class="band" id="process">
   <span class="tris" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
     <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
     <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
     <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
@@ -261,6 +267,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   </span>
   <h2>Process</h2>
   <span class="tris" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
     <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
     <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
     <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
