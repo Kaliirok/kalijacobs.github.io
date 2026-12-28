@@ -232,21 +232,21 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <p class="sub">Arduino and Unity</p>
           <p>Collaborators: Nyla Blitz (website)</p>
           <p>Timeline: November 2026→December 2026</p>
-          <p>This project is a video game controller that connects to an original unity game. 
-            For this project we wanted to create a uniquely competitive multi-player controller 
-            that requires not only gaming skills but adds an element of physical and tactile 
-            difficulty. By adding extra elements of competition and making you play against a 
-            second person, it became so much more interactive and invariably made everyone 
-            competitive after no more than a few seconds, which was exactly our goal.</p>
-          <p>The controller is 3D printed, inside the holes are 6 photoresistors each connected to a different action, 
-            player 1 shoot, player 1 left, player 1 right, player 2 shoot, player 2 left, player 2 right. The player’s 
-            ship is always in a forward motion; the users can only control left/right and shoot. The photoresistors are 
-            calibrated at the start of the game so they adjust to the light of the room and then work by the player 
-            covering and uncovering the holes in the controller. When the photoresistors are covered it sends a letter 
-            (“a”, “w”, “d”, etc)  to Unity which reads the letters using a serial port. They are then converted into 
-            boolean expressions and control player movement from 2 monobehavior scripts (player 1 and player 2). When 
-            the photoresistors are no longer covered it stops sending the letter to Unity and the boolean is set back 
-            to false and the player stops moving or shooting in that direction. </p>
+          <p>Space Space Revolution is a video game controller built with an Arduino Uno that connects to an original Unity game. 
+            For this project, we wanted to create a uniquely competitive multi-player controller that requires not only gaming skills
+            but also an element of physical and tactile difficulty. By adding extra elements of competition and making you play against 
+            a second person, it became so much more interactive and invariably made everyone competitive after no more than a few seconds, 
+            which was exactly our goal.
+</p>
+          <p>The controller is 3D printed; inside the holes are 6 photoresistors, each connected to a different action: player 1 shoot, 
+            player 1 left, player 1 right, player 2 shoot, player 2 left, player 2 right. The player’s ship is always in a forward motion;
+            the users can only control left/right and shoot. The photoresistors are calibrated at the start of the game so they adjust to
+            the light of the room and then work by the players covering and uncovering the holes in the controller. When the photoresistors
+            are covered, it sends a letter (“a”, “w”, “d”, etc)  to Unity which reads the letters using a serial port. They are then converted 
+            into boolean expressions and control player movement from 2 MonoBehaviour scripts (player 1 and player 2). When the photoresistors
+            are no longer covered it stops sending the letter to Unity and the boolean is set back to false and the player stops moving or 
+            shooting in that direction.
+ </p>
         </div>
         <div class="art" aria-hidden="true">
           <svg class="deco tri f1" style="--x:12%;--y:14%;--s:1.6rem;--r:-10deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -282,16 +282,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p>Roles:</p>
               <p>Myself: presenting, troubleshooting and course correcting</p>
               <p>Nyla: original idea, presenting, drawing storyboard, troubleshooting and course correcting</p>
-              <p>To start out the project we needed to pitch our ideas to our class and 
-                professors in a short powerpoint/slides presentation. We would receive 
-                live feedback and questions from both the professors (2, and the TA) and 
-                the class. Originally we were going to use a car racing game to connect 
-                to the control, but after the project pitch, the feedback was that a two 
-                player game, perhaps with space ships (because it makes more sense to pilot a 
-                spaceship with light then a car), would be more entertaining and more competitive. 
-                In our original idea we were going to take a previously-made game and keyboard-map 
-                our controller to it using python. After the pitch we decided to create our 2 player 
-                game from scratch, and we went with a shooting game rather than a racing game</p>
+              <p>To start out the project we needed to pitch our ideas to our class and professors in a short powerpoint presentation. 
+                We would receive live feedback and questions from both the professors, the TA, and the class. Originally we were going
+                to use a car based racing game to connect to the control, but feedback from the pitch had us pivot. The feedback was 
+                that a two player game, perhaps with space ships (because it makes more sense to pilot a spaceship with light than a car),
+                would be more entertaining and more competitive. In our original idea we were going to take a previously-made game and 
+                keyboard-map our controller to it using python. After the pitch we decided to create our 2 player game from scratch, 
+                and we went with a space themed shooting game rather than a racing game
+</p>
             </div>
           </div>
         </article>
@@ -316,20 +314,18 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p>Roles:</p>
               <p>Myself: Level design, player mechanics, debugging, everything else</p>
               <p>Nyla: Feedback</p>
-              <p>After the feedback from step 1 we realized we would need an original game
-                to capture everything we wanted our players to be able to do. I created a 
-                repository on github so we could both work on the game and if something went 
-                horribly wrong we would have the previous commit. The majority of the game 
-                was taken from a previous project (also space ship based) however it was only 
-                single player. It was also controlled by the keyboard which needed to change. 
-                I tried to use Unity’s built in package for player input because I had heard it
-                was easier than writing out scripts. I was able to get it working for 1 player 
-                but I had difficulty getting it working for two. Their movements kept overlapping 
-                with each other so I decided to just do two player movement scripts which worked perfectly. 
-                After the player movement was set (in this stage it was controlled by the keyboard) I worked on 
-                level design as it was just space ships floating in the darkness of the black background 
-                I made as a placeholder. I decided to add a semi-maze element as it would add a level of 
-                difficulty for the players to try and shoot down each other well avoiding getting stuck or blocked off by the maze.  </p>
+              <p>After the feedback from step 1 we realized we would need an original game to capture everything we wanted our 
+                players to be able to do. I created a repository on GitHub so we could both work on the game and if something
+                went horribly wrong we would have the previous commit. The majority of the game was taken from a previous project
+                (also space ship based) however it was only single player. It was also controlled by the keyboard which needed to
+                change. I tried to use Unity’s built in package for player input because I had heard it was easier than writing 
+                out scripts. I was able to get it working for 1 player but I had difficulty getting it working for two. Their movements
+                kept overlapping with each other so I decided to just do two player movement scripts which worked perfectly.  After 
+                the player movement was set (in this stage it was controlled by the keyboard) I worked on level design as right now 
+                it was just space ships floating in the darkness of the black background. I decided to add a semi-maze element that
+                would add a level of difficulty for the players to try and shoot each other down, and avoid getting stuck or blocked 
+                off by the maze.  
+</p>
             </div>
           </div>
         </article>
@@ -353,7 +349,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p>Roles:</p>
               <p>Myself: learning how electricity worked through LED prototype hardware prototype, Arduino code, generally hardware debugging</p>
               <p>Nyla: final prototype, Arduino code, general hardware debugging</p>
-              <p>The Arduino’s are provided by the University of Pittsburgh and they prefer that we don’t break them so we did prototyping in tinkercad (a good idea I did break a bunch of LEDs and one Arduino in tinkercad which is why we test). In Tinkercad we went through three prototypes, one to test the theory that the photoresistors would work to send power and signals using photoresistors connected to LED when they were covered, considering LED would light up. When powered on the photoresistors would send the amount of light they sense to the serial monitor inside of tinkercad. After some troubleshooting we were able to get the serial monitor reading in all outputs of all 6 photoresistors.</p>
+              <p>The Arduinos are provided by the University of Pittsburgh and they prefer that we don’t break them so we did prototyping
+                in Tinkercad. In Tinkercad we went through three prototypes. The first one was used to test the theory that the photoresistors
+                would work to send power and signals. We connected the photoresistors to LEDs, when the photoresistors were covered it would
+                complete the circuit and the corresponding LED would light up. The second prototype, when powered on the photoresistors, would 
+                send the amount of light they sensed to the serial monitor inside of Tinkercad. After some troubleshooting we were able to get
+                the serial monitor reading in all outputs of all 6 photoresistors.</p>
             </div>
           </div>
         </article>
@@ -375,8 +376,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p>Roles:</p>
               <p>Myself: feedback</p>
               <p>Nyla: full product design throughout all iterations on fusion 360, everything else</p>
-              <p>We needed a game controller and that called for 3D printing. For this game we wanted it to be 
-                reminiscent of an old arcade game. So the design for the controller was designed in a 8 bit style to capture the time. It was designed in Adobe Illustrator 
+              <p>We needed a game controller and that called for 3D printing. For this game we wanted it to be reminiscent of an old arcade game. The controller was designed in a 8 bit style to capture the time. 
+                 It was designed in Adobe Illustrator 
                 and then taken and edited in fusion 360.</p>
             </div>
           </div>
@@ -394,15 +395,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 5</p>
               <h3>Building the Hardware</h3>
               <p>Roles:</p>
-              <p>Myself: assisting building the physical from the tinkercad model, testing and editing Arduino code</p>
-              <p>Nyla: in charge of taking the prototype we built in tinkercad and building it with the physical</p>
-              <p>For this step we needed to follow the schematic of the prototype we had in tinkercad and make it a 
-                reality with our physical Arduino. During the process we did break a wire which I did not know was 
-                possible but the end snapped off so we had to fix that by peeling away the rubber with tweezers 
-                because we didn’t grab any extra wire. Other than that the process went smoothly. The next step 
-                was to test it in the Arduino IDE to make sure when the photoresistor was covered it was printing 
-                out the letters to the serial port. After so much trouble shooting (printing errors) and reconnecting
-                some of the wires that slipped we were good and we could move on to connecting it to Unity.</p>
+              <p>Myself:assisting building the physical from the Tinkercad model, testing and editing Arduino code</p>
+              <p>Nyla: in charge of building the physical controller from the Tinkercad model, testing and editing Arduino code</p>
+              <p>For this step we needed to follow the schematic of the prototype we had in Tinkercad and make it a reality with our physical Arduino. 
+                During the process we did break a wire which I did not know was possible, but the end snapped off so we had to fix that by peeling away
+                the rubber with tweezers because we didn’t grab any extra wire. Other than that the process went smoothly. The next step was to test it 
+                in the Arduino IDE to make sure when the photoresistor was covered it was printing out the letters to the serial port. After much trouble
+                shooting (printing errors) and reconnecting some of the wires that slipped we were good and we could move on to connecting it to Unity. 
+</p>
             </div>
           </div>
         </article>
@@ -423,22 +423,20 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <h3>Game finish and Arduino connection</h3>
               <p>Roles:</p>
               <p>Myself: missile debugging, asset management and replacing greybox, player movement, connecting Arduino IDE to Unity, general debugging</p>
-              <p>Nyla: asset finding, editing and correcting Arduino IDE code, general debugging, fixing the physical arduino when it broke</p>
-              <p>During the start of this step we needed to take the game greybox to the final prototype. 
-                We needed to replace all the basic shapes I used to represent players and the maze 
-                with real assets(found online). From there now that the game was finished we could start implementing the code to 
-                connect Unity to our Arduino. I found a video explaining how to connect the Arduino to the Unity 
-                serial port and how to read in the information. From there it was scaling the solution to take in 
-                all of our photoresistors and sending the information to player 2 script. During the scaling phase 
-                we realized that the way we had the IDE sending the letters to Unity only worked to send one 
-                letter at a time and if we tried to combine many (player 1 shoot, player 2 left) it would 
-                a far too complex solution to weed out all possibilities and change the format of the string 
-                to what Unity was reading in. We had to completely reconfigure the code but we found the 
-                easiest solution was an boolean array based implementation. Whenever a photoresistor was 
-                covered it would change the corresponding boolean in the array to true, then at the end of 
-                the loop a string was built using all the indexes of the array that were true and their corresponding 
-                letters. That final string was sent to Unity. Then it was just generally trouble shooting making sure
-                when the photoresistor was covered the players would respond with the correct movement.</p>
+              <p>Nyla: asset finding, editing and correcting Arduino IDE code, general debugging, fixing the physical Arduino when it broke</p>
+              <p>During the start of this step we needed to take the game greybox to the final prototype. To start we needed to replace all 
+                the basic shapes I used to represent players and the maze in the greybox with assets. We found all the final assets free online.
+                From there now that the game was finished we could start implementing the code to connect Unity to our Arduino. I found a video
+                explaining how to connect the Arduino to the Unity serial port and how to read in information. From there it was scaling the 
+                solution to take in all of our photoresistors and sending the information to player 2 script. During the scaling phase we 
+                realized that the way we had the IDE sending the letters to Unity only worked to send one letter at a time and if we tried to
+                combine many (player 1 shoot, player 2 left) it would require 64 if statements to weed out all possibilities and change the 
+                format of the string to what Unity was reading in. We had to completely reconfigure the code but we found the easiest solution
+                was an boolean array based implementation. Whenever a photoresistor was covered it would change the corresponding boolean in 
+                the array to true, then at the end of the loop a string was built using all the indexes of the array that were true and their
+                corresponding letters. That final string was sent to Unity. Then it was just generally trouble shooting making sure all the
+                wires were connected and when the photoresistors were covered the players would respond with the correct movement. 
+</p>
             </div>
           </div>
         </article>
@@ -460,16 +458,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <h3>Game finish and Arduino connection</h3>
               <p>Roles:</p>
               <p>Myself: missile debugging, asset management and replacing greybox, player movement, connecting Arduino IDE to Unity, general debugging</p>
-              <p>Nyla: asset finding, editing and correcting Arduino IDE code, general debugging, fixing the physical arduino when it broke</p>
-              <p>Once we were able to finally get the photoresistors sending the right information to the 
-                Arduino IDE and then to unity we could fix the newly discovered problems in the game. 
-                We discovered that the original shooting method for missiles quickly overwhelmed Unity’s
-                rendering abilities due to the amount of copies it had to make, and caused unacceptable 
-                lagging in player movement. After some brief research, we found that a Pool reuses copies 
-                and is far more computationally efficient. It took a lot of hours to make it fully work, 
-                and once that was fully implemented, everything that I wrote for the missiles (destroyed if
-                they hit a player or a wall) had to be redone. As for the players themselves, the player 2 
-                sprite we used was imported backwards, so everything had to be flipped (the missile controls, how the player moves etc.). 
+              <p>Nyla: asset finding, editing and correcting Arduino IDE code, general debugging, fixing the physical Arduino when it broke</p>
+              <p>Once we were able to finally get the photoresistors sending the right information to the Arduino IDE and then to Unity we could fix the newly 
+                discovered problems in the game. We discovered that the original shooting method for missiles quickly overwhelmed Unity’s rendering abilities 
+                due to the amount of copies it had to make, and caused unacceptable lagging in player movement. After some brief research, we found that a Pool
+                reuses copies and is far more computationally efficient. It took a lot of hours to make it fully work for both players, and once it was fully 
+                implemented, everything that I wrote for the missiles (destroyed if they hit a player or a wall) had to be redone. As for the players themselves,
+                the player 2 sprite we used was imported backwards, so everything had to be flipped (the missile controls, how the player moves etc.), but that 
+                was a rather quick fix. After that the game was complete. 
+
 </p>
             </div>
           </div>
@@ -491,14 +488,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p>Roles:</p>
               <p>Myself:  painting</p>
               <p>Nyla: printing</p>
-              <p>Now that we had the final Arduino built and knew that it worked we could 
-                take measurements for the 3D print. We got it going at the school’s open lab 
-                and it took roughly 11 hours to print. Once off the printer we decided to
-                paint the tops of the holes on the controller the corresponding colors of 
-                the player that would control on the screen to help users understand which 
-                button controlled which player on the screen. Left for each player was on the 
-                left side of the controller, right on the right side and shoot were the larger 
-                holes in the middle of the controller. 
+              <p>Now that we had the final Arduino built and knew that it worked we could take measurements for the 3D print. Nyla 
+                got it going at the school’s open lab and it took roughly 11 hours to print. Once off the printer we decided to paint 
+                the tops of the holes on the controller the corresponding colors of the player that would control on the screen to help 
+                users understand which button controlled which player on the screen. Left for each player was on the left side of the 
+                controller, right on the right side and shoot for each player were the larger holes in the middle of the controller. 
+
 </p>
             </div>
           </div>
@@ -521,20 +516,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p>Roles:</p>
               <p>Myself: general putting together of the controller, background cutting, and full play testing </p>
               <p>Nyla: general putting together of the controller, background adding to the controller, and full play testing</p>
-              <p>We had the final piece to our game controller, which was perfect timing as it was due the next day. 
-                Now that we have the controller we need to connect the photoresistors to the corresponding cutouts
-                in the controllers. Which involved a lot of wire sorting. We went with extra long wires to connect 
-                the photoresistors to the arduino so we could push the arduino over to the side to hide it and then
-                the main focus would be the controller itself. It would be perfect for that however we did not anticipate 
-                the hardship of knowing which wire was player 2 left and which were not. We wanted to run the wires underneath 
-                the controller to hide them so the controller looked better, and the original plan was to use tape. This is where 
-                we realized that duct tape does not in fact stick to PLA. We had a brief brainstorming session where I remembered 
-                I had left over poster putty from moving into the dorm and that it sticks to almost anything so why won’t it work 
-                for PLA. We tested and it turns out that it sticks wonderfully (which is great cause my next idea was playdoh) 
-                and holds down the wires almost too well. We had trouble getting it off when we needed to return the Arduino. 
-                Now that the wires were held down we needed to fill in the background to hide the table underneath. 
-                We printed out black sheet of paper and used poster paper to make it solid and hold up the photoresistors 
-                in their place. Then we did several play tests to make sure that all the controls worked and we were good to go demo day. 
+              <p>We had the final piece to our game controller. Now that we had the controller we needed to connect the photoresistors to the 
+                corresponding cutouts in the controllers. Which involved a lot of wire sorting. We went with extra long wires to connect the
+                photoresistors to the Arduino so we could push the Arduino over to the side to hide it and then the main focus would be the 
+                controller itself. The wire lengths were perfect for that however we did not anticipate the hardship of knowing which wire was 
+                player 2 left and which were not. Once sorted we ran them underneath the controller. The original plan to have them stick and
+                stay where they were supposed to be, was to use tape. This is where we realized that duct tape does not stick to PLA. We had a 
+                brief brainstorming session of what we had that was sticky when I remembered I had left over poster putty from moving into the dorm.
+                It sticks to almost anything so why won’t it work for PLA. We tested and it turns out that it sticks wonderfully (which is great 
+                cause my next idea was playdoh) and holds down the wires almost too well. We had trouble getting it off when we needed to return 
+                the Arduino. Now that the wires were held down we needed to fill in the background to hide the wires and table underneath. We printed
+                out black sheet of paper and taped it to poster paper to make it thicker so when it went into the holes it could hold the photoresistors
+                up in their place. Then we did several play tests to make sure that all the controls worked and we were good to go demo day. 
+
 </p>
             </div>
           </div>
@@ -558,18 +552,16 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p>Roles:</p>
               <p>Myself: Presenting</p>
               <p>Nyla:Presenting</p>
-              <p>Come demo day we needed to transport the controller to a building halfway across 
-                campus which was very terrifying. One of the wires (the tiny one) did end up slipping 
-                out and we had to fix that without any additional tools. Once fixed we were good to demo.
-                We had one of our professors, the head of department (NYLA WHO WAS THE OTHER GUY) 
-                (who came to see all the demos) and our TA play our demo as well as some classmates. 
-                Everyone enjoyed the controller and became competitive with their friends very quickly. 
-                All of our users had a great time moving around the board while avoiding their partners, 
-                and some even started getting strategic about moving their opponents controls too, which we 
-                absolutely encouraged. Many people stuck around for a rematch. We did discover that the color 
-                correlation with the controller and the ships was not enough direction for the users and they 
-                needed extra explaining for what controlled what. Once they got it they were able to pick up 
-                and play quickly. Finally we needed to deconstruct the controller and the Arduino to return it to our professors. 
+              <p>Come demo day we needed to transport the controller to a building halfway across campus which was terrifying.
+                One of the wires (the broken one) did end up slipping out and we had to fix that without any additional tools.
+                Once fixed we were good to demo. We had one of our professors, the head of the DNID major, and our TA play our 
+                demo as well as some classmates. Everyone enjoyed the controller and became competitive with their friends very 
+                quickly. All of our users had a great time moving around the board, and some even started getting strategic about
+                blocking their opponents controls too, which we absolutely encouraged. Many people stuck around for a rematch. 
+                We did discover that the color correlation with the controller and the ships was not enough direction for the
+                users and they needed extra explaining for what controlled what. Once they got it they were able to pick up and 
+                play quickly. Finally we needed to deconstruct the controller and the Arduino to return it to our professors. 
+
 </p>
             </div>
           </div>
