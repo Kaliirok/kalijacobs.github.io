@@ -127,11 +127,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   position: relative; z-index: 2;
 }
 .band h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
-.wave {
-  flex: 1; height: 1.4rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath d='M0 10C7.5 0 22.5 0 30 10S52.5 20 60 10' fill='none' stroke='%233A2E28' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center / auto 100%;
-}
-
+.band { justify-content: center; }
+.trio { display: flex; gap: .4rem; }
+.band svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; overflow: visible; }
 /* ---------- Steps: zig-zag rows with slanted dividers ---------- */
 .step {
   position: relative; overflow: hidden;
@@ -242,18 +240,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             by the University of Pittsburgh and attended by over 400 students from various universities.
             All teams (up to 4 people) have 24hr to come up with and implement a hack from idea to minimum viable product. 
 </p>
-          <p>For our hack we decided to make a 2D side-scrolling game in Unity called The Last Dragon. Before we started
-            everyone’s comfort and ability to use Unity was about 3/10. I had only used it a couple times before and the 
-            majority of that was years ago and Mia was the same. John was fluent in Godot. So we had a steep learning curve,
-            but we made it through and were able to make a game that we’re really proud of. For the hack we all decided not
-            to use any AI. Though it would streamline the process and my team all want to do something with game design in
-            the future and we wanted to use this experience to learn, really learn how to do things and not just use AI to
-            spit out the answers (there was also no AI track we could submit for). </p>
-          <p>The game plays through a start screen, a tutorial level, and level 1. The player is the last dragon in a fictional
-            world and they must go through levels of enemies who are hunting them for their scales and make it to the portal to 
-            escape. Throughout the levels there are obstacles, and enemies that increase in difficulty. Make it to the end and 
-            it loops you back to the start screen so the player can choose to play again (and definitely not because I ran out 
-            of time to make a win screen). </p>
+          <p>For our hack we decided to make a 2D side-scrolling game in Unity called The Last Dragon. Before we started everyone’s comfort and ability to use Unity was about 3/10. I had only used it a couple times before and the majority of that was years ago and Mia was the same. John was fluent in Godot. So we had a steep learning curve, but we made it through and were able to make a game that we’re really proud of. For the hack we all decided not to use any AI. Though it would streamline the process and my team all want to do something with game design in the future and we wanted to use this experience to learn, really learn how to do things and not just use AI to spit out the answers (also there was a no AI track we could submit for). 
+</p>
+          <p>The game plays through a start screen, a tutorial level, and level 1. The player is the last dragon in a fictional world and they must go through levels of enemies who are hunting them for their scales and make it to the portal to escape. Throughout the levels there are obstacles, and enemies that increase in difficulty. Make it to the end and it loops you back to the start screen so the player can choose to play again (and definitely not because I ran out of time to make a win screen). </p>
         </div>
         <div class="art" aria-hidden="true">
           <svg class="deco tri f1" style="--x:12%;--y:14%;--s:1.6rem;--r:-10deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
@@ -266,11 +255,19 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
     </section>
 
     <!-- PROCESS -->
-    <div class="band" id="process">
-      <span class="wave" aria-hidden="true"></span>
-      <h2>Process</h2>
-      <span class="wave" aria-hidden="true"></span>
-    </div>
+   <div class="band" id="process">
+  <span class="trio" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
+  </span>
+  <h2>Process</h2>
+  <span class="trio" aria-hidden="true">
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
+    <svg viewBox="0 0 20 20"><path d="M10 2 18 17H2Z"/></svg>
+  </span>
+</div>
 
     <section class="steps">
         <article class="step">
@@ -304,15 +301,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 2</p>
               <h3> Idea</h3>
-              <p>This hackathon was my second hackathon. I took what I learned from the first which is don’t stay up too late
-                and eat junk food the whole time and plan out the idea fully first. We set aside about 1 hour to go through
-                and plan what we wanted to do. We knew we wanted to do 2D. We ended up taking inspiration from a game I played 
-                at a summer camp that I work at called Dragon Jumpers which is also side scrolling and John’s rocket game in 
-                Godot for the physics that we wanted our player to have. From there we came up with the idea that we would have
-                a dragon (cause it’s awesome and I think they’re better than rockets) that goes through a sidescrolling level at
-                its own pace (the screen doesn’t constantly move) and along the way it would be faced with spikes and enemies who
-                are hunting the dragon. The dragon would shoot fireballs and when they hit an enemy they would die and drop a coin. 
-                Once that was set we divided up tasks and got to work. 
+              <p>This hackathon was my second hackathon. I took what I learned from the first which is don’t stay up too late and eat junk food the whole time and plan out the idea fully first. We set aside about 1 hour to go through and plan what we wanted to do and how. We knew we wanted to do 2D (easier than 3D better for time). We ended up taking inspiration from a game I played at a summer camp that I work at called Dragon Jumpers which is also side scrolling and John’s rocket game in Godot for the physics that we wanted our player to have. From there we came up with the idea that we would have a dragon that goes through a sidescrolling level at its own pace (the screen doesn’t constantly move) and along the way it would be faced with enemies who are hunting the dragon. The dragon would shoot fireballs and when they hit an enemy they would die and drop a coin. Once that was set we divided up tasks and got to work. 
+
 </p>
             </div>
           </div>
@@ -346,12 +336,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 4</p>
               <h3>Title map </h3>
-              <p>Well my other group mates worked on the player movement I was looking into the titlemap. I had previous experience with titlemaps
-                2 years ago. However I lost how titlemap work much like I lost how to do geometry proofs so I found a video online that did a walk
-                through of how to use them and then adapted it to what we needed for our game. The map I found had some decorations and a variety of 
-                blocks to build our side-scroller level design with. But first I set up a test scene so I could play around with what looked good and 
-                had a place to test out enemies later on. More importantly it was my test scene and my test scene only so when I pushed something new 
-                to GitHub no one else touched and we didn’t have any merge conflicts. 
+              <p>Well my other group mates worked on the player movement I was looking into the titlemap. I had previous experience with titlemaps 2 years ago. However I lost how titlemap work much like I lost how to do geometry proofs so I found a video online that did a walk through of how to use them and then adapted it to what we needed for our game. The map I found had some plant/cave themed decorations and a variety of blocks to build our side-scroller level design with. But first I set up a test scene so I could play around with what looked good and had a place to test out enemies later on. More importantly it was my test scene and my test scene only so when I pushed something new to GitHub no one else had touched and we didn’t have any merge conflicts. 
+
 </p>
             </div>
           </div>
@@ -443,11 +429,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 8</p>
               <h3>Buttons</h3>
               <p>Who was working: Mia</p>
-              <p>In order to make this a viable minimum product we needed to have a way for the player to restart if
-                they died other than closing and reopening the game. We also needed a start screen, for that we needed 
-                buttons. It was a learning curve to get it going. Following what we learned on the previous project and
-                adapting it Mia was able to get a button with the animation that showed it was clicked! Now she just had 
-                to expand the solution to all of our needs. 
+              <p>In order to make this a viable minimum product we needed to have a way for the player to restart if they died other than closing and reopening the game. We also needed a start screen, for that we needed buttons. It was a learning curve to get it going. Following what we learned on the previous project and adapting it Mia was able to get a button with the animation that showed when it was clicked! Now she just had to expand the solution to all of our needs. 
+
 </p>
             </div>
           </div>
@@ -491,18 +474,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 10</p>
               <h3> Fire ball broke in a merge  </h3>
               <p>Who was working: Mia and Myself</p>
-              <p>Problem: Everything was working and I was getting ready to test the second enemy and start making the first level.
-                To make sure everything I had was up to date I pulled and merged my branches in github. When I did something overwrote
-                the fireball and changed it to shoot up. This had to be one of the most frustrating things we ran into. Often everything 
-                would be working fine but when we merged it because we had both been working on the object or because we needed it slightly 
-                different in a test level and had changed a parameter when we merged or pulled we would lose working gameObjects and 
-                they would get weird glitches. 
+              <p>Problem:  Everything was working and I was getting ready to test the second enemy and start making the first level. To make sure everything I had was up to date I pulled and merged my branches in github. When I did something overwrote the fireball and changed it to shoot up. This had to be one of the most frustrating things we ran into. Often everything would be working fine but when we merged it because we had both been working on the object when we merged or pulled we would lose working gameObjects and they would get weird glitches. 
+
 </p>
-              <p>Solution: The fireball worked on a different branch. The most time efficient solution for us (as it was around 7) 
-                was to leave it and not touch the dragon at all on my branch. Once I finished what I was working on I would merge 
-                and push then Mia would push hers and it should overwrite the broken fireball. This is why we had so many branches 
-                for this project. We tried to have branches be short lived for only one purpose and prune quickly to get the fix back
-                to the sacred timeline. 
+              <p>Solution: The fireball worked on a different branch. The most time efficient solution for us (as it was around 7) was to leave it and not touch the dragon at all on my branch. Once I finished what I was working on I would merge and push then Mia would push hers and it should overwrite the broken fireball. This is why we had so many branches for this project. We tried to have branches be short lived for only one purpose and prune quickly to get the fix back to the sacred timeline. 
+
 </p>
             </div>
           </div>
@@ -544,16 +520,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 12</p>
               <h3> Level Design</h3>
               <p>Who was working: Myself and John</p>
-              <p>Problem: Now that every necessary component was working I started to help design the first level (John had done the start of it but he had to leave early).
-                I had been playing with what looked good in the test scene and now fully understood how to use the title map so I was ready to design the side scrolling world.
-                It would have to have a ceiling like the dragon was in a lush cave so the player couldn’t fly out of the world, and since it was a tunnel I added a lot of rocks 
-                dropping down or coming up from the ground occasionally with spikes along the side or the top so the player would have more of challenge navigating through the 
-                world. Once the basic setup looked good I added in the dragon. One problem: the test world I had in the assets were scaled differently so when I put the dragon in
-                this new scene it was so tiny!
+              <p>Problem: Now that every necessary component was working I started to help design the first level. John had started it laying out the size and basic designs of the first ⅓ of it but he had to leave early. I had been playing with what looked good in the test scene and now fully understood how to use the title map so I was ready to design the side scrolling world and pick up where John left. It would have to have a ceiling like the dragon was in a lush cave so the player couldn’t fly out of the world, and since it was a tunnel I added a lot of rocks dropping down or coming up from the ground occasionally with spikes along the side or the top so the player would have more of challenge navigating through the world. Once the basic setup looked good I added in the dragon. One problem: the test world I had in the assets were scaled differently so when I put the dragon in this new scene it was so tiny!
+
 </p>
-              <p>Solution: This was a pretty basic solution which was to scale up the dragon. I just didn’t want to because I thought 
-                it was cute and tiny but the user might have a hard time tracking it and its fireballs which were even smaller so I did
-                end up scaling it up. The same thing had to be done with the two enemies. 
+              <p>Solution: This was a pretty basic solution which was to scale up the dragon. I just didn’t want to because I thought it was cute and tiny but the user might have a hard time tracking it and its fireballs which were even smaller so I did end up scaling it up. The same thing had to be done with the two enemies.
 </p>
             </div>
           </div>
@@ -770,7 +740,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <svg class="deco tri f2" style="--x:96%;--y:44%;--s:1rem;--r:20deg" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
           <div class="step-inner">
            <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
-              <p class="kicker">Step 21</p>
+              <p class="kicker">Step 22</p>
               <h3> Presenting</h3>
               <p>The final thing we needed to do was to present our work to the judges. We had submitted for two tracks game design 
                 and no AI in the project. Before presenting and before 11am all teams needed to fill out a devpost form on all the 
@@ -794,11 +764,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <li class="take">
             <span class="take-n">1</span>
             <h3>Takeaway 1</h3>
-            <p>I actually learned this from the previous hackathon and I was able to 
-              implement it in this one. Which is well you cannot start on the hack (no forming ideas etc), 
-              you can set up potential needs like GitHub and decide which softwares you want to use and
-              get them downloaded and installed. If you already have a team, have them get everything
-              up to date. And this ended up saving us about 5 hours!
+            <p>I actually learned this from the previous hackathon and I was able to implement it in this one. While you cannot start on the hack (no forming ideas etc), you can set up potential needs like GitHub and decide which softwares you want to use and get them downloaded and installed. If you already have a team, have them get everything up to date. And this ended up saving us about 5 hours!
+
 </p>
           </li>
           <li class="take">
