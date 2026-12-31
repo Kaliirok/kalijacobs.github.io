@@ -432,13 +432,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <p><strong>Roles:</strong></p>
               <p>Myself: missile debugging, asset management and replacing greybox, player movement, connecting Arduino IDE to Unity, general debugging</p>
               <p>Nyla: asset finding, editing and correcting Arduino IDE code, general debugging, fixing the physical Arduino when it broke</p>
-             <p style="margin-top: 1rem; text-indent: 2rem;">Once we were able to finally get the photoresistors sending the right information to the Arduino IDE and then to Unity we could fix the newly 
-                discovered problems in the game. We discovered that the original shooting method for missiles quickly overwhelmed Unity’s rendering abilities 
-                due to the amount of copies it had to make, and caused unacceptable lagging in player movement. After some brief research, we found that a Pool
-                reuses copies and is far more computationally efficient. It took a lot of hours to make it fully work for both players, and once it was fully 
-                implemented, everything that I wrote for the missiles (destroyed if they hit a player or a wall) had to be redone. As for the players themselves,
-                the player 2 sprite we used was imported backwards, so everything had to be flipped (the missile controls, how the player moves etc.), but that 
-                was a rather quick fix. After that the game was complete. 
+             <p style="margin-top: 1rem; text-indent: 2rem;"><p>Once we were able to finally get the photoresistors sending the right information to the Arduino IDE and then to Unity, we could fix the newly discovered problems in the game. We discovered that the original shooting method for missiles <strong>quickly overwhelmed Unity’s rendering abilities</strong> due to the number of copies it had to make and caused unacceptable lagging in player movement. After some brief research, we found that <strong>an object pool reuses copies</strong> and is far more computationally efficient. It took a lot of hours to make it fully work for both players, and once it was fully implemented, everything that I wrote for the missiles (destroyed if they hit a player or a wall) <strong>had to be redone</strong>. As for the players themselves, the player 2 sprite we used was imported backwards, so everything had to be flipped (the missile controls, how the player moves, etc.), but that was a rather quick fix. After that, the game was complete.</p>
 
 </p>
             </div>
