@@ -127,6 +127,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 .band { justify-content: center; }
 .pair { display: flex; gap: .4rem; }
 .band svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; overflow: visible; }
+    .band svg { transform: rotate(180deg); }
 
 /* ---------- Steps: zig-zag rows with slanted dividers ---------- */
 .step {
@@ -173,6 +174,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   background: var(--ink); color: var(--cream); border-radius: 50%; font-weight: 700; font-size: .9rem;
 }
 .take h3 { font-size: 1.35rem; margin-bottom: .35rem; }
+    .take h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .take p { margin: 0; font-size: .98rem; }
 
 /* ---------- Next steps ---------- */
@@ -189,6 +191,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 }
 .tiles li.empty { background: transparent; border-style: dashed; font-weight: 500; }
 .pager { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2.5rem; }
+    @media (max-width: 30rem) {
+  .pager { flex-wrap: nowrap; gap: .4rem; }
+  .pager .pill { flex: 1 1 0; min-width: 0; text-align: center; font-size: .8rem; line-height: 1.25; padding: .45rem .5rem; }
+}
 .copyright { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 2px solid var(--ink); font-size: .9rem; }
 
 /* ---------- Motion preferences ---------- */
@@ -227,11 +233,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
     <section class="overview">
       <div class="overview-inner">
         <div class="overview-text">
-          <p class="eyebrow">Overview · Project 2</p>
+          <p class="eyebrow">Overview </p>
           <h1>We’re Going On A Bear Hunt</h1>
-          <p class="sub">3D adventure game, adaptation</p>
+          <p class="sub">3D adventure game, Adaptation</p>
           <p>Collaborators: Nyla Blitz (website)</p>
-<p>Timeline: September 2026→October 2026</p>
+<p>Timeline: September → October 2026</p>
           <p>For this project, we worked in teams of two to adapt a children’s book into a video game. We chose to adapt the book “We’re Going on a Bear Hunt” by Michael Rosen and Helen Oxenbury. In the book, the characters go through different environments while tracking a bear. Once they find the bear, they get scared and run all the way back home. We decided to adapt it into a 3D adventure questing game where the character must go through various levels, gathering supplies to face the bear in the last level.  
 
 </p>
@@ -708,14 +714,14 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
         <h2>Takeaways</h2>
         <ul class="take-grid">
           <li class="take">
-            <span class="take-n">1</span>
+            
             <h3>Takeaway 1</h3>
             <p>I learned so much about how Unity works in 3D. At the start of the project, I
               wasn’t that comfortable with Unity in 3D. Now I understand it as much as 2D 
 </p>
           </li>
           <li class="take">
-            <span class="take-n">2</span>
+            
             <h3>Takeaway 2</h3>
             <p>Both Nyla and I learned how GitHub worked throughout this project.
               We used the issues tab to keep track of what was broken and then pushed,
@@ -724,14 +730,14 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
 </p>
           </li>
           <li class="take">
-            <span class="take-n">3</span>
+            
             <h3>Takeaway 3</h3>
             <p>We also posted our first game on itch.io. So we both made accounts and added details and an overview of our game along with some images and a walkthrough video. It will be a helpful platform to have an account on. 
 
 </p>
           </li>
           <li class="take">
-            <span class="take-n">4</span>
+            
             <h3>Takeaway 4</h3>
             <p>Adaptation was the main focus of the unit. The majority of class was used to go over what made a good adaptation including how to choose what to adapt and what to leave for our game.
 
