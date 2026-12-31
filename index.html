@@ -193,12 +193,55 @@ section[id] { scroll-margin-top: 4.25rem; }
   .about-inner { grid-template-columns: 1.2fr .8fr; }
 }
 
+/* ---------- Hamburger menu (home page only) ---------- */
+.left { display: flex; gap: .4rem; }
+.icon-btn {
+  display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0;
+  border: 2px solid var(--ink); border-radius: 8px; background: var(--cream); color: var(--ink);
+  font: inherit; cursor: pointer; transition: background-color .15s ease;
+}
+.icon-btn:hover { background: var(--clay); }
+.icon-btn svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.menu-overlay {
+  position: fixed; inset: 0; z-index: 40; background: rgba(58, 46, 40, .45);
+  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s;
+}
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+  width: min(20rem, 86vw); overflow-y: auto; padding: .6rem 1.1rem 2rem;
+  background: var(--cream); border-right: 2px solid var(--ink);
+  transform: translateX(-100%); visibility: hidden;
+  transition: transform .3s cubic-bezier(.3, .7, .2, 1), visibility 0s linear .3s;
+}
+body.menu-open { overflow: hidden; }
+body.menu-open .menu-overlay { opacity: 1; visibility: visible; transition-delay: 0s; }
+body.menu-open .drawer { transform: none; visibility: visible; transition-delay: 0s; }
+
+.drawer-top { display: flex; align-items: center; margin-bottom: 1rem; }
+.drawer ul { list-style: none; margin: 0; padding: 0; }
+.drawer a { display: block; padding: .5rem .6rem; border-radius: 8px; text-decoration: none; }
+.drawer a:hover { background: var(--blush); }
+.drawer .top > li > a { font-family: var(--display); font-size: 1.4rem; line-height: 1.2; }
+.drawer .sub-list { margin: .1rem 0 .5rem 1rem; padding-left: .5rem; border-left: 2px dotted var(--ink); }
+.drawer .sub-list a { font-weight: 500; }
+.project[id], .contact { scroll-margin-top: 4.25rem; }
+
+@media (max-width: 30rem) {
+  .pill { padding: .4rem .6rem; font-size: .85rem; }
+  .site-header { gap: .4rem; }
+}
+@media (max-width: 24rem) {
+  .pill { padding: .35rem .5rem; font-size: .8rem; }
+  .site-header nav { gap: .25rem; }
+}
+
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .spiral path { animation: none; stroke-dashoffset: 0; }
   .btn:hover { transform: none; }
-  .pill { transition: none; }
+  .pill, .icon-btn, .drawer, .menu-overlay { transition: none; }
 }
 
 </style>
@@ -207,15 +250,46 @@ section[id] { scroll-margin-top: 4.25rem; }
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="site-header">
-    <a class="logo" href="#home" aria-label="Kali Jacobs, home">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
-    </a>
+    <div class="left">
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+      </button>
+      <a class="logo" href="#home" aria-label="Kali Jacobs, home">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
+      </a>
+    </div>
     <nav aria-label="Main">
       <a class="pill" href="#home">Home</a>
       <a class="pill" href="#projects">Projects</a>
       <a class="pill" href="#about">About</a>
     </nav>
   </header>
+
+  <!-- SIDE MENU -->
+  <div class="menu-overlay" data-menu-close></div>
+  <aside class="drawer" id="drawer" aria-label="Site menu">
+    <div class="drawer-top">
+      <button class="icon-btn" type="button" data-menu-close aria-label="Close menu">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Page sections">
+      <ul class="top">
+        <li><a href="#home">Intro</a></li>
+        <li><a href="#projects">Projects</a>
+          <ul class="sub-list">
+            <li><a href="#proj-space">Space Space Revolution</a></li>
+            <li><a href="#proj-bear">We’re Going On A Bear Hunt</a></li>
+            <li><a href="#proj-dragon">The Last Dragon</a></li>
+            <li><a href="#proj-lens">Lens</a></li>
+            <li><a href="#proj-loopy">Loopy</a></li>
+          </ul>
+        </li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </aside>
 
   <main>
     <!-- INTRO -->
@@ -262,7 +336,7 @@ section[id] { scroll-margin-top: 4.25rem; }
       <div class="list" id="list">
 
         <!-- Space Space Revolution -->
-        <article class="project">
+        <article class="project" id="proj-space">
           <div class="project-inner">
             <div class="media filled">
               <iframe src="https://www.youtube.com/embed/C34vPln10h8" title="Space Space Revolution gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -280,7 +354,7 @@ section[id] { scroll-margin-top: 4.25rem; }
         </article>
 
         <!-- We’re Going On A Bear Hunt -->
-        <article class="project">
+        <article class="project" id="proj-bear">
           <div class="project-inner">
             <div class="media filled">
               <iframe src="https://www.youtube.com/embed/yjK8ClKftOo" title="We’re Going On A Bear Hunt gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -298,7 +372,7 @@ section[id] { scroll-margin-top: 4.25rem; }
         </article>
 
         <!-- The Last Dragon -->
-        <article class="project">
+        <article class="project" id="proj-dragon">
           <div class="project-inner">
             <div class="media filled">
               <iframe src="https://www.youtube.com/embed/Q-cjiChzxg0" title="The Last Dragon gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -317,7 +391,7 @@ section[id] { scroll-margin-top: 4.25rem; }
 
 
           <!-- Lens -->
-        <article class="project">
+        <article class="project" id="proj-lens">
           <div class="project-inner">
             <div class="media filled">
               <iframe src="https://www.youtube.com/embed/rIl2IkrCz_Y" title="Lens gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -335,7 +409,7 @@ section[id] { scroll-margin-top: 4.25rem; }
         </article>
         
         <!-- Loopy -->
-        <article class="project">
+        <article class="project" id="proj-loopy">
           <div class="project-inner">
             <div class="media filled">
               <iframe src="https://www.youtube.com/embed/Wdi4_36VhMA" title="Loopy gameplay" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -381,5 +455,36 @@ section[id] { scroll-margin-top: 4.25rem; }
       <p class="copyright">© 2026 Kali Jacobs</p>
     </section>
   </main>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var openBtn = document.querySelector('.menu-btn');
+      var drawer = document.getElementById('drawer');
+      var closeBtn = drawer.querySelector('[data-menu-close]');
+
+      function openMenu() {
+        body.classList.add('menu-open');
+        openBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+      }
+      function closeMenu(returnFocus) {
+        body.classList.remove('menu-open');
+        openBtn.setAttribute('aria-expanded', 'false');
+        if (returnFocus) openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', openMenu);
+      document.querySelectorAll('[data-menu-close]').forEach(function (el) {
+        el.addEventListener('click', function () { closeMenu(true); });
+      });
+      drawer.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { closeMenu(false); });   // jump to the section
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && body.classList.contains('menu-open')) closeMenu(true);
+      });
+    })();
+  </script>
 </body>
 </html>
