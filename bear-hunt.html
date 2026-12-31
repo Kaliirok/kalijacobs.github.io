@@ -103,6 +103,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   .overview-inner { grid-template-columns: 1.3fr .7fr; }
   .art { aspect-ratio: 1; max-height: none; max-width: 20rem; justify-self: center; }
 }
+    .art { display: none; }
+@media (min-width: 52rem) { .art { display: block; } }
 
 /* ---------- Decorations ---------- */
 .deco { position: absolute; left: var(--x); top: var(--y); width: var(--s); z-index: 0; overflow: visible; pointer-events: none; }
