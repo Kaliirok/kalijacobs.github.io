@@ -238,7 +238,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <p class="eyebrow">Overview </p>
           <h1>We’re Going On A Bear Hunt</h1>
           <p class="sub">3D adventure game, Adaptation</p>
-          <p>Collaborators: Nyla Blitz (website)</p>
+         <p>Collaborators: <a href="https://www.linkedin.com/in/nylablitz/">Nyla Blitz</a> (LinkedIn)</p>
 <p>Timeline: September → October 2026</p>
           <p>Link to game: <a href="https://kalijac.itch.io/going-on-a-bearhunt" target="_blank" rel="noopener">Going on a Bear Hunt by KaliJac, njblitz</a></p>
           <p>For this project, we worked in teams of two to adapt a children’s book into a video game. We chose to adapt the book “We’re Going on a Bear Hunt” by Michael Rosen and Helen Oxenbury. In the book, the characters go through different environments while tracking a bear. Once they find the bear, they get scared and run all the way back home. We decided to adapt it into a 3D adventure questing game where the character must go through various levels, gathering supplies to face the bear in the last level.  
@@ -286,7 +286,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 1</p>
               <h3>StoryBoard</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: brainstorming and storyboarding</p>
               <p>Nyla: brainstorming and storyboarding</p>
               <p>Before starting in Unity, we needed to plan what we were doing. We needed to figure out what we wanted to take from the book “We’re Going on a Bear Hunt” and what to change to make it more appropriate for an adventure game. We went through all the environments of the book and selected three (due to the short time frame, we couldn’t implement all the levels; quality over quantity). We also decided to add little gnomes to help the player throughout the game. We wanted the mud to be the starting level; it would have some enemies, and the mud would slow the player down. It would also have shells that the player would trade with the gnomes in the forest. The mud seemed easiest to implement and the best entrance for the player into the world. The forest would be the second level. In the forest there would be a secret hidden level, the dungeon. From the forest the player would grab a glowing mushroom to see in the cave, and a sword either traded with the gnome or found in the dungeon. The player would have to take the sword and go back to the mud and kill a fish to bring to the bear. The last level is a cave. The cave level would be set up to be kind of like a maze. When the player doesn’t have the mushroom, it is completely dark, and they will get lost (I got lost and I made it). If they have the mushroom, it will light up the maze. Once the storyboard and its incredible drawings were complete, we could start on the Unity greybox!
@@ -308,7 +308,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
              <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 2</p>
               <h3>GreyBox: GitHub</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: troubleshooting, fixing folders</p>
               <p>Nyla: troubleshooting, finding missing work</p>
               <p>To start the greybox, we needed GitHub working. Both Nyla and I were new to 
@@ -338,7 +338,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 3</p>
               <h3>GreyBox: PlayerMovement</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself:  implementing player movement</p>
               <p>Nyla: feedback</p>
               <p>One of the requirements for the game was that it had to be a first-person shooter POV. I am used to making 2D games where the player can always see the character, and I can always see the character for debugging, so this was new. I found a video that walked through how to make player movement using raycasting and was able to implement it and get our player moving. Later I had to change it to colliders instead of raycasting due to the variety of levels and different grounds. I also used a cylinder to represent the player (deactivated later) so we could easily see it in environments and speed-run troubleshooting. After the basic movement was set, I added jumping. This was a process because the player would constantly jump too high, and when it was not on the ground, changing the movement from raycasting to colliders fixed the glitch. Then I added sprinting, and finally slow movement in the mud.
@@ -363,7 +363,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 4</p>
               <h3>GreyBox: Mud</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: level design, gators and platform movement, gates, gnomes</p>
               <p>Nyla: feedback, gnomes, bear prints</p>
               <p>The starting level is the mud. From the storyboard, we knew it would be a plane with rivers flowing through. The rivers would have fish (pink circles) and alligators (green rectangle, circle head). We took inspiration from Crossy Road, and we wanted our player to be able to ride on the back of the alligators. Since walking in the mud was so slow, the alligators would be a fast way through the level, as the player could hop from gator to gator until the end of the map and the gate to the forest. However, I wanted to add a challenge: the player could stand on the back of the alligator, but if they touched the head, they would die and respawn. Using a walkthrough video on moving platforms in 3D Unity, I was able to adapt it to our project and we had working platforms that the player could jump on and off and ride through the mud. This level also had shells which I set up to be triggered by a collider when the player came into contact. Once triggered, it set a static variable (so it stayed throughout the scenes) to the next number; once the player found three shells, they could trade for the sword. There was an issue almost immediately: the shells would not despawn fast enough, and the counter would go up by two instead of one because it still saw the shell. I put it on the issues tab for later. At the start of this level, we also implemented a gnome that took the screen to a title card explaining to the player what their objective was, which is to follow the bear prints scattered throughout the level.  
@@ -387,7 +387,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 5</p>
               <h3>GreyBox: Forest</h3>
-               <p>Roles:</p>
+               <p><strong>Roles:</strong></p>
               <p>Myself: feedback, gates, gnomes</p>
               <p>Nyla: level design, mushrooms, gnomes</p>
               <p>The forest was the second level. It features a path through the forest of cylinder 
@@ -425,7 +425,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 6</p>
               <h3>GreyBox: Dungeon</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: feedback, gates</p>
               <p>Nyla: level design, sword</p>
               <p>The dungeon was never included in the original book, but we thought it would be a fun addition to our game world and a great place to put an alternative place for the sword. In the dungeon, the player (as they are supposed to be a child, like they are in the book) can fit through the cell bars and explore the dungeon fully. By slipping through the bars, the player is able to get into a cell that contains a sword (which is perfectly acceptable for a child to have). The sword (grey rectangle) had a collider, and like the gnome in the forest, it would also change the boolean to be true, so when they went to the mud to kill the fish, it would add the fish to the player assets. We did have issues with this level's floor where the player kept falling through it, another reason I switched from raycasting to colliders, which mitigated the problem.
@@ -452,7 +452,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 7</p>
               <h3>GreyBox: Cave</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: level design, gates, gnomes</p>
               <p>Nyla: glowing mushrooms, ceiling, gnomes</p>
               <p>The final level was the cave. The cave would feature a maze, and in the center of the maze would be the bear. To start the level, we added another gnome; this gnome would say that the bear is in the cave and is hungry. The player must remember the fish from the first level and go back and get it to feed the bear. The sword we added is to kill the fish as said above, but we also wanted it to be a red herring. The player may think they are supposed to get it to kill the bear, but really it is used to befriend the bear to win.
@@ -506,7 +506,7 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
             
               <p class="kicker">Step 9</p>
               <h3>Creating Final: GitHub</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: fixing the deletion</p>
               <p>Nyla: emotional support/sleeping</p>
               <p>The git issues persisted throughout the project. The worst of it was when there was a merge conflict that I pushed anyway. It deleted the whole fully finished mud level. Luckily, I never delete anything on purpose for this reason and was able to go to a previous branch of a mostly finished mud and merge that into main, read through the merge errors, fix them (this time) and save the mud level. The branch that held the fully working mud level couldn’t be merged without errors, but I was able to copy and paste everything that was not in the previous branch into main. So always read the merge conflicts even if it is 11 at night and you want to go to sleep, because if you don’t, then you’re up until 3 fixing it. It’s one of those mistakes you only make once and learn immediately never to do it again.
@@ -531,7 +531,7 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
             
               <p class="kicker">Step 10</p>
               <h3>Creating Final: PlayerMovement</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: player glitches</p>
               <p>Nyla: sword implementation and debugging, assets</p>
               <p>The one thing we didn’t have in the greybox was the sword. We had a grey rectangle to represent it in the dungeon for the player to grab, and that was it. Nyla worked through getting the sword asset and adding it into the dungeon and fixing the new colliders. Now was the hard part, which was attaching the sword to the player, animating it, and having it travel through the scenes with the player. After much trial and error, the solution was to set a sword that was always attached to the player whether they had found or traded for it or not. Originally, its active status would just be set to false. Then when traded or collided with the would change to true and it would appear like the player just acquired the sword. Nyla also added the sword animations so it would swing when attacking. The last step for the player was to delete the blue cylinder. It would occasionally pop up in the player's vision depending on the camera angle, and we couldn’t have that. After setting its state to off (so I could turn it back on if needed, which was safer than deleting), I needed to reorganize the camera and the hierarchy that had been attached to the cylinder to be attached to the empty player object. Once that was done, what was left was messing with the gates to make sure the player landed in the right location at the right time.
@@ -557,7 +557,7 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
             <div class="copy">
               <p class="kicker">Step 11</p>
               <h3>Creating Final: Gnomes</h3>
-               <p>Roles:</p>
+               <p><strong>Roles:</strong></p>
               <p>Myself:  player spawning</p>
               <p>Nyla: 3D modeling, gnome asset adding</p>
               <p>In order for the game to work, we needed something to give the player hints and materials, so we decided on little gnomes. In the greybox, they were red cylinders, but that wouldn’t work for the final. We decided to 3D model them in Blender. Nyla worked through 3 different iterations with small changes to each; then we picked the favorite to add into the game. After adding them, she discovered that one of the Blender materials caused the gnomes to glow in Unity, which is a surprise tool to help us later. Once all the gnomes were in position, I edited the player spawning. When the player would talk to a gnome, it would jump into a different scene and then jump back into the level, so it involved a lot of trial and error about where the player should land.
@@ -583,7 +583,7 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
             <div class="copy">
               <p class="kicker">Step 12</p>
               <h3>Creating Final: Mud</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: asset finding, level design, alligators, fish, shells, gates</p>
               <p>Nyla: asset finding, level design</p>
               <p>The next thing to work on now that we had player movement was the finished mud level. We replaced all the basic shapes with assets we found on the Unity store. Unfortunately, we did not find a free alligator asset, so we had to use a gecko asset and just enlarge it. The new alligator assets themselves were a huge problem: before, they had a huge back for the player to ride on; now it was a tiny sloped back with physics attached to them. Overall, it could ride the alligator, but the back was smaller, which led to a harder time getting on, and a harder time staying on. Since that was now very difficult, the fastest way through the level was swimming through the river. I was able to keep the head kills the player behavior, and that worked just fine with the new assets. The next step in the mud was to fix the river design, so it matched where the alligators were swimming, and then shift everything else over. Then, once the river was in place, I could add the fish (a Unity asset instead of a pink circle). There would be two throughout the level; the player only needs one. I had the fish move on a spline throughout the water and a little bit faster than the player so they would have to time it and be in the right location to hit the fish. I also fixed the shell counter by adding a coroutine that would give the shell time to despawn before the counter went up. We also put a dock where the player would spawn so they won’t start in the slow mud, so they can see what their original speed is. The last thing in the level was to remove the huge grey wall along the border that I made so the player cannot wander off the edge of the world. I replaced it with a forest. The player could wander about halfway deep in the forest before they hit a collider and could not go any farther. Once that was done, I removed the purple wall I had been using to represent the gate. I turned it into an empty object with the same gate collider. I put a clearing in the forest where all the bear prints (scattered throughout the mud) led the player to the new invisible gate.
@@ -610,7 +610,7 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
             <div class="copy">
               <p class="kicker">Step 13</p>
               <h3>Creating Final: Forest</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: gates</p>
               <p>Nyla: asset finding, level design, mushroom</p>
               <p>The forest was mostly asset replacement. Nyla added the assets in the level and moved over the dungeon, so it was off the main path. I then fixed the gates because the player was spawning back from the dungeon in its previous location. Once the player was spawning where it was supposed to, I added the invisible colliders halfway deep in the forest so the player couldn’t wander off the world. Then I changed the oversized purple rectangles I had been using for gates to clearings in the woods at the end and start of the path that takes the player to the mud and the cave.
@@ -665,7 +665,7 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
             <div class="copy">
               <p class="kicker">Step 15</p>
               <h3>Creating Final: Cave</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: player spawning, level design, fish, bear, gnomes, assets</p>
               <p>Nyla: glow gnomes, assets</p>
               <p> After importing the gnomes from Blender, we discovered that one of the materials made them glow in our levels, and that was perfect to mimic the glow that the mushroom would give. We decided the best thing to do would be to hide them in the walls of the cave, and when the player had the mushroom, turn the active status to true, and they would glow through the walls. After some feedback in class about mazes (a lot of people were doing some maze element) and how they are generally not that fun to find your way through without friends, we decided to add the bear pawprints to the floor that would also be set active when the player came into the level with the mushroom. They would lead the player straight to the bear. Nyla worked on making sure the gnomes and paw prints would show up when the player had the mushroom. Speaking of the bear, we replaced the brown box that it was with an actual bear asset. After that, I added three animations and switches between them. These were idle when the player was not there, attacked when the player had no fish, and then eating. When the bear eats a fish will appear underneath the mouth. There were a lot of problems with the animations because the player was going through all of the levels. It couldn't keep the bear as a gameObject in the normal way because it couldn’t find it. And if I couldn’t find it in the script, then I couldn’t change the animations. To counteract this, I added a method that would check if the player was in the cave level and near the bear. If they were true, then it would look throughout the hierarchy and find the bear object that I could then access in the player script and change the animation. Then I added a coroutine so when the player fed the bear a fish, they would see their success, and then after a few seconds it would take them to a win screen. If they didn’t have the fish, the coroutine would give the player a small amount of time to fight the bear, and then they would die. Finally, I changed the player spawning and the large gates so it flowed smoothly throughout all the levels.
@@ -690,7 +690,7 @@ We didn’t have a light source yet, so we decided that the easiest way to imple
              <div class="copy">
               <p class="kicker">Step 16</p>
               <h3>Presenting</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: presenting</p>
               <p>Nyla: presenting</p>
               <p>The last step of this project was presenting our work for our professors and class. 
