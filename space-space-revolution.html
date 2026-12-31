@@ -125,6 +125,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
 .band h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
 .band { justify-content: center; }
 .band svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; overflow: visible; }
+    .band svg { transform: rotate(180deg); }
 /* ---------- Steps: zig-zag rows with slanted dividers ---------- */
 .step {
   position: relative; overflow: hidden;
@@ -200,7 +201,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
   <header class="site-header">
     <div class="left">
       <a class="icon-btn" href="index.html#projects" aria-label="Back to all projects">&larr;</a>
-      <a class="icon-btn logo" href="index.html#home" aria-label="Kali Jacobs, home">
+     <a class="icon-btn logo" href="#top" aria-label="Back to top">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 18 17H2Z"/></svg>
       </a>
     </div>
@@ -224,7 +225,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
     <section class="overview">
       <div class="overview-inner">
         <div class="overview-text">
-          <p class="eyebrow">Overview · Project 1</p>
+          <p class="eyebrow">Overview</p>
           <h1>Space Space Revolution</h1>
           <p class="sub">Arduino and Unity</p>
           <p>Collaborators: Nyla Blitz (website)</p>
