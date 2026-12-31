@@ -356,12 +356,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 5</p>
               <h3>Broken Fireball </h3>
               <p><strong>Who was working: </strong> Mia </p>
-              <p style="margin-top: 1rem; text-indent: 2rem;">Problem: We needed the dragon to be able to shoot a fireball at its enemies. Mia found one online and then 
-                it was all about having the dragon shoot it. When she tested it the fireball didn’t have a cooldown and was
-                overwhelming the screen.  
-</p>
-              <p style="margin-top: 1rem; text-indent: 2rem;">How was it solved: Adding a separate script to control the amount of fireballs that could be released at one time fixed the problem. </p>
-            </div>
+              <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> We needed the dragon to be able to shoot a fireball at its enemies. Mia found one online, and then it was all about having the dragon shoot it. When she tested it, the fireball <strong>didn’t have a cooldown</strong> and was overwhelming the screen.</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>How was it solved:</strong> Adding a <strong>separate script</strong> to control the number of fireballs that could be released at one time fixed the problem.</p>
+</div>
           </div>
         </article>
 
@@ -379,16 +376,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 6</p>
               <h3>Broken camera</h3>
               <p><strong><strong> Who was working: </strong></strong> Myself </p>
-             <p style="margin-top: 1rem; text-indent: 2rem;">Problem: The enemies had working animations, where if the dragon came within a certain distance of 
-                the enemy it would start its attack animation. If it was out of distance it would stay in idle animation.
-                Which was awesome however when the dragon came in contact with the enemy it killed the dragon and it killed the camera. 
-</p>
-              <p style="margin-top: 1rem; text-indent: 2rem;">How was it solved: The issue was that the camera was a child of the dragon (so they moved together) but when
-                the dragon died it also destroyed the camera and that would stop the game. The work around was to attach the
-                camera to a different object and make it a prefab (so we could take it throughout the levels). Then I needed 
-                to write another script for camera movement. In the script the camera follows the target with an offset and a 
-                smoothed value so it looks steady and like it did when it was attached to the dragon. I did another test, this 
-                time the dragon was destroyed and the camera was not! We could move onto the next issue. </p>
+             <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> The enemies had working animations, where if the dragon came within a certain distance of the enemy, it would start its attack animation. If it was out of distance, it would stay in idle animation, which was awesome; however, when the dragon came in contact with the enemy, it killed the dragon, and it <strong>killed the camera</strong>.</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>How was it solved:</strong> The issue was that the <strong>camera was a child of the dragon</strong> (so they moved together), but when the dragon died, it also destroyed the camera, and that would stop the game. The workaround was to <strong>attach the camera to a different object</strong> and make it a <em>prefab</em> (so we could take it throughout the levels). Then I needed to write another script for camera movement. In the script, the camera follows the target with an offset and a smoothed value, so it looks steady and like it did when it was attached to the dragon. I did another test; this time, <strong>the dragon was destroyed and the camera was not</strong>! We could move on to the next issue.</p>
             </div>
           </div>
         </article>
@@ -406,12 +395,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 7</p>
               <h3>Dragon does not kill the enemy</h3>
               <p><strong> Who was working: </strong> Myself</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Problem: The player themselves died to the enemy. However the fireball did not kill the enemy or even push them. </p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">How was it solved: A collider and rigidbody was missing on the fireballs. The solution was to add one onto the prefab and push
-                quickly without changing anything else to the fireballs so we didn’t get a merge conflict. I also check the enemies collider and
-                behavior script making sure everything was tagged correctly. Once all the surface checks were complete I tested again and it worked.
-                So it was onto the next step. 
-</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> The player themselves died to the enemy. However, the <strong>fireball did not kill the enemy</strong> or even push them.</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>How was it solved:</strong> <strong>A collider and Rigidbody were missing</strong> on the fireballs. The solution was to <strong>add one onto the prefab</strong> and push quickly without changing anything else to the fireballs so we didn’t get a merge conflict. I also checked the enemy’s collider and behavior script, making sure everything was tagged correctly. Once all the surface checks were complete, I tested again, and <strong>it worked</strong>. So it was on to the next step.</p>
             </div>
           </div>
         </article>
@@ -429,9 +414,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 8</p>
               <h3>Buttons</h3>
               <p><strong> Who was working: </strong> Mia</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">In order to make this a viable minimum product we needed to have a way for the player to restart if they died other than closing and reopening the game. We also needed a start screen, for that we needed buttons. It was a learning curve to get it going. Following what we learned on the previous project and adapting it Mia was able to get a button with the animation that showed when it was clicked! Now she just had to expand the solution to all of our needs. 
-
-</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;">In order to make this a minimum viable product, we needed to have <strong>a way for the player to restart</strong> if they died, other than closing and reopening the game. We also needed a <strong>start screen</strong>; for that, we needed buttons. It was a learning curve to get it going. Following what we learned on the previous project and adapting it, Mia was able to get <strong>a button with the animation that showed when it was clicked</strong>! Now she just had to expand the solution to all of our needs.</p>
             </div>
           </div>
         </article>
@@ -449,14 +432,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 9</p>
               <h3>Dragon does not fly </h3>
               <p><strong> Who was working: </strong> Mia </p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Problem: The problem with this was that the button now worked. It linked the start screen 
-                to the test level I had made. However when it linked the scenes something happened and the 
-                dragon controls stopped working and it fell out of the world. But the button worked so small wins. 
-</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Solution: Mia had to go back through all the code and components to see what got switched around
-                that led to the dragon falling through the world. Something happened with the prefab but it was a
-                simple click fix. The hard part was searching through everything. 
-</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> The problem with this was that the button now worked. It linked the start screen to the test level I had made. However, when it linked the scenes, something happened, and the <strong>dragon controls stopped working</strong> and it fell out of the world. But the button worked, so small wins.</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>Solution:</strong> Mia had to go back through all the code and components to see what got switched around that led to the dragon falling through the world. <strong>Something happened with the prefab</strong>, but it was a simple click fix. The hard part was <strong>searching through everything</strong>.</p>
             </div>
           </div>
         </article>
