@@ -337,7 +337,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <div class="step-inner">
           <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 4</p>
-              <h3>Tile map </h3>
+              <h3>Tilemap </h3>
             <p style="margin-top: 1rem; text-indent: 2rem;">While my other groupmates worked on the player movement, I was <strong>looking into the tilemap</strong>. I had previous experience with tilemaps 2 years ago. But I forgot how they work, so I found a video online that did a walkthrough of how to use them and then adapted it to what we needed for our game. The map I found had some plant/cave-themed decorations and a variety of blocks to build our level design. But first, I set up a test scene so I could play around with what looked good and have a place to test out enemies later on. More importantly, it was <strong>my test scene and my test scene only</strong>, so when I pushed something new to GitHub, no one else had touched it, and we didn’t have any merge conflicts.</p>
             </div>
           </div>
@@ -451,12 +451,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 10</p>
               <h3> Fire ball broke in a merge  </h3>
               <p><strong> Who was working: </strong> Mia and Myself</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Problem:  Everything was working and I was getting ready to test the second enemy and start making the first level. To make sure everything I had was up to date I pulled and merged my branches in GitHub. When I did something overwrote the fireball and changed it to shoot up. This had to be one of the most frustrating things we ran into. Often everything would be working fine but when we merged it because we had both been working on the object when we merged or pulled we would lose working gameObjects and they would get weird glitches. 
-
-</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Solution: The fireball worked on a different branch. The most time efficient solution for us (as it was around 7) was to leave it and not touch the dragon at all on my branch. Once I finished what I was working on I would merge and push then Mia would push hers and it should overwrite the broken fireball. This is why we had so many branches for this project. We tried to have branches be short lived for only one purpose and prune quickly to get the fix back to the sacred timeline. 
-
-</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> Everything was working, and I was getting ready to test the second enemy and start making the first level. To make sure everything I had was up to date, I <strong>pulled and merged my branches</strong> in GitHub. When I did, <strong>something overwrote the fireball</strong> and changed it to shoot up. This had to be one of the most frustrating things we ran into. Often everything would be working fine, but because we had both been working on the object, whenever we merged or pulled, we would <strong>lose working GameObjects</strong>, and they would get weird glitches.</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>Solution:</strong> The fireball <strong>worked on a different branch</strong>. The most time-efficient solution for us (as it was around 7) was to leave it and <strong>not touch the dragon at all</strong> on my branch. Once I finished what I was working on, I would merge and push; then Mia would push hers, and it should overwrite the broken fireball. This is why we had so many branches for this project. We tried to have branches be <strong>short-lived</strong> for only one purpose and prune quickly to get the fix back to the <em>sacred timeline</em>.</p>
             </div>
           </div>
         </article>
@@ -474,12 +470,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 11</p>
               <h3> Dragon player movement glitch  </h3>
               <p><strong> Who was working: </strong> Mia</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Problem: Another Git caused glitch. The dragon was flying smoothly and then after a pull and push 
-                it wasn’t. It seemed either the camera wasn’t following smoothly or there was something wrong with
-                the dragon physics (which would not be good because John king of dragon physics had left)
-</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Solution: Mia fixed it by pulling from a different branch which overwrote the broken one. 
-</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> Another <strong>Git-caused glitch</strong>. The dragon was flying smoothly, and then, after a pull and push, it wasn’t. It seemed either the camera wasn’t following smoothly or there was <strong>something wrong with the dragon physics</strong> (which would not be good because John, <em>king of dragon physics</em>, had left).</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>Solution:</strong> Mia fixed it by <strong>pulling from a different branch</strong>, which overwrote the broken one.</p>
             </div>
           </div>
         </article>
@@ -497,11 +489,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 12</p>
               <h3> Level Design</h3>
               <p><strong> Who was working: </strong> Myself and John</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Problem: Now that every necessary component was working I started to help design the first level. John had started it laying out the size and basic designs of the first ⅓ of it but he had to leave early. I had been playing with what looked good in the test scene and now fully understood how to use the tilemap so I was ready to design the side scrolling world and pick up where John left. It would have to have a ceiling like the dragon was in a lush cave so the player couldn’t fly out of the world, and since it was a tunnel I added a lot of rocks dropping down or coming up from the ground occasionally with spikes along the side or the top so the player would have more of challenge navigating through the world. Once the basic setup looked good I added in the dragon. One problem: the test world I had in the assets were scaled differently so when I put the dragon in this new scene it was so tiny!
-
-</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Solution: This was a pretty basic solution which was to scale up the dragon. I just didn’t want to because I thought it was cute and tiny but the user might have a hard time tracking it and its fireballs which were even smaller so I did end up scaling it up. The same thing had to be done with the two enemies.
-</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> Now that every necessary component was working, I started to help <strong>design the first level</strong>. John had started it, laying out the size and basic designs of the first ⅓ of it, but he had to leave early. I had been playing with what looked good in the test scene and now fully understood how to use the tilemap, so I was ready to design the side-scrolling world and pick up where John left off. It would have to have a ceiling, like the dragon was in a lush cave, so the player couldn’t fly out of the world, and since it was a tunnel, I added a lot of rocks dropping down or coming up from the ground, occasionally with spikes along the side or the top, so the player would have more of a challenge navigating through the world. Once the basic setup looked good, I added in the dragon. One problem: the test world I had in the assets was scaled differently, so when I put the dragon in this new scene, <strong>it was so tiny</strong>!</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>Solution:</strong> This was a pretty basic solution, which was to <strong>scale up the dragon</strong>. I just didn’t want to because I thought it was <em>cute and tiny</em>, but the user might have a hard time tracking it and its fireballs, which were even smaller, so I did end up scaling it up. The same thing had to be done with the two enemies.</p>
             </div>
           </div>
         </article>
@@ -519,21 +508,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 13</p>
               <h3>Final enemy blinking </h3>
               <p><strong> Who was working: </strong> Myself</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Problem: I finished designing level 1 and it just needed a final enemy guardian the gate. For this I found a free asset on
-                the Unity store. It was this cool dark wizard and I thought I could have him shoot fireballs for the dragon to dodge as kind
-                of a leveled up enemy. I added him in and messed with the animations so he would be the same as the other enemies idle and 
-                then attack when the player got close. I did the same pattern for the wizard as I did for the other two but when I tested it 
-                he glitched and kept turning on and off. 
-</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;">Solution: This solution was very simple but it took me a very very long time to find. I was sure it was the animations that 
-                were causing it to glitch. I had problems with previous wizards that I had tried to bring in whose animations never played. 
-                So I went down a rabbit hole on how Unity animations worked and to see if maybe it was out of time or not looping right. I 
-                checked the code, I changed the time of how long the animations played, I changed the animation variables. Finally I turned all
-                of the animations off to see if I still saw the wizard when I tested the scene. When he was still glitching I realized what it was. 
-                The background was out of order. The level had to be expanded so when I copied and pasted in the new background I never changed its 
-                layer to -1. When I added in the new wizard he and the background were fighting over what showed up. So overall it was a simple fix
-                it was just really hard to find because the issue wasn’t on the asset that was glitching. 
-</p>
+              <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> I finished designing level 1, and it just needed a <strong>final enemy</strong> guardian at the gate. For this, I found a free asset on the Unity store. It was this cool dark wizard, and I thought I could have him shoot fireballs for the dragon to dodge as kind of a leveled-up enemy. I added him in and messed with the animations, so he would be the same as the other enemies: idle and then attack when the player got close. I did the same pattern for the wizard as I did for the other two, but when I tested it, he <strong>glitched and kept turning on and off</strong>.</p>
+<p style="margin-top: 1rem; text-indent: 2rem;"><strong>Solution:</strong> This solution was very simple, but it took me a <em>very, very long time</em> to find. I was sure it was the animations that were causing it to glitch. I had problems with previous wizards that I had tried to bring in whose animations never played. So I went down a rabbit hole on how Unity animations worked and to see if maybe it was out of time or not looping right. I checked the code; I changed the time of how long the animations played; I changed the animation variables. Finally, I turned all of the animations off to see if I still saw the wizard when I tested the scene. When he was still glitching, I realized what it was. <strong>The background was out of order.</strong> The level had to be expanded, so when I copied and pasted in the new background, I <strong>never changed its layer to -1</strong>. When I added in the new wizard, he and the background were fighting over what showed up. So overall, it was a simple fix; it was just really hard to find because the issue wasn’t on the asset that was glitching.</p>
             </div>
           </div>
         </article>
