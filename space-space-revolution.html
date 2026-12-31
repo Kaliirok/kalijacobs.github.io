@@ -284,16 +284,12 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 1</p>
               <h3>Project Pitch</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: presenting, troubleshooting and course correcting</p>
               <p>Nyla: original idea, presenting, drawing storyboard, troubleshooting and course correcting</p>
-              <p>To start out the project we needed to pitch our ideas to our class and professors in a short powerpoint presentation. 
-                We would receive live feedback and questions from both the professors, the TA, and the class. Originally we were going
-                to use a car based racing game to connect to the control, but feedback from the pitch had us pivot. The feedback was 
-                that a two player game, perhaps with space ships (because it makes more sense to pilot a spaceship with light than a car),
-                would be more entertaining and more competitive. In our original idea we were going to take a previously-made game and 
-                keyboard-map our controller to it using python. After the pitch we decided to create our 2 player game from scratch, 
-                and we went with a space themed shooting game rather than a racing game
+              <p></p>
+              <p style="text-indent: 2rem;">
+             <p>To start out the project we needed to <strong>pitch our ideas</strong> to our class and professors in a short PowerPoint presentation. We would receive live feedback and questions from the professors, the TA, and the class. Originally we were going to use a car-based racing game to connect to the control, but feedback from the pitch <strong>had us pivot</strong>. The feedback was that a two-player game, perhaps with spaceships (because it makes more sense to pilot a spaceship with light than a car), would be more entertaining and more competitive. In our original idea we were going to take a previously made game and keyboard-map our controller to it using Python. After the pitch we decided to create our 2-player game from scratch, and we went with a <strong>space-themed shooting game</strong> rather than a racing game.</p>
 </p>
             </div>
           </div>
@@ -316,10 +312,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 2</p>
                 <h3>Game Greybox</h3>
-              <p>Roles:</p>
+              <p><strong>Roles:</strong></p>
               <p>Myself: Level design, player mechanics, debugging, everything else</p>
               <p>Nyla: Feedback</p>
-              <p>After the feedback from step 1 we realized we would need an original game to capture everything we wanted our 
+              <p></p>
+              <p style="text-indent: 2rem;">After the feedback from step 1 we realized we would need an original game to capture everything we wanted our 
                 players to be able to do. I created a repository on GitHub so we could both work on the game and if something
                 went horribly wrong we would have the previous commit. The majority of the game was taken from a previous project
                 (also space ship based) however it was only single player. It was also controlled by the keyboard which needed to
@@ -351,10 +348,11 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 3</p>
               <h3>Tinkercad Prototype</h3>
-              <p>Roles:</p>
+             <p><strong>Roles:</strong></p>
               <p>Myself: learning how electricity worked through LED prototype hardware prototype, Arduino code, generally hardware debugging</p>
               <p>Nyla: final prototype, Arduino code, general hardware debugging</p>
-              <p>The Arduinos are provided by the University of Pittsburgh and they prefer that we don’t break them so we did prototyping
+              <p></p>
+                <p style="text-indent: 2rem;">The Arduinos are provided by the University of Pittsburgh and they prefer that we don’t break them so we did prototyping
                 in Tinkercad. In Tinkercad we went through three prototypes. The first one was used to test the theory that the photoresistors
                 would work to send power and signals. We connected the photoresistors to LEDs, when the photoresistors were covered it would
                 complete the circuit and the corresponding LED would light up. The second prototype, when powered on the photoresistors, would 
@@ -378,7 +376,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 4</p>
               <h3>3D Print Prototype</h3>
-              <p>Roles:</p>
+             <p><strong>Roles:</strong></p>
               <p>Myself: feedback</p>
               <p>Nyla: full product design throughout all iterations on fusion 360, everything else</p>
               <p>We needed a game controller and that called for 3D printing. For this game we wanted it to be reminiscent of an old arcade game. The controller was designed in a 8 bit style to capture the time. 
@@ -399,7 +397,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 5</p>
               <h3>Building the Hardware</h3>
-              <p>Roles:</p>
+             <p><strong>Roles:</strong></p>
               <p>Myself:assisting building the physical from the Tinkercad model, testing and editing Arduino code</p>
               <p>Nyla: in charge of building the physical controller from the Tinkercad model, testing and editing Arduino code</p>
               <p>For this step we needed to follow the schematic of the prototype we had in Tinkercad and make it a reality with our physical Arduino. 
@@ -426,7 +424,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 6a</p>
               <h3>Game finish and Arduino connection</h3>
-              <p>Roles:</p>
+           <p><strong>Roles:</strong></p>
               <p>Myself: missile debugging, asset management and replacing greybox, player movement, connecting Arduino IDE to Unity, general debugging</p>
               <p>Nyla: asset finding, editing and correcting Arduino IDE code, general debugging, fixing the physical Arduino when it broke</p>
               <p>During the start of this step we needed to take the game greybox to the final prototype. To start we needed to replace all the basic shapes I used to represent players and the maze in the greybox with assets. We found all the final assets free online. From there now that the game was finished we could start implementing the code to connect Unity to our Arduino. I found a video explaining how to connect the Arduino to the Unity serial port and how to read in information. From there it was scaling the solution to take in all of our photoresistors and sending the information to player 2 script. During the scaling phase we realized that the way we had the IDE sending the letters to Unity only worked to send one letter at a time. If we tried to combine many for example player 1 shoot and player 2 left it would require 64 if statements to weed out all possibilities and change the format of the string to what Unity was reading in. We had to completely reconfigure the code but we found the easiest solution was an boolean array based implementation. Whenever a photoresistor was covered it would change the corresponding boolean in the array to true, then at the end of the loop a string was built using all the indexes of the array that were true and their corresponding letters. That final string was sent to Unity. Then it was just generally trouble shooting making sure all the wires were connected and when the photoresistors were covered the players would respond with the correct movement. 
@@ -450,7 +448,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 6b</p>
               <h3>Game finish and Arduino connection</h3>
-              <p>Roles:</p>
+            <p><strong>Roles:</strong></p>
               <p>Myself: missile debugging, asset management and replacing greybox, player movement, connecting Arduino IDE to Unity, general debugging</p>
               <p>Nyla: asset finding, editing and correcting Arduino IDE code, general debugging, fixing the physical Arduino when it broke</p>
               <p>Once we were able to finally get the photoresistors sending the right information to the Arduino IDE and then to Unity we could fix the newly 
@@ -479,7 +477,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 7</p>
               <h3>3D printing </h3>
-              <p>Roles:</p>
+            <p><strong>Roles:</strong></p>
               <p>Myself:  painting</p>
               <p>Nyla: printing</p>
               <p>Now that we had the final Arduino built and knew that it worked we could take measurements for the 3D print. Nyla 
@@ -507,7 +505,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 8</p>
               <h3> Putting it together</h3>
-              <p>Roles:</p>
+            <p><strong>Roles:</strong></p>
               <p>Myself: general putting together of the controller, background cutting, and full play testing </p>
               <p>Nyla: general putting together of the controller, background adding to the controller, and full play testing</p>
               <p>We had the final piece to our game controller. Now that we had the controller we needed to connect the photoresistors to the 
@@ -543,7 +541,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 9</p>
               <h3>Presenting</h3>
-              <p>Roles:</p>
+            <p><strong>Roles:</strong></p>
               <p>Myself: Presenting</p>
               <p>Nyla:Presenting</p>
               <p>Come demo day we needed to transport the controller to a building halfway across campus which was terrifying.
