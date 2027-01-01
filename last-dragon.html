@@ -356,7 +356,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 5</p>
               <h3>Broken Fireball </h3>
               <p><strong>Who was working: </strong> Mia </p>
-             <p><strong>Problem:</strong> We needed the dragon to be able to shoot a fireball at its enemies. Mia found an asset online, and then it was all about having the dragon shoot it. When she tested it, the fireball <strong>didn’t have a cooldown</strong> and was overwhelming the screen.</p>
+             <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> We needed the dragon to be able to shoot a fireball at its enemies. Mia found an asset online, and then it was all about having the dragon shoot it. When she tested it, the fireball <strong>didn’t have a cooldown</strong> and was overwhelming the screen.</p>
 <p style="margin-top: 1rem; text-indent: 2rem;"><strong>How was it solved:</strong> Adding a <strong>separate script</strong> to control the number of fireballs that could be released at one time fixed the problem.</p>
 </div>
           </div>
@@ -451,7 +451,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 10</p>
               <h3> Fire ball broke in a merge  </h3>
               <p><strong> Who was working: </strong> Mia and Myself</p>
-               <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> Everything was working, and I was getting ready to test the second enemy and start making the first level. To make sure everything I had was up to date, I <strong>pulled and merged my branches</strong> in GitHub. When I did, <strong>something overwrote the fireball</strong> and changed it to shoot up. This had to be one of the most frustrating things we ran into. Often everything would be working fine, but because we had both been working on the object, whenever we merged or pulled, we would <strong>lose working GameObjects</strong>, and they would get weird glitches.</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> Everything was working, and I was getting ready to test the second enemy and start making the first level. To make sure everything I had was up to date, I <strong>pulled and merged my branches</strong> in GitHub. When I did, <strong>something overwrote the fireball</strong> and changed it to shoot up. This had to be one of the most frustrating things we ran into. Often everything would be working fine, but if we had both been working on the same GameObject, whenever we merged or pulled, we would <strong>lose working GameObjects</strong>, and they would get weird glitches.</p>
 <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Solution:</strong> The fireball <strong>worked on a different branch</strong>. The most time-efficient solution for us (as it was around 7) was to leave it and <strong>not touch the dragon at all</strong> on my branch. Once I finished what I was working on, I would merge and push; then Mia would push hers, and it should overwrite the broken fireball. This is why we had so many branches for this project. We tried to have branches be <strong>short-lived</strong> for only one purpose and prune quickly to get the fix back to the <em>sacred timeline</em>.</p>
             </div>
           </div>
@@ -523,7 +523,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
            <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 14</p>
               <h3>Portal </h3>
-               <p style="margin-top: 1rem; text-indent: 2rem;">We decided to have <strong>two levels</strong> in the game, one tutorial and level 1. However, we didn’t have a way to connect them to each other or to the start screen. We decided to use a <strong>portal asset</strong> that had a collider attached that triggered a jump between scenes. Mia put it at the end of the tutorial and programmed it to jump the player right to the start of level 1. Then, at the end of level 1, behind the final villain, that portal took the player back to the main menu.</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;">We decided to have <strong>two levels</strong> in the game, one tutorial and level 1. However, we didn’t have a way to connect them to each other or to the start screen. We decided to use a <strong>portal asset</strong> (as it would fit the fantasy world) that had a collider attached that triggered a jump between scenes. Mia put it at the end of the tutorial and programmed it to jump the player right to the start of level 1. Then, at the end of level 1, behind the final villain, that portal took the player back to the main menu.</p>
             </div>
           </div>
         </article>
@@ -537,7 +537,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
           <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 15</p>
               <h3>Coin</h3>
-               <p style="margin-top: 1rem; text-indent: 2rem;">We were at the final push for our game, adding in extra details to elevate it. We wanted the enemies to <strong>drop coins when they died</strong> for the player to collect. Those would become the score, which gave the player <strong>motivation to kill the enemies</strong> instead of flying around them. Mia got to work on finding coin assets, creating and implementing animation, and finally implementing it to appear when the enemy died. The solution for that ended up being a <strong>coin prefab attached to the enemies’ script</strong> to appear when they were destroyed.</p>
+               <p style="margin-top: 1rem; text-indent: 2rem;">We were at the final push for our game, and were adding in extra details to elevate it. We wanted the enemies to <strong>drop coins when they died</strong> for the player to collect. Those would become the score, which gave the player <strong>motivation to kill the enemies</strong> instead of flying around them. Mia got to work on finding coin assets, creating and implementing animation, and finally implementing it to appear when the enemy died. The solution for that ended up being a <strong>coin prefab attached to the enemies’ script</strong> to appear when they were destroyed.</p>
             </div>
           </div>
         </article>
@@ -632,7 +632,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 21</p>
               <h3>Music </h3>
               
-              <p style="margin-top: 1rem; text-indent: 2rem;">We wanted to add something extra in the game to make us stand out from other entries, so John <strong>wrote and made the background music</strong> for the game! There are two songs: one in the start screen and one in the tutorial level and level 1. We wanted it to sound like <strong>old arcade music</strong>, and John did a fantastic job. Mia then added it into the game.</p>
+              <p style="margin-top: 1rem; text-indent: 2rem;">We wanted to add something extra in the game to make us stand out from other entries, so John <strong>wrote and made the background music</strong> for the game! There are two songs: one in the start screen and one in the tutorial level and level 1. We wanted it to sound like <strong>old arcade music</strong> to fix with the pixel assets we had, and John did a fantastic job. Mia then added it into the game.</p>
             </div>
           </div>
         </article>
@@ -646,7 +646,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
            <div class="copy" style="grid-column: 1 / -1; max-width: 34rem; margin: 0 auto;">
               <p class="kicker">Step 22</p>
               <h3> Presenting</h3>
-              <p style="margin-top: 1rem; text-indent: 2rem;">The final thing we needed to do was to <strong>present our work to the judges</strong>. We had submitted for two tracks: game design and no AI in the project. Before presenting and before 11am, all teams needed to fill out a Devpost form on all the information on the hack, such as what it was, the inspiration, the challenges, and what’s next, to name a few. We would have preferred to fill it out in more detail, but we prioritized fixing the last few glitches we could instead. While we were working, John also worked on the <strong>slideshow and script</strong> we would use for the presentation. Once time was up, we went to go get judged. We presented twice to the two tracks, going over our process and giving them a walkthrough on how to play. And then we were done! <strong>I had completed my second hackathon!</strong></p>
+              <p style="margin-top: 1rem; text-indent: 2rem;">The final thing we needed to do was to <strong>present our work to the judges</strong>. We had submitted for two tracks: game design and no AI in the project. Before presenting and before 11am, all teams needed to fill out a Devpost form on all the information on the hack, such as what it was, the inspiration, the challenges, and what’s next, to name a few. We would have preferred to fill it out in more detail, but we prioritized fixing the last few glitches we could instead. While we were working on the game, John worked on the <strong>slideshow and script</strong> we would use for the presentation. Once time was up, we went to go get judged. We presented twice to the two tracks, going over our process and giving them a walkthrough on how to play. And then we were done! <strong>I had completed my second hackathon!</strong></p>
             </div>
           </div>
         </article>
@@ -671,8 +671,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               done entirely without AI and by a team that didn’t know much about Unity to start 
               (as seen by all of our problems that were simple fixes like backgrounds and colliders). 
               It may take a little longer but I think I made a better project and one that I am more
-              proud of than the one I made the year previously using AI. I forgot about using Youtube 
-              videos to teach you stuff and that was definitely a life saver for this project. 
+              proud of than the one I made the year previously using AI. 
 </p>
           </li>
           <li class="take">
@@ -713,7 +712,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
       <div class="wrap">
         <h2>Skills used</h2>
         <!-- Edit the names, add or delete tiles as needed -->
-        <ul class="tiles"><li>Unity 2D</li><li> C# </li><li>Animation</li><li>Staying Up Until 3am</li><li>GitHub</li><li>Problem Solving</li></ul>
+        <ul class="tiles"><li>Unity 2D</li><li> C# </li><li>Animation</li><li>Staying Up Until 3am</li><li>GitHub</li><li>Problem Solving</li><li>Team Work</li></ul>
        <nav class="pager" aria-label="More projects"><a class="pill" href="bear-hunt.html">&larr; We’re Going On A Bear Hunt</a><a class="pill" href="index.html#projects">All projects</a><a class="pill" href="lens.html">Lens &rarr;</a></nav>
         <p class="copyright">© 2026 Kali Jacobs</p>
       </div>
