@@ -356,7 +356,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
               <p class="kicker">Step 5</p>
               <h3>Broken Fireball </h3>
               <p><strong>Who was working: </strong> Mia </p>
-             <p><strong>Problem:</strong> We needed the dragon to be able to shoot a fireball at its enemies. Mia found one online, and then it was all about having the dragon shoot it. When she tested it, the fireball <strong>didn’t have a cooldown</strong> and was overwhelming the screen.</p>
+             <p><strong>Problem:</strong> We needed the dragon to be able to shoot a fireball at its enemies. Mia found an asset online, and then it was all about having the dragon shoot it. When she tested it, the fireball <strong>didn’t have a cooldown</strong> and was overwhelming the screen.</p>
 <p style="margin-top: 1rem; text-indent: 2rem;"><strong>How was it solved:</strong> Adding a <strong>separate script</strong> to control the number of fireballs that could be released at one time fixed the problem.</p>
 </div>
           </div>
@@ -375,7 +375,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; ma
             <div class="copy">
               <p class="kicker">Step 6</p>
               <h3>Broken camera</h3>
-              <p><strong><strong> Who was working: </strong></strong> Myself </p>
+              <p><strong>Who was working: </strong> Myself </p>
              <p style="margin-top: 1rem; text-indent: 2rem;"><strong>Problem:</strong> The enemies had working animations, where if the dragon came within a certain distance of the enemy, it would start its attack animation. If it was out of distance, it would stay in idle animation, which was awesome; however, when the dragon came in contact with the enemy, it killed the dragon, and it <strong>killed the camera</strong>.</p>
 <p style="margin-top: 1rem; text-indent: 2rem;"><strong>How was it solved:</strong> The issue was that the <strong>camera was a child of the dragon</strong> (so they moved together), but when the dragon died, it also destroyed the camera, and that would stop the game. The workaround was to <strong>attach the camera to a different object</strong> and make it a <em>prefab</em> (so we could take it throughout the levels). Then I needed to write another script for camera movement. In the script, the camera follows the target with an offset and a smoothed value, so it looks steady and like it did when it was attached to the dragon. I did another test; this time, <strong>the dragon was destroyed and the camera was not</strong>! We could move on to the next issue.</p>
             </div>
